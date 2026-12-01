@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POLIGAME: Misión Temporada 2027-1</title>
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans con fallback del sistema -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           DESIGN TOKENS & BASE (CSS VANILLA LIGERO Y RESPONSIVE)
+           ========================================================= */
+        :root {
+            --bg-deep: #0B1221;
+            --bg-surface: #111C33;
+            --bg-glass: rgba(17, 28, 51, 0.78);
+            --border-soft: rgba(255, 255, 255, 0.11);
+            --fuchsia: #E6007E;
+            --fuchsia-dark: #B50063;
+            --cyan: #00B4D8;
+            --cyan-dark: #0077B6;
+            --green: #10B981;
+            --gold: #F59E0B;
+            --red: #EF4444;
+            --text-main: #F8FAFC;
+            --text-muted: #CBD5E1;
+            --radius-xl: 24px;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(0, 180, 216, 0.15) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(230, 0, 126, 0.15) 0%, transparent 45%),
+                linear-gradient(180deg, #0B1221 0%, #0E172B 100%);
+            min-height: 100vh;
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.65;
+        }
+
+        .hidden { display: none !important; }
+
+        /* =========================================================
+           UTILIDADES DE LAYOUT Y GLASSMORPHISM
+           ========================================================= */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        .glass {
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
+            border-radius: var(--radius-xl);
+        }
+
+        .top-accent-bar {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--cyan), var(--fuchsia), var(--gold));
+        }
+
+        /* =========================================================
+           HEADER FIJO
+           ========================================================= */
+        #game-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(11, 18, 33, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .profile-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--fuchsia), var(--cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            border: 2px solid rgba(255,255,255,0.22);
+            box-shadow: 0 4px 14px rgba(0, 180, 216, 0.3);
+            flex-shrink: 0;
+        }
+
+        .profile-name {
+            font-weight: 800;
+            font-size: 15px;
+            line-height: 1.2;
+        }
+
+        .profile-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .rank-pill {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: rgba(0, 180, 216, 0.18);
+            color: #7CE7FF;
+            border: 1px solid rgba(0, 180, 216, 0.35);
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .autosave-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #94A3B8;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 5px 10px;
+            border-radius: 99px;
+            transition: all 0.3s ease;
+        }
+
+        .autosave-pill.saving {
+            color: var(--green);
+            border-color: rgba(16, 185, 129, 0.45);
+            background: rgba(16, 185, 129, 0.12);
+        }
+
+        .combo-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 99px;
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            animation: pulseGlow 1.5s infinite;
+        }
+
+        .points-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-surface);
+            padding: 6px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-soft);
+        }
+
+        .points-val {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            color: var(--green);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* =========================================================
+           BOTONES GAMER
+           ========================================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, background 0.18s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--fuchsia), var(--fuchsia-dark));
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(230, 0, 126, 0.38);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            box-shadow: 0 8px 26px rgba(230, 0, 126, 0.55);
+            filter: brightness(1.08);
+        }
+
+        .btn-cyan {
+            background: linear-gradient(135deg, var(--cyan), var(--cyan-dark));
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(0, 180, 216, 0.35);
+        }
+
+        .btn-cyan:hover:not(:disabled) {
+            box-shadow: 0 8px 26px rgba(0, 180, 216, 0.5);
+            filter: brightness(1.08);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: #0B1221;
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+
+        .btn-ghost:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #FCA5A5;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: rgba(239, 68, 68, 0.28);
+            color: #fff;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-soft);
+            font-size: 16px;
+        }
+
+        /* =========================================================
+           PANTALLA 1: LOGIN
+           ========================================================= */
+        .center-screen {
+            min-height: 84vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 660px;
+            padding: 32px 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tag-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: rgba(230, 0, 126, 0.18);
+            border: 1px solid rgba(230, 0, 126, 0.4);
+            color: #FF7EC1;
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--cyan), var(--fuchsia));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--cyan);
+            margin-bottom: 8px;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: rgba(11, 18, 33, 0.85);
+            border: 1.5px solid var(--border-soft);
+            color: #fff;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .text-input:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.22);
+        }
+
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 520px) {
+            .avatar-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .avatar-opt {
+            padding: 14px 10px;
+            border-radius: 16px;
+            background: rgba(11, 18, 33, 0.72);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .avatar-opt:hover {
+            border-color: rgba(0, 180, 216, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .avatar-opt.active {
+            border-color: var(--fuchsia);
+            background: rgba(230, 0, 126, 0.16);
+            box-shadow: 0 0 20px rgba(230, 0, 126, 0.3);
+        }
+
+        .avatar-opt .emoji {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 180, 216, 0.2), rgba(230, 0, 126, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .avatar-opt .role {
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* =========================================================
+           PANTALLA 2: INTRO NARRATIVA
+           ========================================================= */
+        .intro-card {
+            width: 100%;
+            max-width: 640px;
+            padding: 36px 28px;
+            text-align: center;
+            border-color: rgba(0, 180, 216, 0.32);
+        }
+
+        .intro-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            height: 6px;
+            width: 14px;
+            border-radius: 99px;
+            background: rgba(255,255,255,0.18);
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: var(--cyan);
+        }
+
+        .intro-badge-icon {
+            width: 92px;
+            height: 92px;
+            margin: 18px auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 180, 216, 0.22), rgba(230, 0, 126, 0.22));
+            border: 2px solid rgba(255,255,255,0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 46px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+        }
+
+        /* =========================================================
+           PANTALLA 3: DASHBOARD DE 2 MUNDOS
+           ========================================================= */
+        .dash-banner {
+            padding: 24px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .worlds-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        @media (max-width: 780px) {
+            .worlds-grid { grid-template-columns: 1fr; }
+        }
+
+        .world-card {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .world-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .world-card.w1 { border-color: rgba(230, 0, 126, 0.35); }
+        .world-card.w2 { border-color: rgba(0, 180, 216, 0.35); }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 99px;
+        }
+        .status-none { background: rgba(148, 163, 184, 0.16); color: #CBD5E1; border: 1px solid rgba(148, 163, 184, 0.3); }
+        .status-progress { background: rgba(245, 158, 11, 0.18); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.45); }
+        .status-done { background: rgba(16, 185, 129, 0.18); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.45); }
+
+        .world-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #080E1C;
+            border-radius: 99px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 99px;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* =========================================================
+           PANTALLAS DE JUEGO (MUNDO 1 Y MUNDO 2)
+           ========================================================= */
+        .game-shell {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .game-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .challenge-card {
+            padding: 26px;
+        }
+
+        .mechanic-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 800;
+            background: rgba(0, 180, 216, 0.16);
+            color: #7CE7FF;
+            border: 1px solid rgba(0, 180, 216, 0.35);
+        }
+
+        .boss-pill {
+            background: rgba(245, 158, 11, 0.2);
+            color: #FCD34D;
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: rgba(11, 18, 33, 0.8);
+            border: 1.5px solid rgba(203, 213, 225, 0.16);
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.18s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--cyan);
+            background: rgba(0, 180, 216, 0.12);
+            transform: translateX(4px);
+        }
+
+        .option-btn.selected {
+            border-color: var(--cyan);
+            background: rgba(0, 180, 216, 0.22);
+            box-shadow: 0 0 0 2px rgba(0, 180, 216, 0.25);
+        }
+
+        .option-btn.correct {
+            border-color: var(--green) !important;
+            background: rgba(16, 185, 129, 0.2) !important;
+            color: #ECFDF5 !important;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--red) !important;
+            background: rgba(239, 68, 68, 0.2) !important;
+            color: #FEF2F2 !important;
+        }
+
+        .option-letter {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.08);
+            color: var(--cyan);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .platzi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 560px) {
+            .platzi-grid { grid-template-columns: 1fr; }
+        }
+
+        .platzi-btn {
+            padding: 22px 16px;
+            border-radius: 18px;
+            justify-content: center;
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        /* Mundo 2 Panel de Mando */
+        .case-header-box {
+            background: rgba(11, 18, 33, 0.85);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 16px;
+        }
+
+        .w2-decisions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 720px) {
+            .w2-decisions-grid { grid-template-columns: 1fr; }
+        }
+
+        .decision-panel {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .choice-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .choice-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        @media (max-width: 520px) {
+            .choice-grid-3 { grid-template-columns: 1fr; }
+        }
+
+        .mini-choice {
+            justify-content: center;
+            text-align: center;
+            padding: 10px 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .feedback-panel {
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-radius: 16px;
+            border: 1px solid transparent;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        .feedback-ok { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); }
+        .feedback-warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); }
+        .feedback-bad { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.45); }
+
+        /* =========================================================
+           DIAGNÓSTICO Y MODALES
+           ========================================================= */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .kpi-box {
+            background: rgba(11, 18, 33, 0.8);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(5, 9, 18, 0.82);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .screenshot-card {
+            width: 100%;
+            max-width: 560px;
+            background: linear-gradient(145deg, #0E1B36 0%, #13254A 50%, #091224 100%);
+            border: 2px solid rgba(0, 180, 216, 0.6);
+            border-radius: 24px;
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        /* =========================================================
+           TOASTS Y ANIMACIONES
+           ========================================================= */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast {
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            animation: fadeSlide 0.3s ease;
+            border: 1px solid var(--cyan);
+            background: #111C33;
+            color: #fff;
+        }
+        .toast.success { border-color: var(--green); background: #064E3B; }
+        .toast.error { border-color: var(--red); background: #7F1D1D; }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(245, 158, 11, 0.35); }
+            50% { box-shadow: 0 0 22px rgba(245, 158, 11, 0.75); }
+        }
+
+        .animate-in { animation: fadeSlide 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 90;
+        }
+    </style>
+</head>
+<body>
+    <!-- Canvas para confeti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Contenedor de Toasts -->
+    <div id="toast-container"></div>
+
+    <!-- =========================================================
+         BARRA SUPERIOR PERSISTENTE
+         ========================================================= -->
+    <header id="game-header" class="hidden">
+        <div class="header-inner">
+            <div class="profile-chip">
+                <div id="hdr-avatar" class="avatar-circle">🚀</div>
+                <div>
+                    <div class="profile-name" id="hdr-name">Asesor Poli</div>
+                    <div class="profile-meta">
+                        <span id="hdr-role">Piloto 2027-1</span>
+                        <span id="hdr-rank" class="rank-pill">Novato Poli</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-center">
+                <span id="autosave-indicator" class="autosave-pill">💾 Guardado automático</span>
+                <span id="hdr-combo" class="combo-pill hidden">🔥 x<span id="hdr-combo-val">2</span></span>
+                <div class="points-box">
+                    <span>🏆</span>
+                    <div>
+                        <div style="font-size:10px;text-transform:uppercase;color:#94A3B8;line-height:1;">PoliPuntos</div>
+                        <div class="points-val"><span id="hdr-pts">0</span><span style="font-size:11px;color:#64748B;"> / 300</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="btn-back-worlds" onclick="returnToDashboard()" class="btn btn-ghost hidden">⬅ Volver a los mundos</button>
+                <button onclick="openChangePlayerModal()" class="btn btn-ghost">👤 Cambiar jugador</button>
+                <button id="btn-sound" onclick="toggleSound()" class="btn btn-icon" title="Activar/Silenciar sonido">🔊</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- =========================================================
+             1. PANTALLA DE INICIO (LOGIN)
+             ========================================================= -->
+        <section id="screen-login" class="center-screen animate-in">
+            <div class="glass login-card">
+                <div class="top-accent-bar"></div>
+                <div style="text-align:center;margin-bottom:24px;">
+                    <div class="tag-badge">🎮 Espacios PoliPuntos • Rematrícula y Servicio</div>
+                    <h1 class="hero-title">POLI<span class="gradient-text">GAME</span></h1>
+                    <p style="color:var(--text-muted);font-size:15px;margin-top:6px;">Misión Temporada 2027-1 • Politécnico Grancolombiano</p>
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <label for="input-name" class="field-label">1. Tu Nombre Completo o Nickname</label>
+                    <input id="input-name" class="text-input" type="text" maxlength="40" placeholder="Ej. Laura Gómez / CerradorPro">
+                </div>
+
+                <div style="margin-bottom:24px;">
+                    <label class="field-label">2. Elige tu Avatar de Misión</label>
+                    <div id="avatar-grid" class="avatar-grid"></div>
+                </div>
+
+                <button onclick="startMission()" class="btn btn-primary" style="width:100%;padding:15px;font-size:16px;">
+                    🚀 Iniciar Misión
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. INTRO NARRATIVA (PLAYSTATION STYLE)
+             ========================================================= -->
+        <section id="screen-intro" class="center-screen hidden animate-in">
+            <div class="glass intro-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div id="intro-dots" class="intro-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <button onclick="finishIntro()" class="btn btn-ghost">Saltar Intro ⏭️</button>
+                </div>
+
+                <div id="intro-emoji" class="intro-badge-icon">🚨</div>
+                <div id="intro-tag" style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:var(--cyan);text-transform:uppercase;">TRANSMISIÓN 1/3</div>
+                <h2 id="intro-title" style="font-size:28px;margin:8px 0 12px;">Alerta Máxima en el Campus Poli</h2>
+                <p id="intro-text" style="color:var(--text-muted);font-size:16px;max-width:520px;margin:0 auto 28px;"></p>
+
+                <button id="intro-btn-next" onclick="nextIntroSlide()" class="btn btn-cyan" style="padding:14px 30px;font-size:15px;">
+                    Siguiente ➡️
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. DASHBOARD DE 2 MUNDOS
+             ========================================================= -->
+        <section id="screen-dashboard" class="hidden animate-in">
+            <div class="glass dash-banner">
+                <div>
+                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--cyan);">Centro de Mando 2027-1</div>
+                    <h2 style="font-size:26px;margin-top:2px;">¡Hola, <span id="dash-name" style="color:var(--fuchsia);">Asesor</span>! Elige tu Mundo</h2>
+                    <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">Tu avance se guarda automáticamente. Puedes pausar y retomar en cualquier momento.</p>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button id="btn-open-screenshot" onclick="openScreenshotModal()" class="btn btn-primary" disabled>
+                        📸 Tarjeta de Pantallazo
+                    </button>
+                </div>
+            </div>
+
+            <div class="worlds-grid">
+                <!-- MUNDO 1 -->
+                <div class="glass world-card w1">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                            <span class="tag-badge" style="margin:0;">Mundo 1</span>
+                            <span id="w1-badge" class="status-badge status-none">Sin iniciar</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+                            <div class="world-icon" style="background:linear-gradient(135deg,#E6007E,#F59E0B);">💳</div>
+                            <div>
+                                <h3 style="font-size:21px;line-height:1.15;">Matrículas & Cierre Comercial</h3>
+                                <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">14 retos interactivos • 150 PoliPuntos</p>
+                            </div>
+                        </div>
+                        <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px;">
+                            Escala de Ingresantes, Pronto Pago, Recargos, Pago 50/50 (Carta V2), Pago por Bloques y Clasificador Platzi de Cierres Consultivos.
+                        </p>
+                        <div style="margin-bottom:18px;">
+                            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px;">
+                                <span id="w1-prog-label" style="color:var(--text-muted);">Avance: 0/14 retos</span>
+                                <span style="color:var(--green);"><span id="w1-pts">0</span> / 150 pts</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="w1-bar" class="progress-fill" style="width:0%;background:linear-gradient(90deg,#E6007E,#F59E0B);"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="w1-actions" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
+                </div>
+
+                <!-- MUNDO 2 -->
+                <div class="glass world-card w2">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                            <span class="tag-badge" style="margin:0;background:rgba(0,180,216,0.18);border-color:rgba(0,180,216,0.4);color:#7CE7FF;">Mundo 2</span>
+                            <span id="w2-badge" class="status-badge status-none">Sin iniciar</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+                            <div class="world-icon" style="background:linear-gradient(135deg,#00B4D8,#10B981);">🧭</div>
+                            <div>
+                                <h3 style="font-size:21px;line-height:1.15;">Operación Reintegro 2027-1</h3>
+                                <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">15 casos de programas • 150 PoliPuntos</p>
+                            </div>
+                        </div>
+                        <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px;">
+                            Panel de Mando 2027-1: decide Ruta (Banner vs Ticket), Tiempo exacto (Columna J) y Regla clave en 10 programas con novedad y 5 sin novedad.
+                        </p>
+                        <div style="margin-bottom:18px;">
+                            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px;">
+                                <span id="w2-prog-label" style="color:var(--text-muted);">Avance: 0/15 casos</span>
+                                <span style="color:var(--green);"><span id="w2-pts">0</span> / 150 pts</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="w2-bar" class="progress-fill" style="width:0%;background:linear-gradient(90deg,#00B4D8,#10B981);"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="w2-actions" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. MUNDO 1: MATRÍCULAS & CIERRE COMERCIAL
+             ========================================================= -->
+        <section id="screen-world1" class="game-shell hidden animate-in">
+            <div class="game-topbar">
+                <div style="font-size:13px;font-weight:700;">
+                    <span style="color:var(--fuchsia);">MUNDO 1</span> • Reto <strong id="w1-q-num">1</strong> de 14
+                </div>
+                <div style="font-size:13px;font-weight:800;color:var(--green);">
+                    Puntaje parcial: <span id="w1-live-pts">0</span> / 150 pts
+                </div>
+            </div>
+            <div class="progress-track" style="height:8px;margin-bottom:16px;">
+                <div id="w1-live-bar" class="progress-fill" style="width:7%;background:linear-gradient(90deg,#E6007E,#00B4D8);"></div>
+            </div>
+
+            <div class="glass challenge-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+                    <span id="w1-mechanic" class="mechanic-pill">🧮 Simulador</span>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <span id="w1-pts-tag" class="rank-pill" style="background:rgba(245,158,11,0.18);color:#FCD34D;border-color:rgba(245,158,11,0.4);">10 pts</span>
+                        <span id="w1-cat" style="font-size:11px;color:var(--text-muted);background:rgba(255,255,255,0.06);padding:4px 10px;border-radius:8px;">Categoría</span>
+                    </div>
+                </div>
+
+                <h3 id="w1-question" style="font-size:19px;line-height:1.4;margin-bottom:20px;"></h3>
+
+                <div id="w1-options" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+                <div id="w1-feedback" class="feedback-panel hidden">
+                    <div style="display:flex;gap:12px;align-items:flex-start;">
+                        <span id="w1-fb-icon" style="font-size:24px;line-height:1;">✅</span>
+                        <div style="flex:1;">
+                            <h4 id="w1-fb-title" style="font-size:16px;margin-bottom:4px;"></h4>
+                            <p id="w1-fb-text" style="font-size:13.5px;color:var(--text-muted);"></p>
+                        </div>
+                    </div>
+                    <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+                        <button id="w1-btn-next" onclick="nextW1()" class="btn btn-cyan">Siguiente Reto ➡️</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. MUNDO 2: OPERACIÓN REINTEGRO 2027-1 (PANEL DE MANDO)
+             ========================================================= -->
+        <section id="screen-world2" class="game-shell hidden animate-in">
+            <div class="game-topbar">
+                <div style="font-size:13px;font-weight:700;">
+                    <span style="color:var(--cyan);">MUNDO 2 • PANEL 2027-1</span> • Caso <strong id="w2-q-num">1</strong> de 15
+                </div>
+                <div style="font-size:13px;font-weight:800;color:var(--green);">
+                    Puntaje parcial: <span id="w2-live-pts">0</span> / 150 pts
+                </div>
+            </div>
+            <div class="progress-track" style="height:8px;margin-bottom:16px;">
+                <div id="w2-live-bar" class="progress-fill" style="width:7%;background:linear-gradient(90deg,#00B4D8,#10B981);"></div>
+            </div>
+
+            <div class="glass challenge-card">
+                <div class="case-header-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                        <h3 id="w2-program" style="font-size:19px;">Programa Académico</h3>
+                        <span id="w2-meta" class="tag-badge" style="margin:0;">Virtual • Aut: NO</span>
+                    </div>
+                    <p id="w2-case" style="font-size:14px;color:var(--text-muted);"></p>
+                </div>
+
+                <div class="w2-decisions-grid">
+                    <div class="decision-panel">
+                        <div class="field-label" style="margin-bottom:10px;">1. Ruta de gestión</div>
+                        <div id="w2-r1" class="choice-grid-2"></div>
+                    </div>
+                    <div class="decision-panel">
+                        <div class="field-label" style="margin-bottom:10px;">2. Tiempo al estudiante</div>
+                        <div id="w2-r2" class="choice-grid-3"></div>
+                    </div>
+                </div>
+
+                <div class="decision-panel" style="margin-bottom:16px;">
+                    <div class="field-label" style="margin-bottom:10px;">3. Regla clave vigente 2027-1</div>
+                    <div id="w2-r3" style="display:flex;flex-direction:column;gap:8px;"></div>
+                </div>
+
+                <div id="w2-exec-wrap" style="display:flex;justify-content:flex-end;">
+                    <button onclick="executeW2Case()" class="btn btn-primary" style="padding:13px 26px;">
+                        🚀 Ejecutar Gestión
+                    </button>
+                </div>
+
+                <div id="w2-feedback" class="feedback-panel hidden">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                        <h4 id="w2-fb-title" style="font-size:16px;"></h4>
+                        <span id="w2-fb-pts" class="rank-pill"></span>
+                    </div>
+                    <div id="w2-fb-details" style="font-size:13.5px;color:var(--text-muted);display:flex;flex-direction:column;gap:6px;"></div>
+                    <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+                        <button id="w2-btn-next" onclick="nextW2()" class="btn btn-cyan">Siguiente Caso ➡️</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. DIAGNÓSTICO FINAL DE MUNDO
+             ========================================================= -->
+        <section id="screen-feedback" class="game-shell hidden animate-in">
+            <div class="glass challenge-card">
+                <div style="text-align:center;">
+                    <div id="fb-medal-icon" class="intro-badge-icon" style="width:80px;height:80px;font-size:40px;margin:0 auto 12px;">🥇</div>
+                    <div id="fb-world-tag" style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:var(--cyan);text-transform:uppercase;">DIAGNÓSTICO FINAL</div>
+                    <h2 id="fb-medal-name" style="font-size:28px;margin-top:4px;">Leyenda Poli</h2>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-box">
+                        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">PoliPuntos</div>
+                        <div style="font-family:'Outfit',sans-serif;font-size:26px;font-weight:900;color:var(--green);"><span id="fb-score">0</span><span style="font-size:13px;color:#64748B;">/150</span></div>
+                    </div>
+                    <div class="kpi-box">
+                        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">Precisión</div>
+                        <div id="fb-acc" style="font-family:'Outfit',sans-serif;font-size:26px;font-weight:900;color:var(--cyan);">0%</div>
+                    </div>
+                    <div class="kpi-box">
+                        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">Racha Máx.</div>
+                        <div id="fb-streak" style="font-family:'Outfit',sans-serif;font-size:26px;font-weight:900;color:var(--gold);">🔥 0</div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <div class="field-label">📊 Semáforo por Sub-competencia</div>
+                    <div id="fb-cats" style="display:flex;flex-direction:column;gap:12px;"></div>
+                </div>
+
+                <div class="case-header-box" style="margin-bottom:22px;">
+                    <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:8px;">🎯 Qué reforzar o estudiar más</div>
+                    <ul id="fb-study" style="font-size:13.5px;color:var(--text-muted);padding-left:18px;display:flex;flex-direction:column;gap:6px;"></ul>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+                    <button onclick="returnToDashboard()" class="btn btn-ghost" style="padding:12px 18px;font-size:14px;">🏠 Ir al Dashboard</button>
+                    <button onclick="openScreenshotModal()" class="btn btn-primary">📸 Ver Tarjeta de Pantallazo</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         MODAL: TARJETA OFICIAL DE PANTALLAZO (TEAMS)
+         ========================================================= -->
+    <div id="modal-screenshot" class="modal-backdrop hidden">
+        <div style="width:100%;max-width:560px;" class="animate-in">
+            <div class="screenshot-card">
+                <div class="top-accent-bar"></div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px;padding-top:4px;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div id="sc-avatar" class="avatar-circle" style="width:48px;height:48px;font-size:24px;">🚀</div>
+                        <div>
+                            <div style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:var(--cyan);text-transform:uppercase;">🏆 POLIGAME 2027-1 • REPORTE OFICIAL</div>
+                            <div id="sc-name" style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:900;">Asesor Poli</div>
+                            <div id="sc-date" style="font-size:11px;color:var(--text-muted);">Fecha y hora</div>
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:10px;color:#94A3B8;text-transform:uppercase;">Código Verif.</div>
+                        <div id="sc-code" style="font-family:monospace;font-size:12px;font-weight:800;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,0.08);color:#7CE7FF;border:1px solid rgba(255,255,255,0.14);">PG-000</div>
+                    </div>
+                </div>
+
+                <div style="background:rgba(11,18,33,0.88);border:1px solid var(--border-soft);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                    <div>
+                        <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted);">Total PoliPuntos</div>
+                        <div style="font-family:'Outfit',sans-serif;font-size:34px;font-weight:900;line-height:1.1;color:var(--green);">
+                            <span id="sc-total">0</span><span style="font-size:16px;color:#64748B;"> / 300</span>
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div id="sc-rank-emoji" style="font-size:34px;line-height:1;">🥉</div>
+                        <div id="sc-rank-name" style="font-size:12px;font-weight:800;color:var(--gold);margin-top:4px;">Novato Poli</div>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+                    <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border-soft);border-radius:12px;padding:10px 12px;">
+                        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px;">
+                            <span style="color:#FF7EC1;">💳 Mundo 1</span>
+                            <span><span id="sc-w1">0</span>/150</span>
+                        </div>
+                        <div class="progress-track" style="height:7px;">
+                            <div id="sc-w1-bar" class="progress-fill" style="width:0%;background:linear-gradient(90deg,#E6007E,#F59E0B);"></div>
+                        </div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.05);border:1px solid var(--border-soft);border-radius:12px;padding:10px 12px;">
+                        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px;">
+                            <span style="color:#7CE7FF;">🧭 Mundo 2</span>
+                            <span><span id="sc-w2">0</span>/150</span>
+                        </div>
+                        <div class="progress-track" style="height:7px;">
+                            <div id="sc-w2-bar" class="progress-fill" style="width:0%;background:linear-gradient(90deg,#00B4D8,#10B981);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;">
+                    <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:12px;padding:10px;">
+                        <div style="font-weight:800;color:var(--green);margin-bottom:3px;">💪 Fortalezas</div>
+                        <div id="sc-strengths" style="color:var(--text-muted);line-height:1.35;">—</div>
+                    </div>
+                    <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:12px;padding:10px;">
+                        <div style="font-weight:800;color:var(--gold);margin-bottom:3px;">🎯 Oportunidades</div>
+                        <div id="sc-focus" style="color:var(--text-muted);line-height:1.35;">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;">
+                <span style="font-size:12px;color:var(--text-muted);">💡 Toma captura (Win + Shift + S) y súbela a Teams.</span>
+                <div style="display:flex;gap:8px;">
+                    <button onclick="copySummaryText()" class="btn btn-cyan" style="padding:9px 14px;font-size:12px;">📋 Copiar resumen</button>
+                    <button onclick="closeModal('modal-screenshot')" class="btn btn-ghost" style="padding:9px 14px;">Cerrar ✖️</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL: CAMBIAR JUGADOR / REINICIAR TODO
+         ========================================================= -->
+    <div id="modal-change-player" class="modal-backdrop hidden">
+        <div class="glass animate-in" style="max-width:400px;width:100%;padding:26px;text-align:center;border-color:rgba(239,68,68,0.4);">
+            <div style="font-size:40px;margin-bottom:10px;">👤</div>
+            <h3 style="font-size:20px;margin-bottom:8px;">¿Cambiar jugador y reiniciar?</h3>
+            <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:22px;">
+                Esto borrará el avance guardado en este navegador para iniciar con un nuevo perfil desde cero.
+            </p>
+            <div style="display:flex;gap:10px;">
+                <button onclick="closeModal('modal-change-player')" class="btn btn-ghost" style="flex:1;padding:11px;">Cancelar</button>
+                <button onclick="confirmChangePlayer()" class="btn btn-danger" style="flex:1;padding:11px;">Sí, reiniciar todo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL: REINICIAR UN SOLO MUNDO
+         ========================================================= -->
+    <div id="modal-reset-world" class="modal-backdrop hidden">
+        <div class="glass animate-in" style="max-width:400px;width:100%;padding:26px;text-align:center;border-color:rgba(245,158,11,0.4);">
+            <div style="font-size:40px;margin-bottom:10px;">↺</div>
+            <h3 id="rw-title" style="font-size:20px;margin-bottom:8px;">¿Reiniciar Mundo?</h3>
+            <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:22px;">
+                Tu progreso actual de este mundo volverá a 0 para jugarlo desde el reto 1. El otro mundo se mantiene intacto.
+            </p>
+            <div style="display:flex;gap:10px;">
+                <button onclick="closeModal('modal-reset-world')" class="btn btn-ghost" style="flex:1;padding:11px;">Cancelar</button>
+                <button onclick="confirmResetWorld()" class="btn btn-gold" style="flex:1;padding:11px;">Sí, reiniciar mundo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT VANILLA (PERSISTENCIA + LÓGICA DE JUEGO)
+         ========================================================= -->
+    <script>
+        const STORAGE_KEY = 'poligame_2027_1_state_v2';
+
+        // 1. AVATARES E INTRO
+        const AVATARS = [
+            { id: 'fox', emoji: '🦊', role: 'Estratega Comercial' },
+            { id: 'eagle', emoji: '🦅', role: 'Ojo de Halcón' },
+            { id: 'lion', emoji: '🦁', role: 'Cerrador Pro' },
+            { id: 'owl', emoji: '🦉', role: 'Maestro de Reglamento' },
+            { id: 'dragon', emoji: '🐉', role: 'Guardián de Banner' },
+            { id: 'rocket', emoji: '🚀', role: 'Piloto 2027-1' }
+        ];
+
+        const INTRO_SLIDES = [
+            {
+                emoji: '🚨',
+                tag: 'TRANSMISIÓN ENTRANTE • 1/3',
+                title: 'Alerta Máxima en el Campus Poli',
+                text: 'Temporada 2027-1 en marcha: miles de estudiantes de Rematrícula y Servicio buscan cerrar su matrícula y tramitar su reintegro sin fricciones.'
+            },
+            {
+                emoji: '🎯',
+                tag: 'DOS MUNDOS • 2/3',
+                title: 'Comercial + Precisión 2027-1',
+                text: 'En el Mundo 1 pondrás a prueba tu cierre comercial y dominio financiero. En el Mundo 2 operarás el Panel de Mando con la base vigente de Novedades 2027-1.'
+            },
+            {
+                emoji: '🏆',
+                tag: '300 POLIPUNTOS • 3/3',
+                title: 'Tu Avance Siempre Seguro',
+                text: 'Cada mundo otorga 150 PoliPuntos (300 en total). Todo se guarda automáticamente en tu navegador para que retomes cuando quieras y compartas tu Tarjeta en Teams.'
+            }
+        ];
+
+        // 2. MUNDO 1: 14 RETOS (12 de 10 pts + 2 Retos Jefe de 15 pts = 150 pts exactos)
+        const WORLD1_DATA = [
+            {
+                id: 1, pts: 10, mechanic: '🧮 Simulador Escala', category: 'Escala de Ingresantes', type: 'mcq',
+                question: 'Estudiante pasa a 2° semestre de pregrado, tuvo 38% de descuento en 2026-2 (incluyó 4% de pronto pago virtual) y tiene convenio del 10%. ¿Qué alivio adicional aplica?',
+                options: [
+                    { text: '5% de alivio (38% - 4% = 34% → rango 30% a 35% → tope 15% = 10% convenio + 5% alivio).', correct: true },
+                    { text: '10% de alivio (rango 35% a 45% → tope 20%).', correct: false },
+                    { text: '0% de alivio porque ya tiene convenio del 10%.', correct: false },
+                    { text: '15% de alivio adicional al convenio.', correct: false }
+                ],
+                feedback: 'Siempre resta el Pronto Pago de 2026-2 primero (38% - 4% = 34%). En el rango 30% a 35% el tope es 15%: Convenio 10% + Alivio 5% = 15%.'
+            },
+            {
+                id: 2, pts: 10, mechanic: '🧮 Simulador Escala', category: 'Escala de Ingresantes', type: 'mcq',
+                question: 'Estudiante de 3° semestre tuvo 24% de descuento en 2026-2 (sin pronto pago) y tiene convenio del 10%. ¿Cuánto alivio adicional le damos?',
+                options: [
+                    { text: 'Sin alivio adicional (rango 15% a 29% → tope 10% → con Convenio ≥10% no suma alivio).', correct: true },
+                    { text: '5% de alivio adicional.', correct: false },
+                    { text: '10% de alivio adicional al convenio.', correct: false },
+                    { text: 'No aplica porque es de 3° semestre.', correct: false }
+                ],
+                feedback: 'En el rango 15% a 29% el tope total entre convenio y alivio es 10%. Como ya tiene convenio del 10%, no recibe alivio adicional.'
+            },
+            {
+                id: 3, pts: 10, mechanic: '🧮 Simulador Escala', category: 'Escala de Ingresantes', type: 'mcq',
+                question: 'Estudiante de 2° semestre tuvo 50% en 2026-2 (sin pronto pago) y NO tiene convenio. ¿Cuál es su tope de alivio y hasta qué fecha de pago aplica esta tabla?',
+                options: [
+                    { text: '25% de alivio (rango Más de 45% sin convenio). Aplica para pagos hasta el 21 de febrero de 2027.', correct: true },
+                    { text: '20% de alivio hasta el 14 de febrero de 2027.', correct: false },
+                    { text: '25% de alivio hasta el 20 de diciembre de 2026.', correct: false },
+                    { text: '30% de alivio hasta el 24 de enero de 2027.', correct: false }
+                ],
+                feedback: 'Para descuentos anteriores superiores al 45% sin convenio, el tope es 25% de alivio y la Tabla Escala aplica para pagos hasta el 21 de febrero de 2027.'
+            },
+            {
+                id: 4, pts: 10, mechanic: '💬 Chat Simulado', category: 'Pronto Pago y Recargos', type: 'mcq',
+                question: 'Estudiante de Pregrado Virtual (Cohorte B) te escribe hoy 18 de diciembre: "Si hago un abono del 20% hoy, ¿ya congelo el 4% de Pronto Pago?" ¿Qué respondes?',
+                options: [
+                    { text: 'El abono del 20% NO garantiza pronto pago. Debe cubrir el pago antes del 20 de diciembre, pues el 21 se retira el beneficio.', correct: true },
+                    { text: 'Sí, con el 20% queda asegurado el 4% hasta el 14 de febrero.', correct: false },
+                    { text: 'Sí, siempre y cuando envíe Carta Compromiso Versión 2.', correct: false },
+                    { text: 'Para Virtual el pronto pago es del 3%, no del 4%.', correct: false }
+                ],
+                feedback: 'Regla clave: el abono del 20% NO congela ni garantiza Pronto Pago. El beneficio vence el 20 de diciembre y el 21 se retira.'
+            },
+            {
+                id: 5, pts: 10, mechanic: '💬 Chat Simulado', category: 'Pronto Pago y Recargos', type: 'mcq',
+                question: 'Un estudiante de Posgrado y otro de Reintegro preguntan si tienen el 3% o 4% de Pronto Pago, y hasta cuándo va la extensión de Cohorte C.',
+                options: [
+                    { text: 'Pronto Pago NO aplica para Posgrados ni Reintegros. Para Pregrado Cohorte C va hasta el 24 de enero de 2027.', correct: true },
+                    { text: 'Sí aplica para Reintegros hasta el 20 de diciembre; Cohorte C va hasta el 14 de febrero.', correct: false },
+                    { text: 'Aplica 3% para Posgrados y 4% para Reintegros.', correct: false },
+                    { text: 'Cohorte C tiene pronto pago hasta el 21 de febrero de 2027.', correct: false }
+                ],
+                feedback: 'Pronto Pago es exclusivo de Pregrado (3% Presencial / 4% Virtual; Cohorte C hasta 24 de enero 2027). Nunca aplica para Posgrados ni Reintegros.'
+            },
+            {
+                id: 6, pts: 10, mechanic: '💬 Chat Simulado', category: 'Pronto Pago y Recargos', type: 'mcq',
+                question: 'Estudiante de pregrado debe 3 asignaturas, pero por prerrequisitos solo puede inscribir 1 este periodo. ¿Qué debe pagar? Y ¿cuánto son los recargos extraordinario y extemporáneo?',
+                options: [
+                    { text: 'Debe pagar media matrícula (la excepción de pagar la última materia en 2 periodos solo aplica si faltan 2 materias y una es prerrequisito de la otra). Recargos: 5% extraordinario y 5% extemporáneo.', correct: true },
+                    { text: 'Paga solo 1 materia. Recargos: 3% extraordinario y 5% extemporáneo.', correct: false },
+                    { text: 'Paga matrícula completa. Recargos: 10% extraordinario y 10% extemporáneo.', correct: false },
+                    { text: 'Paga media matrícula y no existen recargos en 2027-1.', correct: false }
+                ],
+                feedback: 'Si debe más de 2 asignaturas y solo puede inscribir 1 por prerrequisitos, paga media matrícula. Recuerda: Extraordinario 5% y Extemporáneo 5%.'
+            },
+            {
+                id: 7, pts: 10, mechanic: '💳 Caso Rápido', category: 'Pago 50/50 y Financiación', type: 'mcq',
+                question: 'Estudiante Virtual Antiguo (Cohorte B, clases 2 de marzo) toma Pago 50/50 y envía Carta Compromiso Versión 1. ¿Cuál es el plazo del 2do pago y qué haces con la carta?',
+                options: [
+                    { text: 'Plazo 2do pago: 20 de febrero de 2027. Pedir en llamada que la corrija y enviarle de inmediato la Carta Compromiso VERSIÓN 2.', correct: true },
+                    { text: 'Plazo 2do pago: 23 de enero de 2027. Aceptar la Versión 1 si está firmada.', correct: false },
+                    { text: 'Plazo 2do pago: 3 de abril de 2027. Escalar la carta al Backoffice.', correct: false },
+                    { text: 'Plazo 2do pago: 22 de enero de 2027. Pedirle que la reenvíe la próxima semana.', correct: false }
+                ],
+                feedback: 'Cohorte B Virtual vence el 2do pago el 20 de febrero de 2027. Para cero reprocesos, solo es válida la Carta Compromiso VERSIÓN 2.'
+            },
+            {
+                id: 8, pts: 15, boss: true, mechanic: '👑 RETO JEFE (15 pts)', category: 'Pago 50/50 y Financiación', type: 'mcq',
+                question: 'Identifica la combinación EXACTA de fechas límite del 2do pago 50/50 para 2027-1: Presencial (Bogotá/Medellín), Virtual Cohorte A y Virtual Cohorte C.',
+                options: [
+                    { text: 'Presencial: 22 de enero | Virtual Cohorte A: 23 de enero | Virtual Cohorte C: 3 de abril.', correct: true },
+                    { text: 'Presencial: 23 de enero | Virtual Cohorte A: 22 de enero | Virtual Cohorte C: 13 de abril.', correct: false },
+                    { text: 'Presencial: 1 de febrero | Virtual Cohorte A: 2 de febrero | Virtual Cohorte C: 3 de abril.', correct: false },
+                    { text: 'Presencial: 22 de enero | Virtual Cohorte A: 20 de febrero | Virtual Cohorte C: 18 de abril.', correct: false }
+                ],
+                feedback: '¡Fechas dominadas! Presencial: 22 ene (clases 1 feb) | Cohorte A: 23 ene (clases 2 feb) | Cohorte B: 20 feb (clases 2 mar) | Cohorte C: 3 abr (clases 13 abr).'
+            },
+            {
+                id: 9, pts: 10, mechanic: '💳 Caso Rápido', category: 'Pago 50/50 y Financiación', type: 'mcq',
+                question: 'Aplicas el "as bajo la manga" (Pago por Bloques). ¿Cuándo inicia clases el Segundo Bloque, cuál es su fin de pago ordinario y dónde validas en sistema si pagó por bloques?',
+                options: [
+                    { text: 'Inicio clases: 5/05/2027 | Fin pago ordinario: 18/04/2027 | Se valida en Analytics | Inscripción de Materias | Media Matrícula.', correct: true },
+                    { text: 'Inicio clases: 18/04/2027 | Fin pago ordinario: 25/04/2027 | Se valida solo en TSAAREV.', correct: false },
+                    { text: 'Inicio clases: 2/05/2027 | Fin pago ordinario: 18/04/2027 | Se valida llamando al Backoffice.', correct: false },
+                    { text: 'Inicio clases: 5/05/2027 | Fin pago ordinario: 2/05/2027 | Se valida en Smart Campus.', correct: false }
+                ],
+                feedback: 'Segundo Bloque: fin ordinario 18/04/2027 (extraord. 25/04, extemp. 2/05), inicio clases 5/05/2027. Se valida en Analytics | Inscripción de Materias | Media Matrícula.'
+            },
+            {
+                id: 10, pts: 10, mechanic: '💳 Caso Rápido', category: 'Pago 50/50 y Financiación', type: 'mcq',
+                question: 'Una Caja de Compensación o entidad bancaria hará transferencia directa de matrícula. ¿Cuál es la cuenta ÚNICA destino y qué datos exige el soporte para legalizar?',
+                options: [
+                    { text: 'Cuenta de ahorros Bancolombia # 03100001519. Soporte con cuenta de origen, nombre de entidad, RUT, valor transferido y fecha.', correct: true },
+                    { text: 'Cuenta corriente Bancolombia # 03100001519. Solo requiere pantallazo del valor.', correct: false },
+                    { text: 'Cualquier cuenta institucional del Poli con solo el nombre del estudiante.', correct: false },
+                    { text: 'No requiere reporte si la transferencia la hace una Caja de Compensación.', correct: false }
+                ],
+                feedback: 'Cuenta destino ÚNICA: Ahorros Bancolombia # 03100001519. El soporte debe indicar cuenta de origen, nombre de la entidad, RUT, valor y fecha.'
+            },
+            {
+                id: 11, pts: 10, mechanic: '⚡ Clasificador Platzi', category: 'Cierre Consultivo', type: 'platzi',
+                question: '"Listo Juan, ya te envié la información al correo. Piénsalo con calma y cuando decidas me vuelves a escribir."',
+                options: [
+                    { text: '🏆 ES CIERRE CONSULTIVO', correct: false },
+                    { text: '⚠️ NO ES CIERRE', correct: true }
+                ],
+                feedback: 'NO es cierre: es una despedida pasiva sin compromiso, sin fecha concreta y sin resolver objeciones en llamada.'
+            },
+            {
+                id: 12, pts: 10, mechanic: '⚡ Clasificador Platzi', category: 'Cierre Consultivo', type: 'platzi',
+                question: '"Entiendo que de contado es retador hoy; con 50/50 aseguras tu cupo con la mitad y tienes hasta el 20 de febrero. Te envío ya la Carta Versión 2 para dejarlo aprobado en esta misma llamada, ¿te parece bien?"',
+                options: [
+                    { text: '🏆 ES CIERRE CONSULTIVO', correct: true },
+                    { text: '⚠️ NO ES CIERRE', correct: false }
+                ],
+                feedback: '¡ES CIERRE CONSULTIVO! Aplica empatía, solución financiera real con fecha exacta y acción inmediata en la misma llamada.'
+            },
+            {
+                id: 13, pts: 10, mechanic: '⚡ Clasificador Platzi', category: 'Cierre Consultivo', type: 'platzi',
+                question: '"Tu orden ya quedó generada con pronto pago hasta el 20 de diciembre. Avísame si logras hacer el pago algún día de estos."',
+                options: [
+                    { text: '🏆 ES CIERRE CONSULTIVO', correct: false },
+                    { text: '⚠️ NO ES CIERRE', correct: true }
+                ],
+                feedback: 'NO es cierre: deja el pago a la deriva ("algún día de estos") sin concretar fecha ni seguimiento.'
+            },
+            {
+                id: 14, pts: 15, boss: true, mechanic: '👑 RETO JEFE • Clasificador Platzi (15 pts)', category: 'Cierre Consultivo', type: 'platzi',
+                question: '"Ya validamos que te aplica el 15% entre convenio y alivio más el 4% de pronto pago. ¿Realizamos el pago hoy a las 4:00 p.m. por PSE o prefieres que te agende llamada mañana a las 10:00 a.m. para acompañarte en línea?"',
+                options: [
+                    { text: '🏆 ES CIERRE CONSULTIVO', correct: true },
+                    { text: '⚠️ NO ES CIERRE', correct: false }
+                ],
+                feedback: '¡Cierre Maestro! Refuerza el beneficio real acumulado y usa cierre de doble alternativa con horario concreto.'
+            }
+        ];
+
+        // 3. MUNDO 2: 15 CASOS (10 pts c/u = 150 pts exactos)
+        const WORLD2_DATA = [
+            {
+                id: 1, program: 'Prof. en Gestión de la Seguridad y la Salud Laboral', meta: 'Virtual • Aut: NO',
+                caseText: 'Estudiante de reintegro cuya simulación al nuevo plan baja del 75% al 50% (disminución del 25%, superior al 15%).',
+                r1: 'Ticket a Facultad', r2: '5 a 8 días hábiles', cat: 'Transición y Simulación',
+                r3: [
+                    { text: 'Se solicita simulación (no avance) y al superar el 15% de caída se escala por Ticket a Facultad.', correct: true },
+                    { text: 'Se radica directo por Banner al plan antiguo porque tenía 75% de avance.', correct: false },
+                    { text: 'Se pasa obligado al plan nuevo por Banner sin escalar.', correct: false }
+                ]
+            },
+            {
+                id: 2, program: 'Psicología (Virtual)', meta: 'Virtual • Aut: NO',
+                caseText: 'Estudiante que NO pertenece al plan de contingencia (vigente hasta 2028) solicita reintegro.',
+                r1: 'Ticket a Facultad', r2: '5 a 8 días hábiles', cat: 'Transición y Simulación',
+                r3: [
+                    { text: 'Escalar para admisión al nuevo plan (PGCOVBO4PSI3) e informar que la práctica clínica es presencial.', correct: true },
+                    { text: 'Radicar directo en Banner al plan antiguo sin validar contingencia.', correct: false },
+                    { text: 'Indicar que en modalidad virtual la práctica clínica es 100% online.', correct: false }
+                ]
+            },
+            {
+                id: 3, program: 'Trabajo Social (Virtual)', meta: 'Virtual • Aut: NO',
+                caseText: 'Estudiante matriculado bajo el Registro Calificado vigente hasta 2032 solicita reintegro.',
+                r1: 'Ticket a Facultad', r2: '5 a 8 días hábiles', cat: 'Transición y Simulación',
+                r3: [
+                    { text: 'Todo reintegro se escala a Facultad y se advierte que Práctica Profesional I y II son presenciales y secuenciales.', correct: true },
+                    { text: 'Se radica por Banner directo y puede cursar Práctica I y II simultáneamente.', correct: false },
+                    { text: 'No aplica reintegro porque el programa está cerrado.', correct: false }
+                ]
+            },
+            {
+                id: 4, program: 'Derecho (Virtual)', meta: 'Virtual • Aut: NO',
+                caseText: 'Estudiante con 62% de avance (>50%) solicita reintegro y consulta si puede pasar su admisión de ST a TP.',
+                r1: 'Ticket a Facultad', r2: '5 a 8 días hábiles', cat: 'Transición y Simulación',
+                r3: [
+                    { text: 'Más del 50% va a Facultad con % origen y % nuevo plan; admisión ST NO cambia a TP.', correct: true },
+                    { text: 'Se tramita por Banner directo y se cambia a TP sin problema.', correct: false },
+                    { text: 'Solo se escala a Facultad si supera el 75% de avance.', correct: false }
+                ]
+            },
+            {
+                id: 5, program: 'Administración de Empresas (Presencial Bogotá)', meta: 'Presencial Bogotá • Aut: NO',
+                caseText: 'Estudiante de convenio TA con 55% de avance (<70%) pregunta si acumula su convenio con el reintegro.',
+                r1: 'Ticket a Facultad', r2: '5 a 8 días hábiles', cat: 'Descuentos y Convenios',
+                r3: [
+                    { text: 'Convenio TA con <70% se escala a Facultad; Reintegro + Convenio SÍ acumula (validar código TA en Analytics).', correct: true },
+                    { text: 'Se radica directo por Banner al plan nuevo y los convenios no acumulan con reintegro.', correct: false },
+                    { text: 'Al tener más del 50% se mantiene en plan antiguo por Banner.', correct: false }
+                ]
+            },
+            {
+                id: 6, program: 'Administración Pública (Presencial Bogotá)', meta: 'Presencial Bogotá • Aut: NO',
+                caseText: 'Estudiante con 75% de avance curricular aprobado solicita reintegro a este programa (no ofertado).',
+                r1: 'Ticket a Facultad', r2: '5 a 8 días hábiles', cat: 'Transición y Simulación',
+                r3: [
+                    { text: 'Programa no ofertado: con ≥70% se escala a Facultad (si fuera <70%, cambio de modalidad a Virtual).', correct: true },
+                    { text: 'Se rechaza de plano y se le exige cambiar a Virtual.', correct: false },
+                    { text: 'Se radica directo por Banner al plan antiguo.', correct: false }
+                ]
+            },
+            {
+                id: 7, program: 'Diseño Gráfico (Presencial Bogotá)', meta: 'Presencial Bogotá • Aut: NO',
+                caseText: 'Estudiante que únicamente aprobó 1 semestre solicita reintegro para 2027-1.',
+                r1: 'Ticket a Facultad', r2: '5 a 8 días hábiles', cat: 'Transición y Simulación',
+                r3: [
+                    { text: 'Excepción por reforma curricular 2027-10: solo 1 semestre aprobado se escala a Facultad (resto van a plan antiguo).', correct: true },
+                    { text: 'Todo estudiante sin excepción va al plan antiguo por Banner.', correct: false },
+                    { text: 'Debe volver a inscribirse como aspirante nuevo.', correct: false }
+                ]
+            },
+            {
+                id: 8, program: 'Mercadeo y Publicidad (Virtual)', meta: 'Virtual • Aut: NO',
+                caseText: 'Estudiante con 40% de avance (<50%) y la simulación al plan nuevo solo disminuye 8%.',
+                r1: 'Banner directo', r2: '3 a 5 días hábiles', cat: 'Transición y Simulación',
+                r3: [
+                    { text: 'Al tener <50% y caída menor al 15%, reingresa al nuevo plan por Banner (Auto NO).', correct: true },
+                    { text: 'Cualquier caída en simulación obliga a escalar Ticket a Facultad.', correct: false },
+                    { text: 'Se mantiene en el plan antiguo por tener 40%.', correct: false }
+                ]
+            },
+            {
+                id: 9, program: 'Licenciatura en Ciencias Sociales (Virtual)', meta: 'Virtual • Aut: NO',
+                caseText: 'Estudiante con 55% de avance en el plan de 6 prácticas solicita reintegro.',
+                r1: 'Banner directo', r2: '3 a 5 días hábiles', cat: 'Transición y Simulación',
+                r3: [
+                    { text: 'Con ≥50% en plan de 6 prácticas se mantiene en ese mismo plan por Banner (Auto NO).', correct: true },
+                    { text: 'Debe pasar obligatoriamente al plan de 4 prácticas por Ticket.', correct: false },
+                    { text: 'Se aprueba en el transcurso del día por ser virtual.', correct: false }
+                ]
+            },
+            {
+                id: 10, program: 'Especialización en Contratación Estatal', meta: 'Presencial Bogotá • Aut: NO',
+                caseText: 'Estudiante de posgrado solicita reintegro para el periodo 2027-1.',
+                r1: 'Ticket a Facultad', r2: '5 a 8 días hábiles', cat: 'Rutas (Banner vs Ticket)',
+                r3: [
+                    { text: 'Todo reintegro se escala a Facultad por cambio de plan de estudios 2026-30 y equivalencias.', correct: true },
+                    { text: 'Se radica por Banner directo al plan vigente.', correct: false },
+                    { text: 'El programa no se oferta y no recibe solicitudes.', correct: false }
+                ]
+            },
+            {
+                id: 11, program: 'Tecnología en Logística (Virtual)', meta: 'Virtual • Sin novedad • Aut: NO',
+                caseText: 'El archivo 2027-1 dice "Sin novedad", pero la Columna J (Automatización) dice "NO".',
+                r1: 'Banner directo', r2: '3 a 5 días hábiles', cat: 'Tiempos (Columna J)',
+                r3: [
+                    { text: 'Aunque dice Sin novedad, Auto NO implica validación manual de trámites (3 a 5 días hábiles).', correct: true },
+                    { text: 'Por decir Sin novedad se aprueba en el transcurso del día.', correct: false },
+                    { text: 'Como Auto dice NO, debe escalarse por Ticket a Facultad.', correct: false }
+                ]
+            },
+            {
+                id: 12, program: 'Ingeniería en Seguridad de la Información', meta: 'Virtual • Sin novedad • Aut: NO',
+                caseText: 'Archivo indica "Sin novedad, aplica para todo tipo de trámites", pero Columna J dice "NO".',
+                r1: 'Banner directo', r2: '3 a 5 días hábiles', cat: 'Tiempos (Columna J)',
+                r3: [
+                    { text: 'Se radica por Banner normal, pero por Auto NO el tiempo de respuesta es de 3 a 5 días hábiles.', correct: true },
+                    { text: 'Se aprueba automáticamente en el transcurso del día.', correct: false },
+                    { text: 'Requiere aval de Facultad por Ticket.', correct: false }
+                ]
+            },
+            {
+                id: 13, program: 'Administración de Empresas (Presencial Medellín)', meta: 'Presencial Medellín • Sin novedad • Aut: SÍ',
+                caseText: 'Programa "Sin novedad" con Columna J en "SÍ". Queda aprobado (AP), pero no le carga la orden en fechas.',
+                r1: 'Banner directo', r2: 'En el transcurso del día', cat: 'Tiempos (Columna J)',
+                r3: [
+                    { text: 'Aprobación automática inmediata; si queda AP sin orden en fechas, pedir cargo al Backoffice por piso.', correct: true },
+                    { text: 'Derivar ticket a Mesa de Ayuda por "Orden de Matrícula".', correct: false },
+                    { text: 'Informar 3 a 5 días hábiles mientras se genera el cargo.', correct: false }
+                ]
+            },
+            {
+                id: 14, program: 'Diseño Digital (Virtual)', meta: 'Virtual • Sin novedad • Aut: SÍ',
+                caseText: 'Estudiante solicita reintegro a Diseño Digital Virtual ("Sin novedad", Automatización "SÍ").',
+                r1: 'Banner directo', r2: 'En el transcurso del día', cat: 'Rutas (Banner vs Ticket)',
+                r3: [
+                    { text: 'Aprobación automática en Banner/Smart Campus; recordar prohibición de derivar tickets por Orden de Matrícula.', correct: true },
+                    { text: 'Escalar por Ticket a Facultad para validar portafolio.', correct: false },
+                    { text: 'Informar 5 a 8 días hábiles por ser programa de diseño.', correct: false }
+                ]
+            },
+            {
+                id: 15, program: 'Maestría en Gerencia de Proyectos (Virtual)', meta: 'Virtual • Sin novedad • Aut: SÍ',
+                caseText: 'Programa "Sin novedad", Columna J en "SÍ", y el estudiante pregunta si puede aplicar Pronto Pago.',
+                r1: 'Banner directo', r2: 'En el transcurso del día', cat: 'Descuentos y Convenios',
+                r3: [
+                    { text: 'Aprobación automática en el día, aclarando que Posgrados y Reintegros NO tienen Pronto Pago (solo acumula Reintegro + Convenio).', correct: true },
+                    { text: 'Le aplica 4% de Pronto Pago por ser virtual y automático.', correct: false },
+                    { text: 'Por ser Maestría siempre debe escalarse por Ticket a Facultad.', correct: false }
+                ]
+            }
+        ];
+
+        // 4. FÁBRICA DE ESTADO INICIAL
+        function createDefaultWorld1() {
+            return {
+                status: 'not_started', // not_started | in_progress | completed
+                currentIndex: 0,
+                score: 0,
+                streak: 0,
+                maxStreak: 0,
+                catScores: {
+                    'Escala de Ingresantes': { got: 0, max: 30 },
+                    'Pronto Pago y Recargos': { got: 0, max: 30 },
+                    'Pago 50/50 y Financiación': { got: 0, max: 45 },
+                    'Cierre Consultivo': { got: 0, max: 45 }
+                },
+                mistakes: []
+            };
+        }
+
+        function createDefaultWorld2() {
+            return {
+                status: 'not_started',
+                currentIndex: 0,
+                score: 0,
+                streak: 0,
+                maxStreak: 0,
+                catScores: {
+                    'Rutas (Banner vs Ticket)': { got: 0, max: 45 },
+                    'Tiempos (Columna J)': { got: 0, max: 45 },
+                    'Transición y Simulación': { got: 0, max: 45 },
+                    'Descuentos y Convenios': { got: 0, max: 15 }
+                },
+                mistakes: []
+            };
+        }
+
+        let state = {
+            player: { name: '', avatarId: 'rocket' },
+            introSeen: false,
+            soundOn: true,
+            currentScreen: 'login', // login | intro | dashboard | world1 | world2 | feedback
+            feedbackWorld: 1,
+            world1: createDefaultWorld1(),
+            world2: createDefaultWorld2()
+        };
+
+        // Variables temporales de UI
+        let introIdx = 0;
+        let pendingResetWorld = 1;
+        let w2Selections = { r1: null, r2: null, r3: null };
+        let w2ShuffledR3 = [];
+        let w1AnsweredCurrent = false;
+        let w2AnsweredCurrent = false;
+
+        // 5. PERSISTENCIA AUTOMÁTICA EN LOCALSTORAGE
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                const ind = document.getElementById('autosave-indicator');
+                if (ind) {
+                    ind.classList.add('saving');
+                    ind.textContent = '💾 Guardado ✓';
+                    clearTimeout(window._saveTimer);
+                    window._saveTimer = setTimeout(() => {
+                        ind.classList.remove('saving');
+                        ind.textContent = '💾 Guardado automático';
+                    }, 1100);
+                }
+            } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.player) return false;
+                state = {
+                    ...state,
+                    ...parsed,
+                    world1: { ...createDefaultWorld1(), ...(parsed.world1 || {}) },
+                    world2: { ...createDefaultWorld2(), ...(parsed.world2 || {}) }
+                };
+                return Boolean(state.player.name);
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // 6. WEB AUDIO API (SONIDOS SUAVES)
+        let audioCtx = null;
+        function playSound(type) {
+            if (!state.soundOn) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(320, now + 0.05);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.start(now); osc.stop(now + 0.05);
+                } else if (type === 'ok') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.07);
+                    osc.frequency.setValueAtTime(783.99, now + 0.14);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now); osc.stop(now + 0.28);
+                } else if (type === 'bad') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(210, now);
+                    osc.frequency.linearRampToValueAtTime(140, now + 0.2);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now); osc.stop(now + 0.22);
+                } else if (type === 'win') {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'triangle';
+                        o.connect(g); g.connect(audioCtx.destination);
+                        o.frequency.setValueAtTime(f, now + i * 0.09);
+                        g.gain.setValueAtTime(0.11, now + i * 0.09);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.3);
+                        o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.3);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            state.soundOn = !state.soundOn;
+            document.getElementById('btn-sound').textContent = state.soundOn ? '🔊' : '🔇';
+            saveState();
+            if (state.soundOn) playSound('click');
+        }
+
+        // 7. CONFETI Y TOASTS
+        let confettiList = [], confettiRAF = null;
+        function launchConfetti(n = 55) {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#E6007E', '#00B4D8', '#10B981', '#F59E0B', '#FFFFFF'];
+            for (let i = 0; i < n; i++) {
+                confettiList.push({
+                    x: Math.random() * canvas.width, y: -10 - Math.random() * 60,
+                    w: 6 + Math.random() * 5, h: 4 + Math.random() * 5,
+                    vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4,
+                    rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 0.2,
+                    color: colors[i % colors.length], life: 1
+                });
+            }
+            if (!confettiRAF) {
+                const loop = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    confettiList = confettiList.filter(p => p.y < canvas.height + 20 && p.life > 0);
+                    confettiList.forEach(p => {
+                        p.x += p.vx; p.y += p.vy; p.rot += p.vrot; p.life -= 0.007;
+                        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+                        ctx.globalAlpha = Math.max(0, p.life);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        ctx.restore();
+                    });
+                    if (confettiList.length) confettiRAF = requestAnimationFrame(loop);
+                    else { ctx.clearRect(0, 0, canvas.width, canvas.height); confettiRAF = null; }
+                };
+                loop();
+            }
+        }
+
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            const t = document.createElement('div');
+            t.className = `toast ${type}`;
+            t.textContent = msg;
+            c.appendChild(t);
+            setTimeout(() => {
+                t.style.opacity = '0';
+                t.style.transition = 'opacity 0.3s';
+                setTimeout(() => t.remove(), 300);
+            }, 3000);
+        }
+
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // 8. NAVEGACIÓN DE PANTALLAS
+        function setScreen(screenName, persist = true) {
+            const all = ['screen-login', 'screen-intro', 'screen-dashboard', 'screen-world1', 'screen-world2', 'screen-feedback'];
+            all.forEach(id => document.getElementById(id).classList.add('hidden'));
+            document.getElementById('screen-' + screenName).classList.remove('hidden');
+
+            const header = document.getElementById('game-header');
+            const backBtn = document.getElementById('btn-back-worlds');
+            if (screenName === 'login' || screenName === 'intro') {
+                header.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+                if (screenName === 'dashboard') backBtn.classList.add('hidden');
+                else backBtn.classList.remove('hidden');
+            }
+
+            state.currentScreen = screenName;
+            if (persist) saveState();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function returnToDashboard() {
+            playSound('click');
+            updateHeaderAndDashboard();
+            setScreen('dashboard', true);
+        }
+
+        // 9. LOGIN Y AVATARES
+        function renderAvatars() {
+            const grid = document.getElementById('avatar-grid');
+            grid.innerHTML = '';
+            AVATARS.forEach(av => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `avatar-opt ${state.player.avatarId === av.id ? 'active' : ''}`;
+                btn.innerHTML = `<span class="emoji">${av.emoji}</span><span class="role">${av.role}</span>`;
+                btn.onclick = () => {
+                    playSound('click');
+                    state.player.avatarId = av.id;
+                    renderAvatars();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function startMission() {
+            const val = document.getElementById('input-name').value.trim();
+            if (val.length < 2) {
+                playSound('bad');
+                showToast('Ingresa tu nombre o nickname para comenzar.', 'error');
+                document.getElementById('input-name').focus();
+                return;
+            }
+            playSound('ok');
+            state.player.name = val;
+            saveState();
+
+            if (state.introSeen) {
+                updateHeaderAndDashboard();
+                setScreen('dashboard', true);
+            } else {
+                introIdx = 0;
+                renderIntro();
+                setScreen('intro', true);
+            }
+        }
+
+        // 10. INTRO NARRATIVA
+        function renderIntro() {
+            const s = INTRO_SLIDES[introIdx];
+            document.getElementById('intro-emoji').textContent = s.emoji;
+            document.getElementById('intro-tag').textContent = s.tag;
+            document.getElementById('intro-title').textContent = s.title;
+            document.getElementById('intro-text').textContent = s.text;
+            const dots = document.getElementById('intro-dots').children;
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].className = i === introIdx ? 'dot active' : 'dot';
+            }
+            document.getElementById('intro-btn-next').textContent =
+                introIdx === INTRO_SLIDES.length - 1 ? '🚀 ¡Ir al Dashboard!' : 'Siguiente ➡️';
+        }
+
+        function nextIntroSlide() {
+            playSound('click');
+            if (introIdx < INTRO_SLIDES.length - 1) {
+                introIdx++;
+                renderIntro();
+            } else {
+                finishIntro();
+            }
+        }
+
+        function finishIntro() {
+            playSound('click');
+            state.introSeen = true;
+            updateHeaderAndDashboard();
+            setScreen('dashboard', true);
+        }
+
+        // 11. HEADER & DASHBOARD DINÁMICO (SIN INICIAR / EN PROGRESO / COMPLETADO)
+        function getGlobalRank(totalPts) {
+            if (totalPts >= 260) return { emoji: '🥇', name: 'Leyenda Poli' };
+            if (totalPts >= 190) return { emoji: '🥈', name: 'Especialista' };
+            if (totalPts >= 100) return { emoji: '🥉', name: 'Estratega' };
+            return { emoji: '🌱', name: 'Novato Poli' };
+        }
+
+        function updateComboUI(streak) {
+            const el = document.getElementById('hdr-combo');
+            if (streak >= 2) {
+                document.getElementById('hdr-combo-val').textContent = streak;
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        function updateHeaderAndDashboard() {
+            const av = AVATARS.find(a => a.id === state.player.avatarId) || AVATARS[5];
+            const totalPts = state.world1.score + state.world2.score;
+            const rank = getGlobalRank(totalPts);
+
+            document.getElementById('hdr-avatar').textContent = av.emoji;
+            document.getElementById('hdr-name').textContent = state.player.name || 'Asesor Poli';
+            document.getElementById('hdr-role').textContent = av.role;
+            document.getElementById('hdr-rank').textContent = `${rank.emoji} ${rank.name}`;
+            document.getElementById('hdr-pts').textContent = totalPts;
+            document.getElementById('btn-sound').textContent = state.soundOn ? '🔊' : '🔇';
+            document.getElementById('dash-name').textContent = state.player.name || 'Asesor';
+
+            // Habilitar botón de pantallazo si completó al menos 1 mundo
+            const canShot = state.world1.status === 'completed' || state.world2.status === 'completed';
+            document.getElementById('btn-open-screenshot').disabled = !canShot;
+
+            // Render estado Mundo 1
+            renderWorldCard(1, state.world1, WORLD1_DATA.length, 'retos', 'btn-primary');
+            // Render estado Mundo 2
+            renderWorldCard(2, state.world2, WORLD2_DATA.length, 'casos', 'btn-cyan');
+        }
+
+        function renderWorldCard(num, wData, totalItems, unit, primaryClass) {
+            const badge = document.getElementById(`w${num}-badge`);
+            const progLabel = document.getElementById(`w${num}-prog-label`);
+            const ptsEl = document.getElementById(`w${num}-pts`);
+            const barEl = document.getElementById(`w${num}-bar`);
+            const actions = document.getElementById(`w${num}-actions`);
+
+            ptsEl.textContent = wData.score;
+            const doneCount = wData.status === 'completed' ? totalItems : wData.currentIndex;
+            const pct = Math.round((doneCount / totalItems) * 100);
+            barEl.style.width = `${pct}%`;
+            progLabel.textContent = `Avance: ${doneCount}/${totalItems} ${unit}`;
+
+            actions.innerHTML = '';
+            if (wData.status === 'not_started') {
+                badge.className = 'status-badge status-none';
+                badge.textContent = 'Sin iniciar';
+                actions.innerHTML = `<button onclick="openWorld(${num})" class="btn ${primaryClass}" style="flex:1;">▶ Iniciar Mundo ${num}</button>`;
+            } else if (wData.status === 'in_progress') {
+                badge.className = 'status-badge status-progress';
+                badge.textContent = `⏸ En progreso (${num === 1 ? 'Reto' : 'Caso'} ${wData.currentIndex + 1}/${totalItems})`;
+                actions.innerHTML = `
+                    <button onclick="openWorld(${num})" class="btn btn-gold" style="flex:1;">▶ Continuar donde quedé</button>
+                    <button onclick="askResetWorld(${num})" class="btn btn-ghost">↺ Reiniciar mundo</button>
+                `;
+            } else {
+                badge.className = 'status-badge status-done';
+                badge.textContent = `✅ Completado (${wData.score}/150 pts)`;
+                actions.innerHTML = `
+                    <button onclick="openFeedback(${num})" class="btn ${primaryClass}" style="flex:1;">📊 Ver Feedback</button>
+                    <button onclick="askResetWorld(${num})" class="btn btn-ghost">↺ Jugar de nuevo</button>
+                `;
+            }
+        }
+
+        // 12. ABRIR O CONTINUAR MUNDOS
+        function openWorld(num) {
+            playSound('click');
+            if (num === 1) {
+                if (state.world1.status === 'not_started') {
+                    state.world1.status = 'in_progress';
+                    state.world1.currentIndex = 0;
+                }
+                renderW1();
+                setScreen('world1', true);
+            } else {
+                if (state.world2.status === 'not_started') {
+                    state.world2.status = 'in_progress';
+                    state.world2.currentIndex = 0;
+                }
+                renderW2();
+                setScreen('world2', true);
+            }
+        }
+
+        // 13. LÓGICA MUNDO 1 (14 RETOS)
+        function renderW1() {
+            const w1 = state.world1;
+            const q = WORLD1_DATA[w1.currentIndex];
+            w1AnsweredCurrent = false;
+
+            updateComboUI(w1.streak);
+            document.getElementById('w1-q-num').textContent = w1.currentIndex + 1;
+            document.getElementById('w1-live-pts').textContent = w1.score;
+            document.getElementById('w1-live-bar').style.width = `${((w1.currentIndex + 1) / WORLD1_DATA.length) * 100}%`;
+
+            const mech = document.getElementById('w1-mechanic');
+            mech.textContent = q.mechanic;
+            mech.className = q.boss ? 'mechanic-pill boss-pill' : 'mechanic-pill';
+            document.getElementById('w1-pts-tag').textContent = `${q.pts} pts`;
+            document.getElementById('w1-cat').textContent = q.category;
+            document.getElementById('w1-question').textContent = q.question;
+
+            document.getElementById('w1-feedback').classList.add('hidden');
+            const box = document.getElementById('w1-options');
+            box.innerHTML = '';
+            box.className = q.type === 'platzi' ? 'platzi-grid' : '';
+            if (q.type !== 'platzi') {
+                box.style.display = 'flex';
+                box.style.flexDirection = 'column';
+                box.style.gap = '10px';
+            } else {
+                box.style = '';
+            }
+
+            const opts = q.type === 'platzi' ? q.options : shuffle(q.options);
+            opts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = q.type === 'platzi' ? 'option-btn platzi-btn' : 'option-btn';
+                if (q.type === 'platzi') {
+                    btn.textContent = opt.text;
+                } else {
+                    btn.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + i)}</span><span>${opt.text}</span>`;
+                }
+                btn.onclick = () => handleW1Answer(btn, opt, opts, q);
+                box.appendChild(btn);
+            });
+        }
+
+        function handleW1Answer(clickedBtn, opt, allOpts, q) {
+            if (w1AnsweredCurrent) return;
+            w1AnsweredCurrent = true;
+
+            const buttons = Array.from(document.getElementById('w1-options').children);
+            buttons.forEach((b, i) => {
+                b.disabled = true;
+                if (allOpts[i].correct) b.classList.add('correct');
+            });
+
+            const w1 = state.world1;
+            const fb = document.getElementById('w1-feedback');
+            const fbIcon = document.getElementById('w1-fb-icon');
+            const fbTitle = document.getElementById('w1-fb-title');
+
+            if (opt.correct) {
+                playSound('ok');
+                w1.score += q.pts;
+                w1.streak += 1;
+                if (w1.streak > w1.maxStreak) w1.maxStreak = w1.streak;
+                w1.catScores[q.category].got += q.pts;
+                if (w1.streak >= 3) launchConfetti(28);
+
+                fb.className = 'feedback-panel feedback-ok';
+                fbIcon.textContent = '✅';
+                fbTitle.textContent = `¡Excelente! +${q.pts} PoliPuntos ${w1.streak >= 2 ? '• 🔥 Racha x' + w1.streak : ''}`;
+                fbTitle.style.color = '#34D399';
+            } else {
+                playSound('bad');
+                clickedBtn.classList.add('wrong');
+                w1.streak = 0;
+                w1.mistakes.push(`${q.category}: ${q.feedback}`);
+
+                fb.className = 'feedback-panel feedback-bad';
+                fbIcon.textContent = '❌';
+                fbTitle.textContent = '¡Ojo con este detalle! (0 pts)';
+                fbTitle.style.color = '#FCA5A5';
+            }
+
+            document.getElementById('w1-fb-text').textContent = q.feedback;
+            document.getElementById('w1-live-pts').textContent = w1.score;
+            document.getElementById('hdr-pts').textContent = state.world1.score + state.world2.score;
+            updateComboUI(w1.streak);
+
+            // Avanzar el índice guardado de inmediato para que si recarga tras responder no repita ni pierda puntos
+            if (w1.currentIndex < WORLD1_DATA.length - 1) {
+                w1.currentIndex += 1;
+            } else {
+                w1.status = 'completed';
+            }
+            saveState();
+
+            document.getElementById('w1-btn-next').textContent =
+                w1.status === 'completed' ? '🏆 Ver Diagnóstico Final' : 'Siguiente Reto ➡️';
+            fb.classList.remove('hidden');
+        }
+
+        function nextW1() {
+            playSound('click');
+            if (state.world1.status === 'completed') {
+                playSound('win');
+                launchConfetti(85);
+                openFeedback(1);
+            } else {
+                renderW1();
+            }
+        }
+
+        // 14. LÓGICA MUNDO 2 (15 CASOS - PANEL DE MANDO)
+        const R1_LIST = ['Banner directo', 'Ticket a Facultad'];
+        const R2_LIST = ['En el transcurso del día', '3 a 5 días hábiles', '5 a 8 días hábiles'];
+
+        function renderW2() {
+            const w2 = state.world2;
+            const c = WORLD2_DATA[w2.currentIndex];
+            w2AnsweredCurrent = false;
+            w2Selections = { r1: null, r2: null, r3: null };
+            w2ShuffledR3 = shuffle(c.r3);
+
+            updateComboUI(w2.streak);
+            document.getElementById('w2-q-num').textContent = w2.currentIndex + 1;
+            document.getElementById('w2-live-pts').textContent = w2.score;
+            document.getElementById('w2-live-bar').style.width = `${((w2.currentIndex + 1) / WORLD2_DATA.length) * 100}%`;
+            document.getElementById('w2-program').textContent = c.program;
+            document.getElementById('w2-meta').textContent = c.meta;
+            document.getElementById('w2-case').textContent = c.caseText;
+
+            document.getElementById('w2-feedback').classList.add('hidden');
+            document.getElementById('w2-exec-wrap').classList.remove('hidden');
+
+            const r1Box = document.getElementById('w2-r1');
+            r1Box.innerHTML = '';
+            R1_LIST.forEach(val => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'option-btn mini-choice';
+                b.dataset.val = val;
+                b.textContent = val === 'Banner directo' ? '🖥️ Banner directo' : '🎫 Ticket a Facultad';
+                b.onclick = () => selectW2('r1', val, r1Box, b);
+                r1Box.appendChild(b);
+            });
+
+            const r2Box = document.getElementById('w2-r2');
+            r2Box.innerHTML = '';
+            R2_LIST.forEach(val => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'option-btn mini-choice';
+                b.dataset.val = val;
+                b.textContent = val;
+                b.onclick = () => selectW2('r2', val, r2Box, b);
+                r2Box.appendChild(b);
+            });
+
+            const r3Box = document.getElementById('w2-r3');
+            r3Box.innerHTML = '';
+            w2ShuffledR3.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'option-btn';
+                b.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + i)}</span><span>${opt.text}</span>`;
+                b.onclick = () => selectW2('r3', i, r3Box, b);
+                r3Box.appendChild(b);
+            });
+        }
+
+        function selectW2(key, val, container, btn) {
+            if (w2AnsweredCurrent) return;
+            playSound('click');
+            w2Selections[key] = val;
+            Array.from(container.children).forEach(el => el.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        function executeW2Case() {
+            if (w2AnsweredCurrent) return;
+            if (w2Selections.r1 === null || w2Selections.r2 === null || w2Selections.r3 === null) {
+                playSound('bad');
+                showToast('Selecciona las 3 decisiones antes de ejecutar la gestión.', 'error');
+                return;
+            }
+            w2AnsweredCurrent = true;
+
+            const w2 = state.world2;
+            const c = WORLD2_DATA[w2.currentIndex];
+            const ok1 = w2Selections.r1 === c.r1;
+            const ok2 = w2Selections.r2 === c.r2;
+            const ok3 = w2ShuffledR3[w2Selections.r3].correct;
+
+            const hits = (ok1 ? 1 : 0) + (ok2 ? 1 : 0) + (ok3 ? 1 : 0);
+            const earned = hits === 3 ? 10 : hits === 2 ? 6 : hits === 1 ? 3 : 0;
+
+            // Pintar botones
+            Array.from(document.getElementById('w2-r1').children).forEach(b => {
+                b.disabled = true;
+                if (b.dataset.val === c.r1) b.classList.add('correct');
+                else if (b.dataset.val === w2Selections.r1 && !ok1) b.classList.add('wrong');
+            });
+            Array.from(document.getElementById('w2-r2').children).forEach(b => {
+                b.disabled = true;
+                if (b.dataset.val === c.r2) b.classList.add('correct');
+                else if (b.dataset.val === w2Selections.r2 && !ok2) b.classList.add('wrong');
+            });
+            Array.from(document.getElementById('w2-r3').children).forEach((b, i) => {
+                b.disabled = true;
+                if (w2ShuffledR3[i].correct) b.classList.add('correct');
+                else if (i === w2Selections.r3 && !ok3) b.classList.add('wrong');
+            });
+
+            // Sumar a sub-competencias
+            if (ok1) w2.catScores['Rutas (Banner vs Ticket)'].got += 3;
+            if (ok2) w2.catScores['Tiempos (Columna J)'].got += 3;
+            if (ok3 && w2.catScores[c.cat]) w2.catScores[c.cat].got += 4;
+
+            w2.score += earned;
+            if (hits === 3) {
+                playSound('ok');
+                w2.streak += 1;
+                if (w2.streak > w2.maxStreak) w2.maxStreak = w2.streak;
+                if (w2.streak >= 2) launchConfetti(28);
+            } else {
+                playSound(hits > 0 ? 'click' : 'bad');
+                w2.streak = 0;
+                const errs = [];
+                if (!ok1) errs.push(`Ruta: ${c.r1}`);
+                if (!ok2) errs.push(`Tiempo: ${c.r2}`);
+                if (!ok3) errs.push('Regla clave 2027-1');
+                w2.mistakes.push(`${c.program} (${errs.join(' | ')})`);
+            }
+
+            document.getElementById('w2-live-pts').textContent = w2.score;
+            document.getElementById('hdr-pts').textContent = state.world1.score + state.world2.score;
+            document.getElementById('w2-exec-wrap').classList.add('hidden');
+            updateComboUI(w2.streak);
+
+            // Feedback visual
+            const fb = document.getElementById('w2-feedback');
+            const fbTitle = document.getElementById('w2-fb-title');
+            const fbPts = document.getElementById('w2-fb-pts');
+            const correctR3Text = c.r3.find(x => x.correct).text;
+
+            if (hits === 3) {
+                fb.className = 'feedback-panel feedback-ok';
+                fbTitle.textContent = '✅ ¡Gestión Perfecta 2027-1!';
+                fbTitle.style.color = '#34D399';
+            } else if (hits > 0) {
+                fb.className = 'feedback-panel feedback-warn';
+                fbTitle.textContent = `⚠️ Gestión Parcial (${hits}/3 aciertos)`;
+                fbTitle.style.color = '#FCD34D';
+            } else {
+                fb.className = 'feedback-panel feedback-bad';
+                fbTitle.textContent = '❌ Gestión Incorrecta — Revisa Novedades 2027-1';
+                fbTitle.style.color = '#FCA5A5';
+            }
+            fbPts.textContent = `+${earned} / 10 pts`;
+            document.getElementById('w2-fb-details').innerHTML = `
+                <div><strong>Ruta:</strong> ${ok1 ? '✅' : '❌'} ${c.r1} &nbsp;|&nbsp; <strong>Tiempo:</strong> ${ok2 ? '✅' : '❌'} ${c.r2}</div>
+                <div><strong>Regla 2027-1:</strong> ${correctR3Text}</div>
+            `;
+
+            // Avanzar índice guardado
+            if (w2.currentIndex < WORLD2_DATA.length - 1) {
+                w2.currentIndex += 1;
+            } else {
+                w2.status = 'completed';
+            }
+            saveState();
+
+            document.getElementById('w2-btn-next').textContent =
+                w2.status === 'completed' ? '🏆 Ver Diagnóstico Final' : 'Siguiente Caso ➡️';
+            fb.classList.remove('hidden');
+        }
+
+        function nextW2() {
+            playSound('click');
+            if (state.world2.status === 'completed') {
+                playSound('win');
+                launchConfetti(85);
+                openFeedback(2);
+            } else {
+                renderW2();
+            }
+        }
+
+        // 15. DIAGNÓSTICO FINAL DE MUNDO
+        function openFeedback(worldNum) {
+            state.feedbackWorld = worldNum;
+            const data = worldNum === 1 ? state.world1 : state.world2;
+            const acc = Math.round((data.score / 150) * 100);
+            const medal = acc >= 85 ? { e: '🥇', n: 'Leyenda Poli' } : acc >= 65 ? { e: '🥈', n: 'Estratega Pro' } : { e: '🥉', n: 'En Entrenamiento' };
+
+            document.getElementById('fb-medal-icon').textContent = medal.e;
+            document.getElementById('fb-world-tag').textContent = `DIAGNÓSTICO FINAL • MUNDO ${worldNum}`;
+            document.getElementById('fb-medal-name').textContent = medal.n;
+            document.getElementById('fb-score').textContent = data.score;
+            document.getElementById('fb-acc').textContent = `${acc}%`;
+            document.getElementById('fb-streak').textContent = `🔥 ${data.maxStreak}`;
+
+            const catsBox = document.getElementById('fb-cats');
+            catsBox.innerHTML = '';
+            Object.entries(data.catScores).forEach(([name, obj]) => {
+                const p = obj.max ? Math.min(100, Math.round((obj.got / obj.max) * 100)) : 0;
+                const color = p >= 80 ? '#10B981' : p >= 50 ? '#F59E0B' : '#EF4444';
+                const icon = p >= 80 ? '🟢' : p >= 50 ? '🟡' : '🔴';
+                catsBox.innerHTML += `
+                    <div>
+                        <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:4px;">
+                            <span>${icon} ${name}</span>
+                            <span style="color:var(--text-muted);">${p}%</span>
+                        </div>
+                        <div class="progress-track" style="height:9px;">
+                            <div class="progress-fill" style="width:${p}%;background:${color};"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const studyBox = document.getElementById('fb-study');
+            studyBox.innerHTML = '';
+            if (data.mistakes.length === 0) {
+                studyBox.innerHTML = `<li style="color:var(--green);font-weight:700;">¡Dominio total! No registraste errores en este mundo.</li>`;
+            } else {
+                data.mistakes.slice(0, 6).forEach(m => {
+                    const li = document.createElement('li');
+                    li.textContent = m;
+                    studyBox.appendChild(li);
+                });
+            }
+
+            updateComboUI(0);
+            updateHeaderAndDashboard();
+            setScreen('feedback', true);
+        }
+
+        // 16. TARJETA OFICIAL DE PANTALLAZO (TEAMS)
+        function openScreenshotModal() {
+            playSound('click');
+            const av = AVATARS.find(a => a.id === state.player.avatarId) || AVATARS[5];
+            const w1 = state.world1.score;
+            const w2 = state.world2.score;
+            const total = w1 + w2;
+            const rank = getGlobalRank(total);
+            const now = new Date();
+            const initials = (state.player.name || 'PG').replace(/[^a-zA-Z]/g, '').slice(0, 2).toUpperCase() || 'PG';
+            const code = `PG-${initials}${total}-${String(now.getTime()).slice(-4)}`;
+
+            document.getElementById('sc-avatar').textContent = av.emoji;
+            document.getElementById('sc-name').textContent = state.player.name || 'Asesor Poli';
+            document.getElementById('sc-date').textContent = `${now.toLocaleDateString('es-CO')} • ${now.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })}`;
+            document.getElementById('sc-code').textContent = code;
+            document.getElementById('sc-total').textContent = total;
+            document.getElementById('sc-rank-emoji').textContent = rank.emoji;
+            document.getElementById('sc-rank-name').textContent = rank.name;
+
+            document.getElementById('sc-w1').textContent = w1;
+            document.getElementById('sc-w1-bar').style.width = `${Math.round((w1 / 150) * 100)}%`;
+            document.getElementById('sc-w2').textContent = w2;
+            document.getElementById('sc-w2-bar').style.width = `${Math.round((w2 / 150) * 100)}%`;
+
+            const allCats = [
+                ...(state.world1.status === 'completed' ? Object.entries(state.world1.catScores) : []),
+                ...(state.world2.status === 'completed' ? Object.entries(state.world2.catScores) : [])
+            ].map(([k, v]) => ({ name: k, pct: v.max ? Math.round((v.got / v.max) * 100) : 0 }));
+
+            const str = allCats.filter(c => c.pct >= 80).map(c => c.name);
+            const foc = allCats.filter(c => c.pct < 75).map(c => c.name);
+            document.getElementById('sc-strengths').textContent = str.length ? str.slice(0, 3).join(', ') : 'En consolidación.';
+            document.getElementById('sc-focus').textContent = foc.length ? foc.slice(0, 3).join(', ') : '¡Sin focos críticos!';
+
+            document.getElementById('modal-screenshot').classList.remove('hidden');
+        }
+
+        function copySummaryText() {
+            const total = state.world1.score + state.world2.score;
+            const rank = getGlobalRank(total);
+            const code = document.getElementById('sc-code').textContent;
+            const txt = `🏆 POLIGAME 2027-1 | REPORTE POLIPUNTOS\n👤 Asesor: ${state.player.name}\n💳 Mundo 1 (Matrículas): ${state.world1.score}/150 pts\n🧭 Mundo 2 (Reintegros): ${state.world2.score}/150 pts\n⭐ TOTAL: ${total}/300 PoliPuntos (${rank.emoji} ${rank.name})\n🔑 Código: ${code}`;
+
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                playSound('ok');
+                showToast('¡Resumen copiado para pegar en Teams!', 'success');
+            } catch (e) {
+                showToast('No se pudo copiar automáticamente.', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // 17. MODALES DE REINICIO
+        function openChangePlayerModal() {
+            playSound('click');
+            document.getElementById('modal-change-player').classList.remove('hidden');
+        }
+
+        function confirmChangePlayer() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        }
+
+        function askResetWorld(num) {
+            playSound('click');
+            pendingResetWorld = num;
+            document.getElementById('rw-title').textContent = `¿Reiniciar Mundo ${num}?`;
+            document.getElementById('modal-reset-world').classList.remove('hidden');
+        }
+
+        function confirmResetWorld() {
+            if (pendingResetWorld === 1) state.world1 = createDefaultWorld1();
+            else state.world2 = createDefaultWorld2();
+            saveState();
+            closeModal('modal-reset-world');
+            updateHeaderAndDashboard();
+            showToast(`Mundo ${pendingResetWorld} reiniciado.`, 'info');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // 18. ARRANQUE Y RESTAURACIÓN AUTOMÁTICA DE SESIÓN
+        window.onload = function () {
+            const hasSaved = loadState();
+            renderAvatars();
+
+            if (hasSaved) {
+                document.getElementById('input-name').value = state.player.name;
+                updateHeaderAndDashboard();
+
+                const target = state.currentScreen || 'dashboard';
+                if (target === 'world1' && state.world1.status !== 'completed') {
+                    renderW1();
+                    setScreen('world1', false);
+                    showToast('💾 ¡Avance recuperado! Continuando donde quedaste.', 'success');
+                } else if (target === 'world2' && state.world2.status !== 'completed') {
+                    renderW2();
+                    setScreen('world2', false);
+                    showToast('💾 ¡Avance recuperado! Continuando donde quedaste.', 'success');
+                } else if (target === 'feedback') {
+                    openFeedback(state.feedbackWorld || 1);
+                    showToast('💾 ¡Avance recuperado! Continuando donde quedaste.', 'success');
+                } else if (target === 'intro' && !state.introSeen) {
+                    introIdx = 0;
+                    renderIntro();
+                    setScreen('intro', false);
+                } else {
+                    setScreen('dashboard', false);
+                    if (state.world1.status !== 'not_started' || state.world2.status !== 'not_started') {
+                        showToast('💾 ¡Avance recuperado! Continuando donde quedaste.', 'success');
+                    }
+                }
+            } else {
+                setScreen('login', false);
+            }
+        };
+    </script>
+</body>
+</html>
