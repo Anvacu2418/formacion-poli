@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terapia de Choque Comercial | Ruta Formativa Diciembre - Poli</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            poli: {
+              navy: '#0F2942',
+              navyLight: '#1A3E63',
+              teal: '#00A896',
+              tealLight: '#E6F6F4',
+              amber: '#F4A261',
+              amberLight: '#FEF4EC',
+              bg: '#F8FAFC',
+              slate: '#334155'
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0F2942;
+      color: #1E293B;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Slide Transitions */
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px) scale(0.99);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      background-color: #F8FAFC;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* 3D Flip Cards */
+    .flip-card {
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Smooth Accordion */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.3s ease;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Subtle custom scrollbar for small viewports */
+    .slide-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slide-body::-webkit-scrollbar-thumb {
+      background-color: rgba(15, 41, 66, 0.15);
+      border-radius: 999px;
+    }
+
+    /* Ambient decorative blobs */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(15, 41, 66, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center bg-slate-900">
+
+  <!-- Main Widescreen Presentation Container -->
+  <div id="deck-container" class="relative w-full h-full max-w-[1600px] max-h-[900px] bg-poli-bg shadow-2xl overflow-hidden flex flex-col">
+
+    <!-- Top Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-200 z-30 shrink-0">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-poli-teal via-poli-navy to-poli-amber transition-all duration-500" style="width: 12.5%;"></div>
+    </div>
+
+    <!-- Top Subtle Header (Hidden on Slide 1 & 8 for clean cover/outro) -->
+    <header id="deck-header" class="hidden px-8 pt-4 pb-2 flex items-center justify-between border-b border-slate-200/70 bg-white/80 backdrop-blur-sm z-20 shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-poli-navy flex items-center justify-center text-white font-display font-bold text-sm shadow-sm">
+          PG
+        </div>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-poli-teal block leading-none">Ruta Formativa • Diciembre 2026</span>
+          <span class="text-sm font-display font-bold text-poli-navy">Terapia de Choque Comercial</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-poli-teal animate-pulse"></span>
+        <span>Rematrícula & Servicio • Politécnico Grancolombiano</span>
+      </div>
+    </header>
+
+    <!-- SLIDES VIEWPORT -->
+    <main class="relative flex-1 w-full h-full overflow-hidden">
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 1: PORTADA DE ALTO IMPACTO -->
+      <!-- ========================================================= -->
+      <section class="slide active bg-gradient-to-br from-poli-navy via-[#133556] to-[#0B1F33] text-white p-8 md:p-14 justify-between" data-slide="1">
+        <!-- Decorative Circles -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-poli-teal/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-24 w-[28rem] h-[28rem] rounded-full bg-poli-amber/15 blur-3xl pointer-events-none"></div>
+
+        <!-- Top Badge -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
+            <span class="w-2.5 h-2.5 rounded-full bg-poli-amber"></span>
+            <span class="text-xs md:text-sm font-semibold tracking-wide text-slate-100">Ruta Formativa • Diciembre 2026 | Politécnico Grancolombiano</span>
+          </div>
+          <div class="text-xs font-semibold uppercase tracking-widest text-poli-teal bg-poli-teal/10 border border-poli-teal/30 px-3.5 py-1.5 rounded-lg">
+            Equipo de Rematrícula & Servicio
+          </div>
+        </div>
+
+        <!-- Center Hero Content -->
+        <div class="relative z-10 max-w-4xl my-auto space-y-6">
+          <div class="inline-block px-3 py-1 rounded-md bg-poli-amber/20 text-poli-amber font-semibold text-sm tracking-wide">
+            ⚡ RETO COMERCIAL DE CIERRE DE AÑO
+          </div>
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight leading-[1.12]">
+            Terapia de Choque Comercial: <br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-poli-teal via-teal-300 to-poli-amber">
+              De Informadores Tibios a Estrategas de Cierre
+            </span>
+          </h1>
+          <p class="text-lg md:text-xl text-slate-200 font-normal max-w-3xl leading-relaxed">
+            “La rematrícula es nuestro servicio más importante: <strong class="text-white font-semibold">un servicio con intención clara hacia el pago o el reintegro</strong>.”
+          </p>
+        </div>
+
+        <!-- Bottom Manifesto Card -->
+        <div class="relative z-10 bg-white/10 border border-white/15 backdrop-blur-md rounded-2xl p-5 md:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-poli-amber/20 border border-poli-amber/40 flex items-center justify-center shrink-0 text-poli-amber mt-0.5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+              <span class="text-xs uppercase tracking-wider font-bold text-poli-amber block mb-1">Nuestro Manifiesto de Diciembre</span>
+              <p class="text-sm md:text-base text-slate-100 leading-snug">
+                “No vendemos en frío; negociamos el futuro académico donde ambos ganamos. Pero <span class="underline decoration-poli-teal decoration-2 underline-offset-4 font-semibold">servir sin intención de cierre es dejar al estudiante a mitad de camino</span>.”
+              </p>
+            </div>
+          </div>
+          <button onclick="nextSlide()" class="shrink-0 px-5 py-3 rounded-xl bg-poli-teal hover:bg-teal-500 text-white font-display font-bold text-sm shadow-lg shadow-poli-teal/25 transition flex items-center gap-2 cursor-pointer">
+            <span>Iniciar Ruta</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 2: EL DIAGNÓSTICO (¿POR QUÉ TERAPIA DE CHOQUE?) -->
+      <!-- ========================================================= -->
+      <section class="slide bg-grid-pattern px-8 md:px-12 py-6 justify-between overflow-y-auto slide-body" data-slide="2">
+        <div class="max-w-6xl mx-auto w-full flex flex-col h-full justify-between gap-4">
+          <!-- Title & Diagnostic Banner -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-poli-amberLight text-amber-800 text-xs font-bold uppercase tracking-wider border border-poli-amber/30">
+                01 • Diagnóstico Grupo Primario & Auditorías
+              </span>
+              <span class="text-xs text-slate-500 font-medium">💡 Haz clic en cada tarjeta para descubrir el contraste</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-display font-extrabold text-poli-navy">
+              ¿Por qué necesitamos una <span class="text-poli-teal">Terapia de Choque</span> hoy?
+            </h2>
+
+            <!-- Gap Alert Box -->
+            <div class="bg-white border-l-4 border-poli-amber rounded-xl p-4 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <h3 class="text-sm font-bold text-poli-navy flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-poli-amber"></span>
+                  La Brecha Detectada (Calidad & AUDIA):
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  El equipo domina los procesos y es amable, pero cae en una <strong class="text-poli-navy">postura “tibia”</strong>: entrega el dato, resuelve la duda superficial y cuelga esperando que el estudiante decida y pague solo.
+                </p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200/80">
+                <div class="text-center">
+                  <span class="block text-xs text-slate-400 font-semibold">HOY</span>
+                  <span class="text-xs font-bold text-amber-600">Informador Pasivo</span>
+                </div>
+                <svg class="w-5 h-5 text-poli-teal" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                <div class="text-center">
+                  <span class="block text-xs text-slate-400 font-semibold">META DIC</span>
+                  <span class="text-xs font-bold text-poli-teal">Estratega de Cierre</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Interactive Flip Cards (Analogies) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 flex-1 min-h-[270px] max-h-[340px]">
+            <!-- Card 1 -->
+            <div class="flip-card h-full" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner shadow-md rounded-2xl">
+                <!-- Front -->
+                <div class="flip-card-front bg-white border border-slate-200 p-6">
+                  <div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4 border border-amber-200/60">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Analogía 1 • Modo Tibio</span>
+                    <h3 class="text-xl font-display font-bold text-poli-navy mt-1">El Mesero que lee la carta</h3>
+                    <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                      Te entrega el menú, te dice cuánto cuesta cada plato y se retira diciendo: <em>“Cualquier cosa me avisa si decide pedir”</em>.
+                    </p>
+                  </div>
+                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-poli-teal">
+                    <span>Clic para ver el Estratega</span>
+                    <span>↻ Girar</span>
+                  </div>
+                </div>
+                <!-- Back -->
+                <div class="flip-card-back bg-poli-navy text-white p-6 border border-poli-navyLight">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-md bg-poli-teal/20 text-poli-teal text-xs font-bold uppercase tracking-wider">Modo Estratega Poli</span>
+                    <h3 class="text-xl font-display font-bold text-white mt-3">El Sommelier Consultivo</h3>
+                    <p class="text-sm text-slate-200 mt-3 leading-relaxed">
+                      Indaga qué te gusta, entiende tu ocasión y te recomienda el <strong class="text-poli-amber">maridaje exacto</strong> (financiación, horarios, reintegro) para cerrar la experiencia con éxito.
+                    </p>
+                  </div>
+                  <div class="pt-3 border-t border-white/10 text-xs text-poli-teal font-semibold flex justify-between">
+                    <span>No recitamos procesos, diseñamos soluciones</span>
+                    <span>↺</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="flip-card h-full" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner shadow-md rounded-2xl">
+                <!-- Front -->
+                <div class="flip-card-front bg-white border border-slate-200 p-6">
+                  <div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4 border border-amber-200/60">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Analogía 2 • Modo Tibio</span>
+                    <h3 class="text-xl font-display font-bold text-poli-navy mt-1">El GPS sin Destino</h3>
+                    <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                      Decir <em>“la orden ya está generada en SmartCampus, revísela”</em> es soltar coordenadas y dejar al estudiante perdido en el tráfico.
+                    </p>
+                  </div>
+                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-poli-teal">
+                    <span>Clic para ver el Estratega</span>
+                    <span>↻ Girar</span>
+                  </div>
+                </div>
+                <!-- Back -->
+                <div class="flip-card-back bg-poli-navy text-white p-6 border border-poli-navyLight">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-md bg-poli-teal/20 text-poli-teal text-xs font-bold uppercase tracking-wider">Modo Estratega Poli</span>
+                    <h3 class="text-xl font-display font-bold text-white mt-3">El Copiloto hasta la Puerta</h3>
+                    <p class="text-sm text-slate-200 mt-3 leading-relaxed">
+                      Acompañar en vivo el enlace de pago, validar que el cupo quede asegurado o guiar el paso a paso del <strong class="text-poli-amber">reintegro hasta radicarlo</strong>.
+                    </p>
+                  </div>
+                  <div class="pt-3 border-t border-white/10 text-xs text-poli-teal font-semibold flex justify-between">
+                    <span>Acompañamiento real = Cierre real</span>
+                    <span>↺</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="flip-card h-full" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner shadow-md rounded-2xl">
+                <!-- Front -->
+                <div class="flip-card-front bg-white border border-slate-200 p-6">
+                  <div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4 border border-amber-200/60">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Analogía 3 • Modo Tibio</span>
+                    <h3 class="text-xl font-display font-bold text-poli-navy mt-1">El Médico que solo da fórmula</h3>
+                    <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                      Entrega la receta sin preguntar si el paciente puede comprarla o si entendió cómo tomarla. Resultado: abandona el tratamiento.
+                    </p>
+                  </div>
+                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-poli-teal">
+                    <span>Clic para ver el Estratega</span>
+                    <span>↻ Girar</span>
+                  </div>
+                </div>
+                <!-- Back -->
+                <div class="flip-card-back bg-poli-navy text-white p-6 border border-poli-navyLight">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-md bg-poli-teal/20 text-poli-teal text-xs font-bold uppercase tracking-wider">Modo Estratega Poli</span>
+                    <h3 class="text-xl font-display font-bold text-white mt-3">El que asegura el Tratamiento</h3>
+                    <p class="text-sm text-slate-200 mt-3 leading-relaxed">
+                      Si no indagamos <strong class="text-poli-amber">por qué no ha pagado</strong> (objeción real), la orden en Banner o HubSpot se queda en papel mojado.
+                    </p>
+                  </div>
+                  <div class="pt-3 border-t border-white/10 text-xs text-poli-teal font-semibold flex justify-between">
+                    <span>Diagnosticar antes de recetar</span>
+                    <span>↺</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 3: NUESTRO NORTE COMERCIAL EN DICIEMBRE -->
+      <!-- ========================================================= -->
+      <section class="slide bg-grid-pattern px-8 md:px-12 py-6 justify-between overflow-y-auto slide-body" data-slide="3">
+        <div class="max-w-6xl mx-auto w-full flex flex-col h-full justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-poli-tealLight text-poli-teal text-xs font-bold uppercase tracking-wider border border-poli-teal/30">
+              02 • Mentalidad & Propósito
+            </span>
+            <h2 class="text-2xl md:text-3xl font-display font-extrabold text-poli-navy mt-2">
+              Nuestro Norte Comercial en Diciembre
+            </h2>
+          </div>
+
+          <!-- Visual Equation -->
+          <div class="bg-poli-navy text-white rounded-2xl p-5 shadow-lg">
+            <p class="text-xs uppercase tracking-widest text-poli-teal font-bold mb-3">La Ecuación del Servicio con Intención</p>
+            <div class="grid grid-cols-1 md:grid-cols-7 items-center gap-2 text-center">
+              <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                <span class="block text-lg font-display font-bold text-white">Empatía</span>
+                <span class="text-xs text-slate-300">Conexión genuina</span>
+              </div>
+              <div class="text-2xl font-bold text-poli-teal">+</div>
+              <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                <span class="block text-lg font-display font-bold text-white">Indagación</span>
+                <span class="text-xs text-slate-300">Descubrir el freno real</span>
+              </div>
+              <div class="text-2xl font-bold text-poli-teal">+</div>
+              <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+                <span class="block text-lg font-display font-bold text-white">Rebatimiento</span>
+                <span class="text-xs text-slate-300">Soluciones Poli a medida</span>
+              </div>
+              <div class="text-2xl font-bold text-poli-amber">=</div>
+              <div class="bg-gradient-to-r from-poli-teal to-teal-600 rounded-xl p-3 shadow-md border border-teal-300/30">
+                <span class="block text-lg font-display font-extrabold text-white">ACCIÓN REAL</span>
+                <span class="text-xs text-teal-50 font-semibold">Pago 2027-1 o Reintegro</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Accordions: 3 Pillars -->
+          <div class="space-y-3 flex-1 flex flex-col justify-center">
+            <!-- Pillar 1 -->
+            <div class="accordion-item open bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50/80 transition cursor-pointer">
+                <div class="flex items-center gap-3.5">
+                  <span class="w-8 h-8 rounded-lg bg-poli-navy text-white font-display font-bold text-sm flex items-center justify-center">1</span>
+                  <div>
+                    <h3 class="font-display font-bold text-poli-navy text-base md:text-lg">Servicio con Intención (Perder el miedo a pedir el cierre)</h3>
+                  </div>
+                </div>
+                <svg class="accordion-chevron w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner px-6 pb-4 pt-1 text-sm text-slate-600 border-t border-slate-100">
+                  <p class="leading-relaxed">
+                    Pedir el pago o activar el reintegro <strong>no es ser agresivo ni invasivo</strong>; es ser coherente con la promesa educativa del Poli. Si un estudiante nos llama o recibe nuestra llamada, nuestra responsabilidad es guiarlo hasta que tome una decisión concreta hoy, sin dejar cabos sueltos.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50/80 transition cursor-pointer">
+                <div class="flex items-center gap-3.5">
+                  <span class="w-8 h-8 rounded-lg bg-poli-teal text-white font-display font-bold text-sm flex items-center justify-center">2</span>
+                  <div>
+                    <h3 class="font-display font-bold text-poli-navy text-base md:text-lg">El “Por Qué” detrás de la Objeción (Escucha Activa + Claridad)</h3>
+                  </div>
+                </div>
+                <svg class="accordion-chevron w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner px-6 pb-4 pt-1 text-sm text-slate-600 border-t border-slate-100">
+                  <p class="leading-relaxed">
+                    Cuando el estudiante dice <em>“no tengo plata”</em> o <em>“lo voy a pensar”</em>, casi siempre es una cortina de humo. Aplicamos preguntas simples y directas (estilo Feynman): <strong>¿Es el valor total o la fecha de corte? ¿Es un bloqueo académico en Banner o una duda con su horario laboral?</strong> Solo rebatimos cuando conocemos la causa raíz.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50/80 transition cursor-pointer">
+                <div class="flex items-center gap-3.5">
+                  <span class="w-8 h-8 rounded-lg bg-poli-amber text-white font-display font-bold text-sm flex items-center justify-center">3</span>
+                  <div>
+                    <h3 class="font-display font-bold text-poli-navy text-base md:text-lg">Cierre con Compromiso Verificable en CRM</h3>
+                  </div>
+                </div>
+                <svg class="accordion-chevron w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner px-6 pb-4 pt-1 text-sm text-slate-600 border-t border-slate-100">
+                  <p class="leading-relaxed">
+                    Prohibido despedirse con un <em>“bueno, quedo atento cuando puedas”</em>. Todo contacto termina con una de tres salidas claras: <strong>1) Pago ejecutado en línea</strong>, <strong>2) Compromiso agendado con fecha, hora exacta y canal de pago definido en HubSpot</strong>, o <strong>3) Ruta de reintegro radicada y verificada</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 4: ANATOMÍA DEL REBATIMIENTO DE OBJECIONES -->
+      <!-- ========================================================= -->
+      <section class="slide bg-grid-pattern px-8 md:px-12 py-6 justify-between overflow-y-auto slide-body" data-slide="4">
+        <div class="max-w-6xl mx-auto w-full flex flex-col h-full justify-between gap-4">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-poli-amberLight text-amber-800 text-xs font-bold uppercase tracking-wider border border-poli-amber/30">
+                03 • Método LAER + C.R.E.C.E. Aplicado al Poli
+              </span>
+              <h2 class="text-2xl md:text-3xl font-display font-extrabold text-poli-navy mt-1.5">
+                Anatomía del Rebatimiento en Casos Reales
+              </h2>
+            </div>
+            <span class="text-xs font-semibold text-poli-teal bg-poli-tealLight px-3 py-1.5 rounded-lg border border-poli-teal/20">
+              👆 Haz clic en cada objeción para ver el guion Estratega
+            </span>
+          </div>
+
+          <!-- 4 Flip Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 min-h-[340px]">
+            <!-- Card 1: Precio -->
+            <div class="flip-card h-full min-h-[175px]" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner shadow-sm rounded-2xl">
+                <div class="flip-card-front bg-white border border-slate-200 p-5">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-md">Objeción #1 • Financiera</span>
+                      <span class="text-xs text-slate-400 font-semibold">↻ Ver Rebatimiento</span>
+                    </div>
+                    <h3 class="text-base md:text-lg font-display font-bold text-poli-navy mt-2">
+                      “Está muy caro / No me alcanza ahora para 2027-1”
+                    </h3>
+                    <p class="text-xs md:text-sm text-slate-500 mt-2 bg-rose-50/70 border border-rose-100 p-2.5 rounded-lg">
+                      <strong class="text-rose-700">❌ Respuesta Tibia:</strong> “Sí señor, ese es el valor con el incremento del año, si quiere mire con un banco y me avisa.”
+                    </p>
+                  </div>
+                </div>
+                <div class="flip-card-back bg-poli-navy text-white p-5">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-poli-teal bg-poli-teal/20 px-2.5 py-0.5 rounded-md">✅ Estratega Poli (Indagar + Alternativa)</span>
+                      <span class="text-xs text-slate-400">↺ Volver</span>
+                    </div>
+                    <p class="text-xs md:text-sm text-slate-100 mt-2.5 leading-relaxed">
+                      “Entiendo total tu punto. Cuéntame, <strong class="text-poli-amber">¿con cuánto cuentas hoy para iniciar</strong> y qué fecha recibes tu próximo ingreso? En el Poli tenemos alternativas de financiación directa y convenios para diferir el saldo sin que pierdas tu cupo ni el descuento vigente. Revisemos cuál cuota se ajusta a tu bolsillo ahora.”
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Aplazar -->
+            <div class="flip-card h-full min-h-[175px]" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner shadow-sm rounded-2xl">
+                <div class="flip-card-front bg-white border border-slate-200 p-5">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-md">Objeción #2 • Deserción / Duda</span>
+                      <span class="text-xs text-slate-400 font-semibold">↻ Ver Rebatimiento</span>
+                    </div>
+                    <h3 class="text-base md:text-lg font-display font-bold text-poli-navy mt-2">
+                      “Voy a aplazar este semestre / Lo voy a pensar”
+                    </h3>
+                    <p class="text-xs md:text-sm text-slate-500 mt-2 bg-rose-50/70 border border-rose-100 p-2.5 rounded-lg">
+                      <strong class="text-rose-700">❌ Respuesta Tibia:</strong> “Listo, no hay problema, cuando decidas volver nos escribes para ver cómo queda tu plan.”
+                    </p>
+                  </div>
+                </div>
+                <div class="flip-card-back bg-poli-navy text-white p-5">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-poli-teal bg-poli-teal/20 px-2.5 py-0.5 rounded-md">✅ Estratega Poli (Costo de Oportunidad)</span>
+                      <span class="text-xs text-slate-400">↺ Volver</span>
+                    </div>
+                    <p class="text-xs md:text-sm text-slate-100 mt-2.5 leading-relaxed">
+                      “Antes de tomar esa decisión, dime con honestidad: <strong class="text-poli-amber">¿qué es lo que realmente te frena hoy?</strong> Ya llevas el 60% de tu carrera; frenar 6 meses aplaza tu grado y tu ascenso laboral. Si es por carga de tiempo, podemos inscribir menos créditos o ajustar modalidad en Banner. ¿Lo revisamos juntos?”
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Error Plataforma -->
+            <div class="flip-card h-full min-h-[175px]" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner shadow-sm rounded-2xl">
+                <div class="flip-card-front bg-white border border-slate-200 p-5">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-md">Objeción #3 • Fricción Técnica</span>
+                      <span class="text-xs text-slate-400 font-semibold">↻ Ver Rebatimiento</span>
+                    </div>
+                    <h3 class="text-base md:text-lg font-display font-bold text-poli-navy mt-2">
+                      “No he podido generar la orden / Me saca error”
+                    </h3>
+                    <p class="text-xs md:text-sm text-slate-500 mt-2 bg-rose-50/70 border border-rose-100 p-2.5 rounded-lg">
+                      <strong class="text-rose-700">❌ Respuesta Tibia:</strong> “Debes poner un caso en SmartCampus o escribir a soporte y esperar respuesta en 48 horas.”
+                    </p>
+                  </div>
+                </div>
+                <div class="flip-card-back bg-poli-navy text-white p-5">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-poli-teal bg-poli-teal/20 px-2.5 py-0.5 rounded-md">✅ Estratega Poli (Cero Despacho Frío)</span>
+                      <span class="text-xs text-slate-400">↺ Volver</span>
+                    </div>
+                    <p class="text-xs md:text-sm text-slate-100 mt-2.5 leading-relaxed">
+                      “No te preocupes, <strong class="text-poli-amber">aquí mismo lo destrabamos</strong>. Ya estoy validando tu estado académico en Banner y tu historial en HubSpot. Te acompaño en línea paso a paso para dejar tu orden lista y aseguramos tu pago hoy mismo sin que pierdas tiempo.”
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Reintegro -->
+            <div class="flip-card h-full min-h-[175px]" onclick="this.classList.toggle('flipped')">
+              <div class="flip-card-inner shadow-sm rounded-2xl">
+                <div class="flip-card-front bg-white border border-slate-200 p-5">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-md">Objeción #4 • Reintegro Antiguo</span>
+                      <span class="text-xs text-slate-400 font-semibold">↻ Ver Rebatimiento</span>
+                    </div>
+                    <h3 class="text-base md:text-lg font-display font-bold text-poli-navy mt-2">
+                      “Fui estudiante antiguo y no sé si volver”
+                    </h3>
+                    <p class="text-xs md:text-sm text-slate-500 mt-2 bg-rose-50/70 border border-rose-100 p-2.5 rounded-lg">
+                      <strong class="text-rose-700">❌ Respuesta Tibia:</strong> “Tienes que llenar el formulario de reintegro en la página y esperar a que te liquiden materias.”
+                    </p>
+                  </div>
+                </div>
+                <div class="flip-card-back bg-poli-navy text-white p-5">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-poli-teal bg-poli-teal/20 px-2.5 py-0.5 rounded-md">✅ Estratega Poli (Rescate de Logro)</span>
+                      <span class="text-xs text-slate-400">↺ Volver</span>
+                    </div>
+                    <p class="text-xs md:text-sm text-slate-100 mt-2.5 leading-relaxed">
+                      “¡Qué gran paso querer retomar! Ya tienes <strong class="text-poli-amber">materias aprobadas que son tuyas</strong> y no las vas a perder. Hagamos juntos la solicitud de reintegro en este instante para que recibas tu proyección y asegures tu cupo de regreso antes del cierre.”
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 5: EL LABORATORIO - SIMULADOR GUIADO EN VIVO -->
+      <!-- ========================================================= -->
+      <section class="slide bg-grid-pattern px-8 md:px-12 py-6 justify-between overflow-y-auto slide-body" data-slide="5">
+        <div class="max-w-6xl mx-auto w-full flex flex-col h-full justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-poli-tealLight text-poli-teal text-xs font-bold uppercase tracking-wider border border-poli-teal/30">
+                04 • Metodología Práctica del Mes
+              </span>
+              <h2 class="text-2xl md:text-3xl font-display font-extrabold text-poli-navy mt-1">
+                El Laboratorio: Simulador Guiado de Llamadas Reales
+              </h2>
+            </div>
+          </div>
+
+          <!-- Top 3-Step Flow of the Methodology -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 shadow-sm">
+              <div class="w-9 h-9 rounded-lg bg-poli-navy text-white font-bold flex items-center justify-center shrink-0 text-sm">01</div>
+              <div>
+                <h4 class="text-xs font-bold uppercase text-poli-teal">Grabaciones Reales</h4>
+                <p class="text-xs text-slate-600">Extraemos llamadas reales de nuestro equipo donde hubo fuga o duda.</p>
+              </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 shadow-sm">
+              <div class="w-9 h-9 rounded-lg bg-poli-navy text-white font-bold flex items-center justify-center shrink-0 text-sm">02</div>
+              <div>
+                <h4 class="text-xs font-bold uppercase text-poli-teal">Guiones de Contraste</h4>
+                <p class="text-xs text-slate-600">Comparamos “Lo que dijimos” vs. “Lo que un Estratega debió responder”.</p>
+              </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 shadow-sm">
+              <div class="w-9 h-9 rounded-lg bg-poli-amber text-white font-bold flex items-center justify-center shrink-0 text-sm">03</div>
+              <div>
+                <h4 class="text-xs font-bold uppercase text-amber-700">Entrenamiento Guiado</h4>
+                <p class="text-xs text-slate-600">Simulador paso a paso para entrenar el músculo antes de salir a cancha.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Mini-Simulator Box -->
+          <div class="bg-white border-2 border-poli-navy/15 rounded-2xl p-5 shadow-md flex-1 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-md bg-poli-navy text-white text-xs font-bold">🎮 MINI-DEMO INTERACTIVA</span>
+                <span class="text-xs md:text-sm font-semibold text-slate-700">Escenario: Estudiante Virtual 5° semestre con orden vencida</span>
+              </div>
+              <button onclick="resetSim()" class="text-xs font-semibold text-poli-teal hover:underline cursor-pointer">↺ Reiniciar Simulador</button>
+            </div>
+
+            <!-- Simulator Dynamic Content -->
+            <div id="sim-stage" class="my-auto py-3 space-y-4">
+              <!-- Student Prompt -->
+              <div class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                <div class="w-9 h-9 rounded-full bg-poli-amber/20 text-amber-800 font-bold flex items-center justify-center shrink-0 text-xs">EST</div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Estudiante dice en llamada:</span>
+                  <p id="sim-prompt" class="text-sm md:text-base font-medium text-poli-navy mt-0.5">
+                    “Hola, sí yo vi que me generaron la orden de matrícula, pero la verdad este mes estuve súper apretado con los gastos de diciembre y creo que mejor dejo pasar este periodo.”
+                  </p>
+                </div>
+              </div>
+
+              <!-- Options -->
+              <div id="sim-options" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <button onclick="chooseSim(1, 'tibia')" class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/40 transition cursor-pointer group">
+                  <span class="text-xs font-bold text-slate-400 group-hover:text-amber-600 block mb-1">OPCIÓN A • Postura Informador</span>
+                  <p class="text-xs md:text-sm text-slate-700">“Entiendo perfectamente, diciembre es pesado. Igual la plataforma queda abierta hasta enero por si logras reunir el dinero. ¡Feliz tarde!”</p>
+                </button>
+                <button onclick="chooseSim(1, 'estratega')" class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-poli-teal hover:bg-poli-tealLight/40 transition cursor-pointer group">
+                  <span class="text-xs font-bold text-slate-400 group-hover:text-poli-teal block mb-1">OPCIÓN B • Postura Estratega</span>
+                  <p class="text-xs md:text-sm text-slate-700">“Te entiendo, diciembre mueve mucho el bolsillo. Para ayudarte sin que frenes tu carrera: ¿te falta el 100% o podrías abonar una parte si activamos financiación Poli hoy?”</p>
+                </button>
+              </div>
+
+              <!-- Feedback Banner (Hidden initially) -->
+              <div id="sim-feedback" class="hidden rounded-xl p-4 text-sm"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 6: ARQUITECTURA DE UN CIERRE IMPARABLE (4 PASOS) -->
+      <!-- ========================================================= -->
+      <section class="slide bg-grid-pattern px-8 md:px-12 py-6 justify-between overflow-y-auto slide-body" data-slide="6">
+        <div class="max-w-6xl mx-auto w-full flex flex-col h-full justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-poli-amberLight text-amber-800 text-xs font-bold uppercase tracking-wider border border-poli-amber/30">
+              05 • Estructura de Llamada Ganadora
+            </span>
+            <h2 class="text-2xl md:text-3xl font-display font-extrabold text-poli-navy mt-1.5">
+              Arquitectura de un Cierre Imparable (4 Pasos en Llamada)
+            </h2>
+          </div>
+
+          <!-- 4 Interactive Step Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 flex-1 items-stretch">
+            <!-- Step 1 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between hover:border-poli-teal transition">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-10 h-10 rounded-xl bg-poli-navy text-white font-display font-extrabold flex items-center justify-center">01</span>
+                  <span class="text-xs font-bold text-poli-teal bg-poli-tealLight px-2.5 py-1 rounded-full">0 - 60 seg</span>
+                </div>
+                <h3 class="text-lg font-display font-bold text-poli-navy">Termómetro Inicial</h3>
+                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                  Antes de hablar de cifras, revisa el contexto completo en <strong>Banner y HubSpot</strong>. Saluda con energía y valida el motivo real del contacto o su estado actual.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+                🎯 Meta: Generar confianza inmediata.
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between hover:border-poli-teal transition">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-10 h-10 rounded-xl bg-poli-navy text-white font-display font-extrabold flex items-center justify-center">02</span>
+                  <span class="text-xs font-bold text-poli-teal bg-poli-tealLight px-2.5 py-1 rounded-full">Indagación</span>
+                </div>
+                <h3 class="text-lg font-display font-bold text-poli-navy">Diagnóstico de Fricción</h3>
+                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                  Haz mínimo <strong>2 preguntas abiertas</strong> para detectar la objeción oculta (flujo de caja, fechas, bloqueos académicos o dudas de horario) antes de lanzar soluciones.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+                🎯 Meta: Encontrar el verdadero freno.
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between hover:border-poli-teal transition">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-10 h-10 rounded-xl bg-poli-teal text-white font-display font-extrabold flex items-center justify-center">03</span>
+                  <span class="text-xs font-bold text-amber-700 bg-poli-amberLight px-2.5 py-1 rounded-full">Rebatimiento</span>
+                </div>
+                <h3 class="text-lg font-display font-bold text-poli-navy">Puente de Valor</h3>
+                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                  Conecta la solución del Poli (financiación, homologación, continuidad) con su <strong>proyecto de vida y meta de grado</strong>, nunca desde la rigidez del reglamento.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+                🎯 Meta: Que vea el beneficio de seguir hoy.
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="bg-poli-navy text-white rounded-2xl border border-poli-navyLight p-5 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-10 h-10 rounded-xl bg-poli-amber text-poli-navy font-display font-extrabold flex items-center justify-center">04</span>
+                  <span class="text-xs font-bold text-poli-amber bg-poli-amber/20 px-2.5 py-1 rounded-full">Cierre</span>
+                </div>
+                <h3 class="text-lg font-display font-bold text-white">Cierre de Acción Única</h3>
+                <p class="text-sm text-slate-200 mt-2.5 leading-relaxed">
+                  Pide el cierre de forma directa: <strong class="text-poli-amber">pago en línea asistido</strong>, compromiso con fecha/hora exacta en CRM, o <strong class="text-poli-teal">radicación completa de reintegro</strong>.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-white/15 text-xs font-semibold text-poli-teal">
+                🏆 Meta: Cero llamadas sin próximo paso firme.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 7: RETOS COMERCIALES DE DICIEMBRE & COMPROMISOS -->
+      <!-- ========================================================= -->
+      <section class="slide bg-grid-pattern px-8 md:px-12 py-6 justify-between overflow-y-auto slide-body" data-slide="7">
+        <div class="max-w-6xl mx-auto w-full flex flex-col h-full justify-between gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-poli-tealLight text-poli-teal text-xs font-bold uppercase tracking-wider border border-poli-teal/30">
+                06 • Desafíos del Equipo en Cancha
+              </span>
+              <h2 class="text-2xl md:text-3xl font-display font-extrabold text-poli-navy mt-1.5">
+                Retos Comerciales de Diciembre & Compromisos
+              </h2>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-poli-navy text-white text-xs font-bold flex items-center gap-2 shadow-sm">
+              <span class="text-poli-amber text-base">★</span>
+              <span>Modo PoliPuntos & Reconocimiento Comercial</span>
+            </div>
+          </div>
+
+          <!-- 3 Challenge Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 flex-1 items-stretch">
+            <!-- Reto 1 -->
+            <div class="bg-white rounded-2xl border-t-4 border-poli-navy p-6 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-poli-navy bg-slate-100 px-3 py-1 rounded-full">Reto #1</span>
+                  <span class="text-2xl">🎯</span>
+                </div>
+                <h3 class="text-xl font-display font-extrabold text-poli-navy">
+                  Cero Llamadas “Informativas” sin Intento de Cierre
+                </h3>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                  Toda llamada entrante o saliente debe tener una pregunta clara de avance hacia el pago o la radicación del reintegro. Informar sin invitar a la acción ya no es opción.
+                </p>
+              </div>
+              <div class="mt-4 bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+                <span class="text-xs font-bold text-poli-navy block">Indicador de Calidad & AUDIA:</span>
+                <span class="text-xs text-slate-600">100% de interacciones con solicitud explícita de cierre o compromiso.</span>
+              </div>
+            </div>
+
+            <!-- Reto 2 -->
+            <div class="bg-white rounded-2xl border-t-4 border-poli-teal p-6 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-poli-teal bg-poli-tealLight px-3 py-1 rounded-full">Reto #2</span>
+                  <span class="text-2xl">🛡️</span>
+                </div>
+                <h3 class="text-xl font-display font-extrabold text-poli-navy">
+                  Regla del 2x1 en Objeciones
+                </h3>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                  Ante cualquier “no puedo”, “está caro” o “luego miro”, aplicamos mínimo <strong>2 preguntas de indagación profunda</strong> antes de aceptar una negativa o cerrar el contacto.
+                </p>
+              </div>
+              <div class="mt-4 bg-poli-tealLight/50 rounded-xl p-3 border border-poli-teal/20">
+                <span class="text-xs font-bold text-poli-teal block">Entrenamiento en Simulador:</span>
+                <span class="text-xs text-slate-700">Dominio de argumentos de financiación, descuento y continuidad.</span>
+              </div>
+            </div>
+
+            <!-- Reto 3 -->
+            <div class="bg-white rounded-2xl border-t-4 border-poli-amber p-6 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-poli-amberLight px-3 py-1 rounded-full">Reto #3</span>
+                  <span class="text-2xl">🚀</span>
+                </div>
+                <h3 class="text-xl font-display font-extrabold text-poli-navy">
+                  Conversión Efectiva: Pago 2027-1 y Reintegros Activos
+                </h3>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                  Medimos nuestro impacto real en estudiantes matriculados y reintegros gestionados de principio a fin, asegurando que cada estudiante vuelva a las aulas del Poli.
+                </p>
+              </div>
+              <div class="mt-4 bg-poli-amberLight/60 rounded-xl p-3 border border-poli-amber/30">
+                <span class="text-xs font-bold text-amber-800 block">Meta Colectiva Diciembre:</span>
+                <span class="text-xs text-slate-700">Superar la tasa de conversión histórica del cierre de año.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 8: CIERRE INSPIRADOR ("SERVIR ES ACOMPAÑAR HASTA LA META") -->
+      <!-- ========================================================= -->
+      <section class="slide bg-gradient-to-br from-poli-navy via-[#133556] to-[#0B1F33] text-white p-8 md:p-14 justify-between" data-slide="8">
+        <div class="absolute top-1/4 right-10 w-80 h-80 rounded-full bg-poli-teal/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 rounded-full bg-poli-amber/15 blur-3xl pointer-events-none"></div>
+
+        <!-- Top Label -->
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wider uppercase text-poli-teal">
+            Formación & Calidad • Politécnico Grancolombiano
+          </span>
+          <span class="text-xs text-slate-300 font-medium">Diciembre 2026</span>
+        </div>
+
+        <!-- Center Inspirational Quote -->
+        <div class="relative z-10 max-w-4xl my-auto space-y-6">
+          <h2 class="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight leading-tight">
+            “Servir es acompañar <br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-poli-teal to-poli-amber">
+              hasta la meta.”
+            </span>
+          </h2>
+          <p class="text-lg md:text-xl text-slate-200 max-w-2xl leading-relaxed">
+            Cada llamada que cerramos con intención es un proyecto de vida que sigue adelante. En diciembre dejamos atrás la tibieza y salimos a conquistar cada matrícula y cada reintegro.
+          </p>
+        </div>
+
+        <!-- Next Steps Roadmap -->
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-white/15">
+          <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10">
+            <span class="text-xs font-bold text-poli-amber uppercase">Paso 1 • Esta Semana</span>
+            <p class="text-sm font-semibold text-white mt-1">Selección de llamadas reales y calibración de guiones de contraste.</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10">
+            <span class="text-xs font-bold text-poli-teal uppercase">Paso 2 • Sesiones en Vivo</span>
+            <p class="text-sm font-semibold text-white mt-1">Activación del Simulador Guiado “Terapia de Choque Comercial”.</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-emerald-300 uppercase">Paso 3 • En Cancha</span>
+              <p class="text-sm font-semibold text-white mt-1">Seguimiento diario en HubSpot, Banner y monitoreo de cierres.</p>
+            </div>
+            <button onclick="goToSlide(1)" class="px-3 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition cursor-pointer shrink-0 ml-2">
+              ↺ Inicio
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Controls Bar -->
+    <footer class="px-6 py-3 bg-white border-t border-slate-200 flex items-center justify-between z-30 shrink-0">
+      <!-- Left: Slide Dots -->
+      <div id="slide-dots" class="flex items-center gap-1.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Center: Slide Counter -->
+      <div class="text-xs font-display font-bold text-poli-navy bg-slate-100 px-3.5 py-1.5 rounded-full">
+        Diapositiva <span id="slide-counter">1 / 8</span>
+      </div>
+
+      <!-- Right: Navigation & Fullscreen Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="prevSlide()" id="btn-prev" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1 transition disabled:opacity-40 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span class="hidden sm:inline">Anterior</span>
+        </button>
+        <button onclick="nextSlide()" id="btn-next" class="px-3.5 py-2 rounded-lg bg-poli-navy hover:bg-poli-navyLight text-white text-xs font-semibold flex items-center gap-1 transition disabled:opacity-40 cursor-pointer">
+          <span class="hidden sm:inline">Siguiente</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="w-px h-5 bg-slate-200 mx-1"></div>
+        <button onclick="toggleFullScreen()" title="Pantalla Completa" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 8;
+    const slides = document.querySelectorAll('.slide');
+    const progressBar = document.getElementById('progress-bar');
+    const slideCounter = document.getElementById('slide-counter');
+    const deckHeader = document.getElementById('deck-header');
+    const dotsContainer = document.getElementById('slide-dots');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    // Initialize navigation dots
+    for (let i = 1; i <= totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.className = `h-2 rounded-full transition-all duration-300 cursor-pointer ${i === 1 ? 'w-6 bg-poli-teal' : 'w-2 bg-slate-300 hover:bg-slate-400'}`;
+      dot.setAttribute('aria-label', `Ir a diapositiva ${i}`);
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    }
+
+    function updateDeckUI() {
+      slides.forEach((slide, idx) => {
+        if (idx + 1 === currentSlide) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      // Update progress bar & counter
+      progressBar.style.width = `${(currentSlide / totalSlides) * 100}%`;
+      slideCounter.textContent = `${currentSlide} / ${totalSlides}`;
+
+      // Show/hide top header on cover and outro slides
+      if (currentSlide === 1 || currentSlide === totalSlides) {
+        deckHeader.classList.add('hidden');
+      } else {
+        deckHeader.classList.remove('hidden');
+      }
+
+      // Update dots
+      const dots = dotsContainer.querySelectorAll('button');
+      dots.forEach((dot, idx) => {
+        if (idx + 1 === currentSlide) {
+          dot.className = 'h-2 w-6 rounded-full bg-poli-teal transition-all duration-300 cursor-pointer';
+        } else {
+          dot.className = 'h-2 w-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300 cursor-pointer';
+        }
+      });
+
+      btnPrev.disabled = currentSlide === 1;
+      btnNext.disabled = currentSlide === totalSlides;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateDeckUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateDeckUI();
+      }
+    }
+
+    function goToSlide(n) {
+      if (n >= 1 && n <= totalSlides) {
+        currentSlide = n;
+        updateDeckUI();
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      }
+    });
+
+    // Fullscreen toggle
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // Accordion logic
+    function toggleAccordion(button) {
+      const item = button.closest('.accordion-item');
+      const isOpen = item.classList.contains('open');
+      // Close siblings for clean single-open behavior
+      const parent = item.parentElement;
+      parent.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
+      if (!isOpen) {
+        item.classList.add('open');
+      }
+    }
+
+    // Interactive Mini-Simulator Logic (Slide 5)
+    function chooseSim(step, choice) {
+      const feedback = document.getElementById('sim-feedback');
+      const promptEl = document.getElementById('sim-prompt');
+      const optionsEl = document.getElementById('sim-options');
+
+      feedback.classList.remove('hidden');
+
+      if (step === 1) {
+        if (choice === 'tibia') {
+          feedback.className = 'rounded-xl p-4 text-sm bg-rose-50 border border-rose-200 text-rose-900';
+          feedback.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <strong class="block text-rose-700 mb-1">⚠️ Resultado: Fuga de Estudiante (Calidad: Oportunidad de Mejora)</strong>
+                <p class="text-xs md:text-sm">Validaste la excusa sin indagar su capacidad real ni ofrecer financiación. El estudiante colgará y perderá el hábito de estudio. <strong>Intenta con la postura Estratega.</strong></p>
+              </div>
+              <button onclick="resetSim()" class="shrink-0 px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Reintentar</button>
+            </div>
+          `;
+        } else {
+          // Advance to Step 2
+          promptEl.textContent = "“Mmm pues yo tengo como el 40% ahorrado, pero pensé que tocaba pagar todo de contado antes del viernes.”";
+          optionsEl.innerHTML = `
+            <button onclick="chooseSim(2, 'tibia')" class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/40 transition cursor-pointer">
+              <span class="text-xs font-bold text-amber-600 block mb-1">PASO 2 • Cierre Débil</span>
+              <p class="text-xs md:text-sm text-slate-700">“Ah súper, entonces entra a la página de financiación del Poli, mira los requisitos y si te aprueban haces el pago.”</p>
+            </button>
+            <button onclick="chooseSim(2, 'estratega')" class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-poli-teal hover:bg-poli-tealLight/40 transition cursor-pointer">
+              <span class="text-xs font-bold text-poli-teal block mb-1">PASO 2 • Cierre Imparable</span>
+              <p class="text-xs md:text-sm text-slate-700">“¡Con ese 40% ya tienes el pie adentro! Hagamos la simulación en línea ahora mismo, aplicamos tu abono hoy y aseguras tu cupo 2027-1 antes del cierre. ¿Tienes tu cédula a la mano?”</p>
+            </button>
+          `;
+          feedback.className = 'rounded-xl p-3 text-xs bg-poli-tealLight border border-poli-teal/30 text-poli-navy font-medium';
+          feedback.innerHTML = '✅ <strong>¡Excelente indagación!</strong> Descubriste que SÍ tiene el 40%. Ahora elige cómo cerrar la llamada:';
+        }
+      } else if (step === 2) {
+        if (choice === 'tibia') {
+          feedback.className = 'rounded-xl p-4 text-sm bg-amber-50 border border-amber-200 text-amber-900';
+          feedback.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <strong class="block text-amber-800 mb-1">⚡ Casi lo logras, pero lo soltaste solo</strong>
+                <p class="text-xs md:text-sm">Mandarlo solo a navegar la web aumenta el riesgo de abandono. Un Estratega acompaña la gestión en vivo hasta asegurar el pago.</p>
+              </div>
+              <button onclick="chooseSim(1, 'estratega')" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold cursor-pointer">Corregir Paso 2</button>
+            </div>
+          `;
+        } else {
+          feedback.className = 'rounded-xl p-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-950';
+          feedback.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <strong class="block text-emerald-700 mb-1">🏆 ¡CIERRE EXITOSO! (100% Matriz Calidad & AUDIA)</strong>
+                <p class="text-xs md:text-sm">Empatizaste, indagaste la brecha real, rebatiste con solución Poli y cerraste con acción asistida en vivo. Así entrenaremos cada llamada en diciembre.</p>
+              </div>
+              <button onclick="resetSim()" class="shrink-0 px-3 py-1.5 rounded-lg bg-poli-navy text-white text-xs font-bold cursor-pointer">Repetir Demo</button>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function resetSim() {
+      const promptEl = document.getElementById('sim-prompt');
+      const optionsEl = document.getElementById('sim-options');
+      const feedback = document.getElementById('sim-feedback');
+
+      promptEl.textContent = "“Hola, sí yo vi que me generaron la orden de matrícula, pero la verdad este mes estuve súper apretado con los gastos de diciembre y creo que mejor dejo pasar este periodo.”";
+      optionsEl.innerHTML = `
+        <button onclick="chooseSim(1, 'tibia')" class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/40 transition cursor-pointer group">
+          <span class="text-xs font-bold text-slate-400 group-hover:text-amber-600 block mb-1">OPCIÓN A • Postura Informador</span>
+          <p class="text-xs md:text-sm text-slate-700">“Entiendo perfectamente, diciembre es pesado. Igual la plataforma queda abierta hasta enero por si logras reunir el dinero. ¡Feliz tarde!”</p>
+        </button>
+        <button onclick="chooseSim(1, 'estratega')" class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-poli-teal hover:bg-poli-tealLight/40 transition cursor-pointer group">
+          <span class="text-xs font-bold text-slate-400 group-hover:text-poli-teal block mb-1">OPCIÓN B • Postura Estratega</span>
+          <p class="text-xs md:text-sm text-slate-700">“Te entiendo, diciembre mueve mucho el bolsillo. Para ayudarte sin que frenes tu carrera: ¿te falta el 100% o podrías abonar una parte si activamos financiación Poli hoy?”</p>
+        </button>
+      `;
+      feedback.classList.add('hidden');
+    }
+
+    // Initialize first view
+    updateDeckUI();
+  </script>
+</body>
+</html>
