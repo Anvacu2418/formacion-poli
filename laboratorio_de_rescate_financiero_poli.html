@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorio de Rescate Financiero: Cero Deserción - Poli</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            poli: {
+              navy: '#0F385A',
+              navyLight: '#174C78',
+              cyan: '#15BECE',
+              magenta: '#EC0677',
+              yellow: '#FBAF17',
+              green: '#A6CE38',
+              bg: '#F8FAFC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Estilos 3D para las tarjetas giratorias */
+    .perspective-1000 {
+      perspective: 1400px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 620px;
+      transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Scrollbar sutil en el reverso de la tarjeta */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 56, 90, 0.05);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(15, 56, 90, 0.2);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(15, 56, 90, 0.35);
+    }
+
+    @keyframes pulse-urgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .timer-urgent {
+      animation: pulse-urgent 0.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-poli-bg text-slate-800 font-sans antialiased selection:bg-poli-cyan selection:text-white">
+
+  <!-- Barra de color institucional superior -->
+  <div class="h-1.5 w-full flex">
+    <div class="w-1/4 bg-poli-navy"></div>
+    <div class="w-1/4 bg-poli-cyan"></div>
+    <div class="w-1/4 bg-poli-magenta"></div>
+    <div class="w-1/4 bg-poli-yellow"></div>
+  </div>
+
+  <!-- Encabezado Principal -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        
+        <!-- Identidad y Título -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-poli-navy flex items-center justify-center text-white font-extrabold text-xl shrink-0 shadow-md relative overflow-hidden">
+            <span>PG</span>
+            <span class="absolute bottom-0 inset-x-0 h-1.5 bg-poli-cyan"></span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide uppercase bg-poli-navy/10 text-poli-navy">
+                Politécnico Grancolombiano • Capacitación Inicial
+              </span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-poli-green/20 text-poli-navy">
+                Autogestión & Venta Consultiva
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-poli-navy tracking-tight mt-1">
+              Laboratorio de Rescate Financiero: <span class="text-poli-magenta">Cero Deserción</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Botones de Acción Rápida -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btn-instructions" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-poli-navy transition cursor-pointer">
+            <svg class="w-4 h-4 text-poli-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Instrucciones Rápidas
+          </button>
+
+          <a href="https://www.poli.edu.co/financiacion-y-pagos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-poli-navy hover:bg-poli-navyLight text-white shadow-sm transition">
+            <span>Portal Financiación Poli</span>
+            <svg class="w-4 h-4 text-poli-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panel de Control: Cronómetro 45s + Barra de Progreso + Exportar -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      
+      <!-- Cronómetro Elevator Pitch 45s -->
+      <div id="timer-card" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between transition-colors">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-poli-magenta flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-poli-magenta animate-ping"></span>
+              Reto Elevator Pitch (45s)
+            </span>
+            <p class="text-xs text-slate-500 mt-0.5">Practica tu cierre de compromiso con alerta sonora</p>
+          </div>
+          <div id="timer-display" class="text-4xl font-extrabold tabular-nums text-poli-navy tracking-tight px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
+            00:45
+          </div>
+        </div>
+
+        <!-- Barra de tiempo visual -->
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden my-3.5">
+          <div id="timer-bar" class="h-full bg-poli-cyan transition-all duration-300 rounded-full" style="width: 100%;"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-timer-start" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-poli-cyan hover:bg-cyan-500 text-poli-navy shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+            <span id="btn-timer-start-text">Iniciar</span>
+          </button>
+          <button type="button" id="btn-timer-pause" disabled class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/></svg>
+            Pausar
+          </button>
+          <button type="button" id="btn-timer-reset" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Reiniciar
+          </button>
+        </div>
+      </div>
+
+      <!-- Progreso del Entrenamiento y Exportación -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-poli-navy">Progreso de Autogestión y Dominio</span>
+            <p class="text-xs text-slate-500 mt-0.5">Tus notas se guardan automáticamente en este navegador</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="progress-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-poli-navy text-white">
+              0 / 6 Casos Dominados (0%)
+            </span>
+          </div>
+        </div>
+
+        <!-- Barra de Progreso -->
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden my-3.5 border border-slate-200/60">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-poli-cyan via-poli-green to-emerald-500 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+
+        <!-- Botones de Exportar / Copiar / Limpiar -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-copy-teams" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold bg-poli-magenta hover:bg-pink-600 text-white shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+              Copiar Respuestas para Teams
+            </button>
+            <button type="button" id="btn-download-txt" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-poli-navy transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Descargar .TXT
+            </button>
+          </div>
+
+          <button type="button" id="btn-reset-all" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            Limpiar progreso
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Cuadrícula de 6 Tarjetas Giratorias 3D -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div id="cases-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
+      <!-- Renderizado dinámicamente por JavaScript -->
+    </div>
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-4 border-t border-slate-200 text-center sm:flex sm:items-center sm:justify-between text-xs text-slate-500">
+    <p class="font-medium text-poli-navy">Politécnico Grancolombiano • Laboratorio de Capacitación Comercial y Financiación</p>
+    <p class="mt-2 sm:mt-0">Consulta siempre condiciones vigentes en <a href="https://www.poli.edu.co/financiacion-y-pagos" target="_blank" rel="noopener noreferrer" class="text-poli-magenta font-semibold hover:underline">poli.edu.co/financiacion-y-pagos</a></p>
+  </footer>
+
+  <!-- Modal de Instrucciones Rápidas -->
+  <div id="instructions-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-fadeIn">
+      <div class="bg-poli-navy px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-poli-cyan">Guía de Entrenamiento Activo</span>
+          <h2 class="text-xl font-extrabold mt-0.5">Metodología de Autogestión + Venta Consultiva</h2>
+        </div>
+        <button type="button" id="btn-close-modal" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-sm text-slate-600 max-h-[75vh] overflow-y-auto">
+        <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="w-8 h-8 rounded-xl bg-poli-cyan text-poli-navy font-extrabold flex items-center justify-center shrink-0">1</div>
+          <div>
+            <h3 class="font-bold text-poli-navy">Autogestión en Portal Real (No memorices, navega)</h3>
+            <p class="mt-1">Abre <a href="https://www.poli.edu.co/financiacion-y-pagos" target="_blank" rel="noopener noreferrer" class="text-poli-magenta font-semibold underline">poli.edu.co/financiacion-y-pagos</a> en otra pestaña. Antes de girar cada tarjeta, navega las subpáginas (CrediPoli, Entidades Aliadas, ICETEX, Medios de Pago) para identificar la ruta exacta del estudiante.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="w-8 h-8 rounded-xl bg-poli-yellow text-poli-navy font-extrabold flex items-center justify-center shrink-0">2</div>
+          <div>
+            <h3 class="font-bold text-poli-navy">Indaga antes de recetar</h3>
+            <p class="mt-1">En el frente de la tarjeta, escribe la <strong>Pregunta de Indagación</strong> clave para validar edad, estabilidad laboral, urgencia o flujo de caja antes de ofrecer una línea de crédito.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="w-8 h-8 rounded-xl bg-poli-magenta text-white font-extrabold flex items-center justify-center shrink-0">3</div>
+          <div>
+            <h3 class="font-bold text-poli-navy">Elevator Pitch de 45 Segundos y Micro-Compromiso</h3>
+            <p class="mt-1">Activa el <strong>Cronómetro de 45s</strong> y lee en voz alta tu Elevator Pitch conectando <em>Empatía + Ventaja + Beneficio + Paso de Autogestión hoy</em>. Luego gira la tarjeta para contrastar con el diagnóstico ideal y marca el caso como dominado.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3.5 p-3.5 rounded-2xl bg-poli-green/15 border border-poli-green/40">
+          <div class="w-8 h-8 rounded-xl bg-poli-green text-poli-navy font-extrabold flex items-center justify-center shrink-0">4</div>
+          <div>
+            <h3 class="font-bold text-poli-navy">Comparte tus resultados con la Formadora</h3>
+            <p class="mt-1">Usa el botón <strong>"Copiar Respuestas para Teams"</strong> en la barra superior para pegar tu ejercicio completo en el chat de capacitación o revisarlo en tu sesión de retroalimentación.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" id="btn-start-lab" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-poli-navy hover:bg-poli-navyLight text-white shadow-sm transition cursor-pointer">
+          ¡Entendido, empezar simulación!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificación Flotante (Reemplaza alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Modal de Confirmación Personalizado (Sin window.confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-poli-navy">¿Reiniciar todo el progreso?</h3>
+      <p class="text-sm text-slate-600 mt-2">Se borrarán tus preguntas de indagación, los Elevator Pitch redactados y los casos marcados como dominados en este navegador.</p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button type="button" id="btn-cancel-reset" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Cancelar</button>
+        <button type="button" id="btn-confirm-reset" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">Sí, limpiar todo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATOS DE LOS 6 ESCENARIOS SIMULADOS DEL POLITÉCNICO GRANCOLOMBIANO
+    // =========================================================================
+    const CASES_DATA = [
+      {
+        id: 1,
+        badgeColor: 'bg-poli-cyan text-poli-navy',
+        accentBorder: 'border-t-poli-cyan',
+        tag: 'Caso 1 • Urgencia Inmediata',
+        studentName: 'Sofía (26 años)',
+        profile: 'Empleada hace 1 año (1.5 SMMLV), sin reportes negativos. Quiere cursar Administración de Empresas Virtual.',
+        challenge: '“Necesito matricularme hoy mismo o pierdo el cupo de este bloque, pero no tengo el total de contado”.',
+        recommendedOption: 'CrediPoli – Pregrado Corto Plazo',
+        webPath: 'poli.edu.co/financiacion-y-pagos → CrediPoli (Pregrado Corto Plazo)',
+        webUrl: 'https://www.poli.edu.co/financiacion-y-pagos/credipoli',
+        whyIdeal: 'Única opción con aprobación flash (30 min o menos) y matrícula automática al aprobarse. Además, aplica SIN codeudor al ser mayor de 22 años, tener buen historial y más de 6 meses de estabilidad laboral.',
+        advantage: 'Crédito 100% digital desde $300.000 hasta el 100% de la matrícula, plazos de 3 a 12 meses y abonos a capital sin penalidad.',
+        benefit: 'Resuelve la urgencia hoy mismo sin depender de terceros ni hacer filas, asegurando su cupo e inicio de clases al instante.',
+        pitchExample: '“Entiendo perfectamente que no quieras perder este inicio de clases. Como llevas un año en tu empresa y tienes buen historial, la mejor jugada es CrediPoli: te financiamos hasta el 100% a cuotas de 3 a 12 meses, sin codeudor y con respuesta en menos de 30 minutos. Apenas te aprueban, quedas matriculada automáticamente. Si te envío el enlace ahora mismo, ¿validamos tu identidad en 3 minutos y aseguramos tu cupo?”'
+      },
+      {
+        id: 2,
+        badgeColor: 'bg-poli-navy text-white',
+        accentBorder: 'border-t-poli-navy',
+        tag: 'Caso 2 • Posgrado y Flujo de Caja',
+        studentName: 'Carlos (34 años)',
+        profile: 'Profesional independiente con RUT y extractos bancarios al día. Quiere iniciar una Maestría.',
+        challenge: '“Quiero hacer mi Maestría, pero una cuota semestral a 6 meses me ahorca el presupuesto mensual”.',
+        recommendedOption: 'CrediPoli Posgrado Largo Plazo / Banco de Bogotá',
+        webPath: 'poli.edu.co/financiacion-y-pagos → CrediPoli (Largo Plazo) o Entidades Aliadas',
+        webUrl: 'https://www.poli.edu.co/financiacion-y-pagos/credito-entidades',
+        whyIdeal: 'A diferencia del corto plazo semestral, el largo plazo de CrediPoli extiende el pago de 25 a 60 meses (respuesta en 2 a 3 días hábiles con soportes de ingresos), o permite acudir a Banco de Bogotá (hasta 72 meses).',
+        advantage: 'Plazos extendidos de hasta 5 o 6 años con posibilidad de realizar abonos a capital cuando reciba ingresos extra.',
+        benefit: 'Invierte en su crecimiento directivo con una cuota cómoda que no sacrifica su calidad de vida ni su flujo de caja.',
+        pitchExample: '“Carlos, hacer una Maestría debe impulsar tu carrera, no asfixiar tus finanzas. Para independientes con tus soportes al día tenemos CrediPoli Largo Plazo hasta 60 meses (o Banco de Bogotá hasta 72 meses), bajando drásticamente el valor de tu cuota mensual y permitiéndote abonar a capital cuando quieras. ¿Te comparto el checklist de documentos para radicar hoy tu estudio?”'
+      },
+      {
+        id: 3,
+        badgeColor: 'bg-poli-magenta text-white',
+        accentBorder: 'border-t-poli-magenta',
+        tag: 'Caso 3 • Sin Vida Crediticia',
+        studentName: 'Mateo (19 años)',
+        profile: 'Recién graduado del colegio, pregrado presencial. Sin historial crediticio ni trabajo formal; papás reportados.',
+        challenge: '“Tengo 19 años, no tengo vida crediticia y en mi casa no me pueden servir de codeudores bancarios”.',
+        recommendedOption: 'Entidades Aliadas – Cupo Brilla (Gases)',
+        webPath: 'poli.edu.co/financiacion-y-pagos → Entidades Aliadas → Cupo Brilla',
+        webUrl: 'https://www.poli.edu.co/financiacion-y-pagos/credito-entidades',
+        whyIdeal: 'CrediPoli exige codeudor entre 18 y 21 años y cero reportes. Cupo Brilla financia hasta el 100% cargando la cuota al recibo del gas, sin exigir vida crediticia ni certificaciones laborales al estudiante.',
+        advantage: 'Aprobación basada únicamente en el buen hábito de pago del recibo del gas natural del hogar, con cupo rotativo.',
+        benefit: 'Rompe la barrera del “no tengo experiencia financiera” y le permite arrancar su carrera sin frenarse por el sistema bancario.',
+        pitchExample: '“Mateo, no tener historial bancario a los 19 años es totalmente normal y no te va a frenar. En el Poli tenemos convenio con Cupo Brilla: si en tu casa pagan puntual el recibo del gas, pueden financiar hasta el 100% de tu semestre cargando la cuota a la factura, sin pedirte vida crediticia ni carta laboral. ¿Consultamos juntos hoy mismo cuánto cupo tienen disponible en el recibo?”'
+      },
+      {
+        id: 4,
+        badgeColor: 'bg-poli-yellow text-poli-navy',
+        accentBorder: 'border-t-poli-yellow',
+        tag: 'Caso 4 • Pago Diferido al Graduarse',
+        studentName: 'Valentina (20 años)',
+        profile: 'Estudiante de pregrado que busca financiar toda la carrera pagando muy poco mientras estudia.',
+        challenge: '“Quiero pagar una cuota mínima mientras estudio y cubrir el saldo fuerte cuando ya sea profesional”.',
+        recommendedOption: 'ICETEX Tú Eliges 30% o CrediPoli Largo Plazo (40/60)',
+        webPath: 'poli.edu.co/financiacion-y-pagos → Crédito ICETEX / CrediPoli (40/60)',
+        webUrl: 'https://www.poli.edu.co/financiacion-y-pagos/credito-icetex',
+        whyIdeal: 'Si hay convocatoria abierta, ICETEX Tú Eliges 30% permite pagar solo el 30% en época de estudio y 70% al graduarse. Si cerró convocatoria o busca rapidez, CrediPoli 40/60 permite pagar 40% en el semestre y 60% hasta a 60 meses al finalizar.',
+        advantage: 'El estudio de capacidad de pago se evalúa únicamente sobre el porcentaje que paga mientras estudia (30% o 40%), no sobre el 100%.',
+        benefit: 'Se concentra 100% en sus notas hoy con una cuota mínima y asume el saldo cuando ya tenga ingresos profesionales.',
+        pitchExample: '“Valentina, la estrategia inteligente aquí es diferir el esfuerzo. Si aplicamos a ICETEX Tú Eliges 30% —o a nuestro plan CrediPoli 40/60 si buscas aprobación inmediata—, hoy solo pagas una fracción mínima de tu semestre y el resto lo cubres cuando ya estés graduada y trabajando. ¿Revisamos juntos cuál de los dos calendarios te conviene activar hoy?”'
+      },
+      {
+        id: 5,
+        badgeColor: 'bg-poli-green text-poli-navy',
+        accentBorder: 'border-t-poli-green',
+        tag: 'Caso 5 • Pago Mixto con Cesantías',
+        studentName: 'Andrés (31 años)',
+        profile: 'Empleado con ahorros en fondo Porvenir que cubren el 70% del semestre; tiene el 30% en tarjeta o Nequi.',
+        challenge: '“Tengo un dinero ahorrado en mis cesantías, pero no me alcanza para cubrir el 100% de la matrícula”.',
+        recommendedOption: 'Medios de Pago – Cesantías + Pago Parcial en Línea',
+        webPath: 'poli.edu.co/financiacion-y-pagos → Medios de Pago (Cesantías + Pago Mixto)',
+        webUrl: 'https://www.poli.edu.co/financiacion-y-pagos/medios-de-pago',
+        whyIdeal: 'No necesita endeudarse por todo el semestre. El Poli permite combinar fuentes de pago: retirar cesantías (NIT 860.078.643-1) para el 70% y pagar el 30% restante en línea vía PSE, Nequi, Daviplata o tarjeta desde Smart Campus.',
+        advantage: 'Flexibilidad de pago mixto combinando retiro de cesantías (para estudios propios, cónyuge o hijos) con pasarela digital.',
+        benefit: 'Aprovecha un ahorro que ya es suyo sin descapitalizar su bolsillo hoy ni pagar intereses por el total de la matrícula.',
+        pitchExample: '“Andrés, no necesitas financiar todo el semestre si ya tienes ese ahorro a tu favor. En el Poli puedes hacer un pago mixto: retiramos el 70% con tus cesantías usando tu orden de matrícula y el 30% restante lo pagas en línea por PSE, Nequi o tarjeta desde Smart Campus. ¿Descargamos de una vez tu recibo para que radiques hoy el retiro en Porvenir?”'
+      },
+      {
+        id: 6,
+        badgeColor: 'bg-poli-cyan text-poli-navy',
+        accentBorder: 'border-t-poli-cyan',
+        tag: 'Caso 6 • Cupo Global Toda la Carrera',
+        studentName: 'Diana (28 años)',
+        profile: 'Aspirante de pregrado/posgrado que busca estabilidad y evitar trámites semestrales cada 6 meses.',
+        challenge: '“Quiero estudiar toda mi carrera sin tener que hacer trámites ni papeles de crédito cada semestre”.',
+        recommendedOption: 'Entidades Aliadas – Crédito Cupo Global Multianual',
+        webPath: 'poli.edu.co/financiacion-y-pagos → Entidades Aliadas (Sufi / Coomeva / Cupo Carrera)',
+        webUrl: 'https://www.poli.edu.co/financiacion-y-pagos/credito-entidades',
+        whyIdeal: 'Permite realizar un único estudio financiero para toda la carrera (desde $1.500.000 hasta el 100% del programa según capacidad de pago) con plazos de 24 a 60 meses, renovando desembolsos sin volver a presentar papeles.',
+        advantage: 'Cupo preaprobado multianual con un solo estudio de crédito y plazos flexibles de 2 a 5 años.',
+        benefit: 'Tranquilidad administrativa total desde el día 1 hasta su graduación, sin estrés cada cambio de bloque o semestre.',
+        pitchExample: '“Diana, para que te dediques solo a estudiar sin desgaste administrativo cada 6 meses, te conviene un cupo global multianual con nuestras entidades aliadas: haces un único estudio financiero hoy y dejas asegurado el respaldo para toda tu carrera a plazos de hasta 60 meses. ¿Te conecto con el enlace de preaprobación para validar tu cupo global en minutos?”'
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO GLOBAL Y ALMACENAMIENTO LOCAL (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'poli_rescate_financiero_v1';
+    let userState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.error('Error leyendo localStorage:', e);
+      }
+      return { cases: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+      } catch (e) {
+        console.error('Error guardando en localStorage:', e);
+      }
+      updateProgressUI();
+    }
+
+    function getCaseState(id) {
+      if (!userState.cases[id]) {
+        userState.cases[id] = {
+          inquiry: '',
+          pitch: '',
+          mastered: false
+        };
+      }
+      return userState.cases[id];
+    }
+
+    // =========================================================================
+    // MOTOR DE AUDIO (Web Audio API - Sin URLs externas)
+    // =========================================================================
+    let audioCtx = null;
+
+    function playTone(freq = 880, duration = 0.18, type = 'sine', volume = 0.25) {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (err) {
+        // Silencio seguro si el navegador bloquea audio
+      }
+    }
+
+    function playWarningAlert() {
+      // Doble beep de advertencia a los 10 segundos
+      playTone(740, 0.14, 'triangle', 0.25);
+      setTimeout(() => playTone(740, 0.18, 'triangle', 0.25), 180);
+    }
+
+    function playTimeUpAlert() {
+      // Secuencia descendente al llegar a 0
+      playTone(659.25, 0.18, 'sine', 0.3);
+      setTimeout(() => playTone(523.25, 0.18, 'sine', 0.3), 190);
+      setTimeout(() => playTone(392.00, 0.45, 'sine', 0.32), 380);
+    }
+
+    // =========================================================================
+    // CRONÓMETRO INTERACTIVO DE 45 SEGUNDOS
+    // =========================================================================
+    const INITIAL_SECONDS = 45;
+    let timeLeft = INITIAL_SECONDS;
+    let timerInterval = null;
+    let isRunning = false;
+
+    const timerDisplay = document.getElementById('timer-display');
+    const timerBar = document.getElementById('timer-bar');
+    const timerCard = document.getElementById('timer-card');
+    const btnStart = document.getElementById('btn-timer-start');
+    const btnStartText = document.getElementById('btn-timer-start-text');
+    const btnPause = document.getElementById('btn-timer-pause');
+    const btnReset = document.getElementById('btn-timer-reset');
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const secs = String(timeLeft % 60).padStart(2, '0');
+      timerDisplay.textContent = `${mins}:${secs}`;
+
+      const percentage = (timeLeft / INITIAL_SECONDS) * 100;
+      timerBar.style.width = `${percentage}%`;
+
+      // Estados visuales según tiempo restante
+      timerDisplay.classList.remove('text-poli-navy', 'text-amber-600', 'text-rose-600', 'bg-slate-50', 'bg-amber-50', 'bg-rose-50', 'border-slate-200', 'border-amber-300', 'border-rose-300', 'timer-urgent');
+      timerBar.classList.remove('bg-poli-cyan', 'bg-poli-yellow', 'bg-poli-magenta');
+
+      if (timeLeft === 0) {
+        timerDisplay.classList.add('text-rose-600', 'bg-rose-50', 'border-rose-300');
+        timerBar.classList.add('bg-poli-magenta');
+      } else if (timeLeft <= 10) {
+        timerDisplay.classList.add('text-amber-600', 'bg-amber-50', 'border-amber-300', 'timer-urgent');
+        timerBar.classList.add('bg-poli-yellow');
+      } else {
+        timerDisplay.classList.add('text-poli-navy', 'bg-slate-50', 'border-slate-200');
+        timerBar.classList.add('bg-poli-cyan');
+      }
+    }
+
+    function startTimer() {
+      if (isRunning) return;
+      if (timeLeft === 0) {
+        timeLeft = INITIAL_SECONDS;
+      }
+      // Desbloquear contexto de audio con interacción del usuario
+      playTone(523.25, 0.08, 'sine', 0.12);
+
+      isRunning = true;
+      btnStart.disabled = true;
+      btnStart.classList.add('opacity-50', 'cursor-not-allowed');
+      btnPause.disabled = false;
+
+      timerInterval = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          updateTimerUI();
+
+          if (timeLeft === 10) {
+            playWarningAlert();
+            showToast('⏳ ¡10 segundos restantes! Ve cerrando con el micro-compromiso.', 'warning');
+          } else if (timeLeft === 0) {
+            pauseTimer();
+            btnStartText.textContent = 'Reiniciar 45s';
+            playTimeUpAlert();
+            showToast('⏰ ¡Tiempo cumplido (45s)! Evalúa si lograste claridad y compromiso.', 'info');
+          }
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btnStart.disabled = false;
+      btnStart.classList.remove('opacity-50', 'cursor-not-allowed');
+      btnStartText.textContent = timeLeft > 0 && timeLeft < INITIAL_SECONDS ? 'Continuar' : 'Iniciar';
+      btnPause.disabled = true;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timeLeft = INITIAL_SECONDS;
+      btnStartText.textContent = 'Iniciar';
+      updateTimerUI();
+    }
+
+    btnStart.addEventListener('click', startTimer);
+    btnPause.addEventListener('click', pauseTimer);
+    btnReset.addEventListener('click', resetTimer);
+
+    // =========================================================================
+    // RENDERIZADO DE LAS 6 TARJETAS 3D GIRATORIAS
+    // =========================================================================
+    const casesGrid = document.getElementById('cases-grid');
+
+    function renderCards() {
+      casesGrid.innerHTML = '';
+
+      CASES_DATA.forEach((item) => {
+        const state = getCaseState(item.id);
+        const cardWrapper = document.createElement('article');
+        cardWrapper.className = 'flip-card perspective-1000';
+        cardWrapper.dataset.caseId = item.id;
+
+        cardWrapper.innerHTML = `
+          <div class="flip-card-inner shadow-md hover:shadow-xl transition-shadow rounded-2xl">
+            
+            <!-- ==================== FRENTE DE LA TARJETA ==================== -->
+            <div class="flip-card-front bg-white border border-slate-200 border-t-4 ${item.accentBorder} p-5">
+              
+              <!-- Cabecera de Caso -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wide ${item.badgeColor}">
+                  ${item.tag}
+                </span>
+                <span id="mastered-pill-${item.id}" class="${state.mastered ? 'inline-flex' : 'hidden'} items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-poli-green/25 text-poli-navy">
+                  <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                  Dominado
+                </span>
+              </div>
+
+              <!-- Perfil y Reto -->
+              <div class="mb-3">
+                <h2 class="text-lg font-extrabold text-poli-navy flex items-center gap-2">
+                  <span>${item.studentName}</span>
+                </h2>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                  <strong class="text-slate-700">Perfil:</strong> ${item.profile}
+                </p>
+                <div class="mt-2.5 p-3 rounded-xl bg-slate-50 border-l-4 border-poli-magenta text-xs italic text-slate-700 font-medium">
+                  ${item.challenge}
+                </div>
+              </div>
+
+              <!-- Campos de Autogestión Editables -->
+              <div class="space-y-2.5 flex-1 flex flex-col justify-between">
+                <div>
+                  <label for="inquiry-${item.id}" class="block text-xs font-bold text-poli-navy mb-1">
+                    1. Tu Pregunta de Indagación (Antes de ofertar):
+                  </label>
+                  <input
+                    type="text"
+                    id="inquiry-${item.id}"
+                    data-id="${item.id}"
+                    data-field="inquiry"
+                    value="${escapeHtml(state.inquiry)}"
+                    placeholder="Ej: ¿Cuentas con soporte de ingresos o un recibo de gas al día?"
+                    class="case-input w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-poli-cyan focus:ring-2 focus:ring-poli-cyan/25 outline-hidden transition bg-white"
+                  />
+                </div>
+
+                <div class="flex-1 flex flex-col">
+                  <div class="flex items-center justify-between mb-1">
+                    <label for="pitch-${item.id}" class="block text-xs font-bold text-poli-navy">
+                      2. Tu Elevator Pitch + Compromiso (45s):
+                    </label>
+                    <span class="text-[11px] text-slate-400 font-medium">Autoguardado</span>
+                  </div>
+                  <textarea
+                    id="pitch-${item.id}"
+                    data-id="${item.id}"
+                    data-field="pitch"
+                    rows="4"
+                    placeholder="Conecta empatía + opción del Poli + beneficio real + llamado a la acción hoy..."
+                    class="case-input w-full flex-1 px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-poli-cyan focus:ring-2 focus:ring-poli-cyan/25 outline-hidden transition resize-none bg-white"
+                  >${escapeHtml(state.pitch)}</textarea>
+                </div>
+              </div>
+
+              <!-- Botón Girar a Diagnóstico -->
+              <div class="mt-4 pt-3 border-t border-slate-100">
+                <button
+                  type="button"
+                  data-flip-id="${item.id}"
+                  class="btn-flip w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-poli-navy hover:bg-poli-navyLight text-white shadow-sm transition cursor-pointer"
+                >
+                  <span>Revelar Diagnóstico Consultivo</span>
+                  <svg class="w-4 h-4 text-poli-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- ==================== REVERSO DE LA TARJETA ==================== -->
+            <div class="flip-card-back bg-poli-navy text-white border border-poli-navy p-5">
+              
+              <!-- Cabecera Reverso -->
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/15">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-poli-cyan">
+                  Diagnóstico • Caso ${item.id}
+                </span>
+                <button
+                  type="button"
+                  data-flip-id="${item.id}"
+                  class="btn-flip inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
+                  Volver al frente
+                </button>
+              </div>
+
+              <!-- Contenido Desplazable del Diagnóstico -->
+              <div class="my-3 space-y-2.5 overflow-y-auto custom-scroll pr-1 flex-1 text-xs">
+                
+                <!-- Opción y Ruta -->
+                <div class="p-3 rounded-xl bg-white/10 border border-white/10">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-poli-yellow">Opción Óptima</div>
+                  <div class="text-sm font-extrabold text-white mt-0.5">${item.recommendedOption}</div>
+                  <a href="${item.webUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-poli-cyan hover:underline mt-1 font-medium">
+                    <span>Ruta: ${item.webPath}</span>
+                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  </a>
+                </div>
+
+                <!-- ¿Por qué es el momento ideal? -->
+                <div>
+                  <span class="font-bold text-poli-cyan">¿Por qué es el momento ideal?</span>
+                  <p class="text-slate-200 mt-0.5 leading-relaxed">${item.whyIdeal}</p>
+                </div>
+
+                <!-- Ventaja vs Beneficio -->
+                <div class="grid grid-cols-1 gap-2">
+                  <div class="p-2.5 rounded-xl bg-slate-900/50 border border-white/10">
+                    <span class="font-bold text-poli-yellow">Ventaja (Dato Técnico):</span>
+                    <p class="text-slate-200 mt-0.5 leading-relaxed">${item.advantage}</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-900/50 border border-white/10">
+                    <span class="font-bold text-poli-green">Beneficio (Vida Real del Estudiante):</span>
+                    <p class="text-slate-200 mt-0.5 leading-relaxed">${item.benefit}</p>
+                  </div>
+                </div>
+
+                <!-- Ejemplo de Elevator Pitch -->
+                <div class="p-3 rounded-xl bg-poli-magenta/20 border border-poli-magenta/40">
+                  <span class="font-bold text-pink-200 block mb-1">Ejemplo Elevator Pitch de Compromiso:</span>
+                  <p class="italic text-white/95 leading-relaxed">${item.pitchExample}</p>
+                </div>
+              </div>
+
+              <!-- Botón Marcar Caso Dominado -->
+              <div class="pt-2.5 border-t border-white/15">
+                <button
+                  type="button"
+                  id="btn-master-${item.id}"
+                  data-master-id="${item.id}"
+                  class="btn-master w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-extrabold transition cursor-pointer ${
+                    state.mastered
+                      ? 'bg-poli-green text-poli-navy shadow-md'
+                      : 'bg-white text-poli-navy hover:bg-poli-cyan'
+                  }"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                  <span>${state.mastered ? '¡Caso Dominado! (Clic para desmarcar)' : 'Marcar Caso Dominado'}</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        `;
+
+        casesGrid.appendChild(cardWrapper);
+      });
+
+      attachCardEvents();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // EVENTOS DE TARJETAS (GIRAR, AUTOGUARDADO Y DOMINIO)
+    // =========================================================================
+    function attachCardEvents() {
+      // Girar tarjeta 3D
+      document.querySelectorAll('.btn-flip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.flipId;
+          const card = document.querySelector(`.flip-card[data-case-id="${id}"]`);
+          if (card) {
+            card.classList.toggle('is-flipped');
+            playTone(620, 0.06, 'sine', 0.08);
+          }
+        });
+      });
+
+      // Autoguardado de inputs y textareas
+      document.querySelectorAll('.case-input').forEach((input) => {
+        input.addEventListener('input', (e) => {
+          const id = Number(e.target.dataset.id);
+          const field = e.target.dataset.field;
+          const current = getCaseState(id);
+          current[field] = e.target.value;
+          saveState();
+        });
+      });
+
+      // Marcar / Desmarcar caso dominado
+      document.querySelectorAll('.btn-master').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.masterId);
+          const current = getCaseState(id);
+          current.mastered = !current.mastered;
+          saveState();
+
+          const pill = document.getElementById(`mastered-pill-${id}`);
+          if (current.mastered) {
+            btn.classList.remove('bg-white', 'hover:bg-poli-cyan');
+            btn.classList.add('bg-poli-green', 'shadow-md');
+            btn.querySelector('span').textContent = '¡Caso Dominado! (Clic para desmarcar)';
+            if (pill) {
+              pill.classList.remove('hidden');
+              pill.classList.add('inline-flex');
+            }
+            playTone(880, 0.14, 'sine', 0.18);
+            showToast(`✅ ¡Excelente! Caso ${id} marcado como dominado.`, 'success');
+          } else {
+            btn.classList.remove('bg-poli-green', 'shadow-md');
+            btn.classList.add('bg-white', 'hover:bg-poli-cyan');
+            btn.querySelector('span').textContent = 'Marcar Caso Dominado';
+            if (pill) {
+              pill.classList.add('hidden');
+              pill.classList.remove('inline-flex');
+            }
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // BARRA DE PROGRESO GENERAL
+    // =========================================================================
+    const progressBadge = document.getElementById('progress-badge');
+    const progressBar = document.getElementById('progress-bar');
+
+    function updateProgressUI() {
+      const total = CASES_DATA.length;
+      let masteredCount = 0;
+      CASES_DATA.forEach((c) => {
+        if (getCaseState(c.id).mastered) masteredCount++;
+      });
+
+      const pct = Math.round((masteredCount / total) * 100);
+      progressBadge.textContent = `${masteredCount} / ${total} Casos Dominados (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+
+      if (masteredCount === total) {
+        progressBadge.classList.remove('bg-poli-navy');
+        progressBadge.classList.add('bg-emerald-600');
+      } else {
+        progressBadge.classList.add('bg-poli-navy');
+        progressBadge.classList.remove('bg-emerald-600');
+      }
+    }
+
+    // =========================================================================
+    // EXPORTAR / COPIAR RESPUESTAS PARA TEAMS
+    // =========================================================================
+    function generateReportText() {
+      const now = new Date().toLocaleString('es-CO');
+      let lines = [
+        '====================================================================',
+        'LABORATORIO DE RESCATE FINANCIERO: CERO DESERCIÓN - POLI',
+        `Fecha de práctica: ${now}`,
+        '====================================================================',
+        ''
+      ];
+
+      CASES_DATA.forEach((item) => {
+        const st = getCaseState(item.id);
+        lines.push(`${item.tag.toUpperCase()} — ${item.studentName} [${st.mastered ? 'DOMINADO' : 'EN PRÁCTICA'}]`);
+        lines.push(`• Solución Poli: ${item.recommendedOption}`);
+        lines.push(`• Pregunta de Indagación: ${st.inquiry.trim() || '(Sin diligenciar aún)'}`);
+        lines.push(`• Elevator Pitch (45s): ${st.pitch.trim() || '(Sin diligenciar aún)'}`);
+        lines.push('--------------------------------------------------------------------');
+        lines.push('');
+      });
+
+      return lines.join('\n');
+    }
+
+    document.getElementById('btn-copy-teams').addEventListener('click', () => {
+      const text = generateReportText();
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = text;
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.opacity = '0';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('📋 ¡Respuestas copiadas! Ya puedes pegarlas (Ctrl+V) en el chat de Teams.', 'success');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente. Usa el botón Descargar .TXT.', 'warning');
+      } finally {
+        document.body.removeChild(tempTextarea);
+      }
+    });
+
+    document.getElementById('btn-download-txt').addEventListener('click', () => {
+      const text = generateReportText();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Laboratorio_Financiacion_Poli.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📄 Archivo Laboratorio_Financiacion_Poli.txt descargado.', 'info');
+    });
+
+    // =========================================================================
+    // MODALES Y NOTIFICACIONES TOAST
+    // =========================================================================
+    const instructionsModal = document.getElementById('instructions-modal');
+    const confirmModal = document.getElementById('confirm-modal');
+
+    document.getElementById('btn-instructions').addEventListener('click', () => {
+      instructionsModal.classList.remove('hidden');
+      instructionsModal.classList.add('flex');
+    });
+
+    function closeInstructions() {
+      instructionsModal.classList.add('hidden');
+      instructionsModal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-close-modal').addEventListener('click', closeInstructions);
+    document.getElementById('btn-start-lab').addEventListener('click', closeInstructions);
+    instructionsModal.addEventListener('click', (e) => {
+      if (e.target === instructionsModal) closeInstructions();
+    });
+
+    // Confirmación de reinicio
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    });
+
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    });
+
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      userState = { cases: {} };
+      saveState();
+      renderCards();
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+      showToast('🧹 Progreso reiniciado correctamente.', 'info');
+    });
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-poli-navy text-white border-l-4 border-poli-green',
+        warning: 'bg-amber-900 text-white border-l-4 border-poli-yellow',
+        info: 'bg-slate-800 text-white border-l-4 border-poli-cyan'
+      };
+      toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-xs font-semibold max-w-sm pointer-events-auto transition-all duration-300`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+      updateProgressUI();
+      updateTimerUI();
+    });
+  </script>
+</body>
+</html>
