@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misión Campañas 360° | Nivelación y Adelanto Académico - Poli</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            poli: {
+              navy: '#0F385A',
+              cyan: '#15BECE',
+              magenta: '#EC0677',
+              yellow: '#FBAF17',
+              green: '#A6CE38',
+              light: '#F8FAFC',
+              navyDark: '#092338'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .tab-active {
+      background-color: #0F385A;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(15, 56, 90, 0.25);
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #475569;
+    }
+    .tab-inactive:hover {
+      background-color: #F1F5F9;
+      color: #0F385A;
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 56, 90, 0.08), 0 8px 10px -6px rgba(15, 56, 90, 0.04);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-poli-cyan selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Top Header -->
+  <header class="bg-poli-navy text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-poli-cyan to-poli-green flex items-center justify-center shadow-md shrink-0">
+          <!-- Compass / Target SVG -->
+          <svg class="w-6 h-6 text-poli-navy" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-poli-cyan/20 text-poli-cyan border border-poli-cyan/30">
+              Formación Poli • Atención y Rematrícula
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5">
+            Misión Campañas 360°: <span class="text-poli-cyan">Nivelación y Adelanto Académico</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- Global Download & Progress Actions -->
+      <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+        <div id="global-score-badge" class="hidden sm:flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-2 rounded-xl text-xs font-medium">
+          <span class="w-2.5 h-2.5 rounded-full bg-poli-yellow"></span>
+          <span id="badge-text">Estado: En Entrenamiento</span>
+        </div>
+        <button onclick="downloadStudyAndResultsKit()" class="flex items-center justify-center gap-2 bg-poli-yellow hover:bg-amber-400 text-poli-navy font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition active:scale-95 cursor-pointer w-full sm:w-auto">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span>Descargar Guía + Resultados</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-slate-100/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+        <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2" aria-label="Tabs">
+          <button onclick="switchTab('tab-mapa')" id="btn-tab-mapa" class="tab-active flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-poli-cyan/20 text-poli-cyan flex items-center justify-center text-xs font-extrabold">1</span>
+            <span>Mapa Estratégico</span>
+          </button>
+          <button onclick="switchTab('tab-analytics')" id="btn-tab-analytics" class="tab-inactive flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-extrabold">2</span>
+            <span>Simulador Analytics</span>
+          </button>
+          <button onclick="switchTab('tab-crisis')" id="btn-tab-crisis" class="tab-inactive flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-extrabold">3</span>
+            <span>Protocolo de Crisis</span>
+          </button>
+          <button onclick="switchTab('tab-quiz')" id="btn-tab-quiz" class="tab-inactive flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full bg-poli-magenta/15 text-poli-magenta flex items-center justify-center text-xs font-extrabold">4</span>
+            <span>Reto Evaluativo 360°</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 1: MAPA ESTRATÉGICO DE CAMPAÑAS                               -->
+    <!-- ===================================================================== -->
+    <section id="tab-mapa" class="fade-in space-y-8">
+      <!-- Intro Banner -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-poli-cyan uppercase tracking-wider">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z"/></svg>
+            Módulo 4 • Brújula de Asesoría Consultiva
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-poli-navy">
+            ¿Cómo ayudar al estudiante a nivelar o adelantar materias?
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Dominar las campañas adicionales evita reprocesos, reclamos por órdenes de pago y deserción. Identifica primero la <strong>modalidad del estudiante (Presencial vs. Virtual)</strong> y verifica su tope anual de materias adicionales.
+          </p>
+        </div>
+
+        <!-- Annual Cap Summary Pill -->
+        <div class="bg-poli-navy text-white rounded-2xl p-5 shrink-0 w-full lg:w-80 shadow-md">
+          <p class="text-xs uppercase tracking-wider text-poli-cyan font-bold mb-2">Regla de Oro Anual</p>
+          <div class="flex items-baseline gap-2">
+            <span class="text-4xl font-extrabold text-poli-yellow">Hasta 4</span>
+            <span class="text-sm font-semibold text-slate-200">materias extra / año</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-white/15 text-xs text-slate-300 space-y-1">
+            <p>• <strong>Presencial:</strong> 2 Intersemestrales × 2 materias = <strong>4</strong></p>
+            <p>• <strong>Virtual:</strong> 1 Vacacional (2) + 2 Mód. Adic. (1 c/u) = <strong>4</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modalities Grid: Presencial vs Virtual -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- MODALIDAD PRESENCIAL -->
+        <div class="bg-white rounded-3xl border-2 border-poli-navy/15 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-poli-navy px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-poli-cyan text-poli-navy flex items-center justify-center font-extrabold text-lg">P</span>
+              <div>
+                <h3 class="text-white font-bold text-lg">Modalidad Presencial</h3>
+                <p class="text-poli-cyan text-xs font-medium">Pregrado Bogotá y Medellín</p>
+              </div>
+            </div>
+            <span class="bg-white/15 text-white text-xs font-bold px-3 py-1 rounded-full">Máx. 4 materias/año</span>
+          </div>
+
+          <div class="p-6 space-y-5 flex-1">
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-extrabold text-poli-navy text-base">Cursos Intersemestrales</h4>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-poli-cyan/15 text-poli-navy">2 veces al año (Mitad y Fin de año)</span>
+              </div>
+              <p class="text-sm text-slate-600">
+                Permiten nivelar asignaturas reprobadas o adelantar créditos del plan de estudios en periodos intensivos entre semestres.
+              </p>
+              <ul class="space-y-2 text-sm text-slate-700 pt-1">
+                <li class="flex items-start gap-2">
+                  <span class="text-poli-green font-bold mt-0.5">✔</span>
+                  <span><strong>Tope por campaña:</strong> Máximo <strong>2 materias</strong> por cada intersemestral (hasta 4 en el año).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-poli-green font-bold mt-0.5">✔</span>
+                  <span><strong>Cupo mínimo para apertura:</strong> <span class="bg-poli-yellow/25 text-poli-navy font-bold px-2 py-0.5 rounded">10 estudiantes inscritos y pagos</span>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-poli-green font-bold mt-0.5">✔</span>
+                  <span><strong>Modalidad de clase:</strong> Presencial en sede o mediada por <strong>Microsoft Teams</strong> (según programación).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-poli-magenta font-bold mt-0.5">✖</span>
+                  <span><strong>Restricción clave:</strong> Aplica solo para pregrado Bogotá y Medellín. <strong>NO aplica</strong> para convenios de Policía Nacional ni posgrados.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 flex items-start gap-3">
+              <span class="text-lg">💡</span>
+              <div>
+                <p class="font-bold">Tip para el Asesor (Presencial):</p>
+                <p class="mt-0.5">El estudiante presencial <strong>NO</strong> tiene acceso a Módulo Adicional ni a Cursos Vacacionales Virtuales. Su única vía para nivelar o adelantar bloques completos son los <strong>Intersemestrales</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODALIDAD VIRTUAL -->
+        <div class="bg-white rounded-3xl border-2 border-poli-cyan/30 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-r from-poli-navy to-[#164e7a] px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-poli-yellow text-poli-navy flex items-center justify-center font-extrabold text-lg">V</span>
+              <div>
+                <h3 class="text-white font-bold text-lg">Modalidad Virtual</h3>
+                <p class="text-poli-yellow text-xs font-medium">Pregrado Virtual Nacional</p>
+              </div>
+            </div>
+            <span class="bg-white/15 text-white text-xs font-bold px-3 py-1 rounded-full">Máx. 4 materias/año</span>
+          </div>
+
+          <div class="p-6 space-y-5 flex-1">
+            <!-- Vacacionales Virtuales -->
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-extrabold text-poli-navy text-base">1. Cursos Vacacionales Virtuales</h4>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-poli-cyan/15 text-poli-navy">1 vez al año (Fin de año • 8 semanas)</span>
+              </div>
+              <ul class="space-y-1.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-poli-green font-bold">✔</span>
+                  <span><strong>Tope:</strong> Máximo <strong>2 materias</strong> por campaña (duración intensiva de 8 semanas).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-poli-green font-bold">✔</span>
+                  <span><strong>Cupo mínimo para apertura:</strong> <span class="bg-poli-yellow/25 text-poli-navy font-bold px-2 py-0.5 rounded">15 estudiantes inscritos y pagos</span>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-poli-magenta font-bold">✖</span>
+                  <span><strong>No se ofertan:</strong> Transversales, prácticas profesionales, coterminales, opción de grado ni niveles de inglés.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Módulo Adicional -->
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-extrabold text-poli-navy text-base">2. Módulo Adicional (Solo 2do Bloque)</h4>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-poli-green/20 text-poli-navy">1 por semestre (2 al año)</span>
+              </div>
+              <ul class="space-y-1.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-poli-green font-bold">✔</span>
+                  <span><strong>Requisitos obligatorios:</strong> Estudiante antiguo, <strong>matrícula completa</strong> inscrita, y promedio del último periodo cursado <strong>&ge; 3.8</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-poli-green font-bold">✔</span>
+                  <span><strong>Tope y Bloque:</strong> <strong>1 materia</strong> adicional por semestre (2 al año) y <strong>únicamente de 2do bloque</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-poli-green font-bold">✔</span>
+                  <span><strong>Valor de referencia:</strong> <strong>$512.300 COP</strong> (se paga en fechas posteriores a la matrícula regular).</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Supletorios & Nivelatorios Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Exámenes Supletorios -->
+        <div class="lg:col-span-2 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-poli-cyan/15 text-poli-navy flex items-center justify-center font-extrabold">
+                📝
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-poli-navy">Exámenes Supletorios (Presencial y Virtual)</h3>
+                <p class="text-xs text-slate-500">Para evaluaciones parciales o finales no presentadas en fecha oficial</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-poli-navy border border-slate-200">Máx. 2 supletorios por periodo</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-2">
+              <p class="font-bold text-poli-navy">Alcance y Reglas Críticas:</p>
+              <ul class="space-y-1.5 text-slate-700 text-xs sm:text-sm">
+                <li>• <strong>Aplica SOLO para:</strong> Examen <strong>Parcial</strong> o Examen <strong>Final</strong>.</li>
+                <li>• <strong>NO aplica para:</strong> Quizzes, foros, talleres, sustentaciones ni entregas de proyecto.</li>
+                <li>• <strong>Costo:</strong> Según derechos pecuniarios vigentes.</li>
+                <li>• <strong>Advertencia de pago:</strong> Si el estudiante paga y NO inscribe la materia, o paga un valor inferior, el sistema le asigna una materia de forma <strong>aleatoria sin derecho a cambios ni devoluciones</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="bg-poli-navy/5 p-4 rounded-2xl border border-poli-navy/15 space-y-2.5">
+              <p class="font-bold text-poli-navy">Ruta Autogestión en Smart Campus:</p>
+              <div class="bg-white p-3 rounded-xl border border-slate-200 font-mono text-xs text-poli-navy font-semibold">
+                Smart Campus &gt; Asignaturas &gt; Supletorios &gt; Pagos &gt; Generar Factura
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                <strong>¿Tiene excusa médica o laboral?</strong> Se debe radicar ticket para validación de la Facultad correspondiente. <strong>Importante:</strong> Nunca prometas exoneración de pago; la facultad evalúa la pertinencia.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerta Nivelatorios -->
+        <div class="bg-gradient-to-br from-rose-50 to-pink-50 rounded-3xl p-6 border-2 border-poli-magenta/30 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-poli-magenta text-white text-xs font-extrabold uppercase tracking-wide">
+              <span>⚠️ Alerta Institucional</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-poli-navy">¿Qué pasó con los Cursos Nivelatorios?</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Los <strong>Cursos Nivelatorios se encuentran INACTIVOS institucionalmente</strong> (ya no se ofertan en ningún periodo académico).
+            </p>
+            <div class="bg-white/80 rounded-2xl p-4 border border-poli-magenta/20 text-xs text-slate-700 space-y-1.5">
+              <p class="font-bold text-poli-magenta">¿Cómo reconducir al estudiante?</p>
+              <p>Si un estudiante antiguo pregunta por "Nivelatorios", aclara con amabilidad que esa figura ya no existe y oriéntalo hacia las alternativas vigentes: <strong>Intersemestrales</strong> (Presencial) o <strong>Vacacionales / Módulo Adicional</strong> (Virtual).</p>
+            </div>
+          </div>
+          <div class="text-[11px] font-semibold text-poli-magenta/80">
+            Fuente: Lineamiento Académico y Módulo 4 Formación Poli
+          </div>
+        </div>
+      </div>
+
+      <!-- Buscador de Fuentes Oficiales y Rutas GIAN / SOPSER -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-xl font-extrabold text-poli-navy">Directorio Oficial de Consulta (GIAN, SOPSER y Portales Poli)</h3>
+            <p class="text-sm text-slate-600">Filtra rápidamente dónde validar fechas exactas, tarifas pecuniarias y términos vigentes.</p>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <input type="text" id="source-search" onkeyup="filterSources()" placeholder="Buscar campaña, GIAN, ruta..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-poli-cyan focus:ring-2 focus:ring-poli-cyan/20" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div id="sources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Source Card 1 -->
+          <div class="source-item card-hover bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between gap-3" data-keywords="gian base conocimiento procesos guiones politicas fechas">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-poli-navy text-white">Base Interna</span>
+              <h4 class="font-bold text-poli-navy mt-2">GIAN (Gestión del Conocimiento)</h4>
+              <p class="text-xs text-slate-600 mt-1">Consulta cronogramas vigentes, tipificaciones CRM, guiones autorizados y excepciones por periodo.</p>
+              <p class="text-[11px] font-mono bg-white p-2 rounded-lg border border-slate-200 mt-2 text-slate-700">Ruta: GIAN &gt; Procesos Académicos &gt; Campañas Adicionales</p>
+            </div>
+          </div>
+
+          <!-- Source Card 2 -->
+          <div class="source-item card-hover bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between gap-3" data-keywords="sopser soporte servicio tickets casos crm facultad devolucion">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-poli-cyan text-poli-navy">Mesa de Ayuda</span>
+              <h4 class="font-bold text-poli-navy mt-2">SOPSER (Soporte Servicio) &amp; CRM</h4>
+              <p class="text-xs text-slate-600 mt-1">Escalamiento de casos de no apertura, cambios de curso, devoluciones, abonos a matrícula y excusas médicas.</p>
+              <p class="text-[11px] font-mono bg-white p-2 rounded-lg border border-slate-200 mt-2 text-slate-700">Ruta: CRM / consulta-alumnos &gt; Caso Campañas</p>
+            </div>
+          </div>
+
+          <!-- Source Card 3 -->
+          <div class="source-item card-hover bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between gap-3" data-keywords="supletorios examen parcial final factura smart campus">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-poli-green/30 text-poli-navy">Portal Web Oficial</span>
+              <h4 class="font-bold text-poli-navy mt-2">Inscripciones Supletorios</h4>
+              <p class="text-xs text-slate-600 mt-1">Fechas de solicitud, instructivo de generación de factura en Smart Campus y condiciones de presentación.</p>
+            </div>
+            <a href="https://www.poli.edu.co/inscripciones-supletorios" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-xs font-bold text-poli-navy bg-white hover:bg-poli-cyan/10 px-3 py-2 rounded-xl border border-slate-200 transition">
+              <span>poli.edu.co/inscripciones-supletorios</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <!-- Source Card 4 -->
+          <div class="source-item card-hover bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between gap-3" data-keywords="intersemestrales presencial bogota medellin cupo 10">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-poli-green/30 text-poli-navy">Portal Web Oficial</span>
+              <h4 class="font-bold text-poli-navy mt-2">Cursos Intersemestrales (Presencial)</h4>
+              <p class="text-xs text-slate-600 mt-1">Listado de asignaturas ofertadas en Bogotá y Medellín, fechas de inscripción, validación de cupo y pagos.</p>
+            </div>
+            <a href="https://www.poli.edu.co/cursos-intersemestrales" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-xs font-bold text-poli-navy bg-white hover:bg-poli-cyan/10 px-3 py-2 rounded-xl border border-slate-200 transition">
+              <span>poli.edu.co/cursos-intersemestrales</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <!-- Source Card 5 -->
+          <div class="source-item card-hover bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between gap-3" data-keywords="vacacionales virtual fin de ano 8 semanas cupo 15">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-poli-green/30 text-poli-navy">Portal Web Oficial</span>
+              <h4 class="font-bold text-poli-navy mt-2">Cursos Vacacionales Virtuales</h4>
+              <p class="text-xs text-slate-600 mt-1">Oferta de fin de año (8 semanas), exclusiones (inglés, prácticas, transversales) y calendario de pago.</p>
+            </div>
+            <a href="https://www.poli.edu.co/cursos-vacacionales-modalidad-virtual" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-xs font-bold text-poli-navy bg-white hover:bg-poli-cyan/10 px-3 py-2 rounded-xl border border-slate-200 transition">
+              <span>poli.edu.co/cursos-vacacionales...</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <!-- Source Card 6 -->
+          <div class="source-item card-hover bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between gap-3" data-keywords="modulo adicional segundo bloque promedio 3.8 512300">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-poli-green/30 text-poli-navy">Portal Web Oficial</span>
+              <h4 class="font-bold text-poli-navy mt-2">Módulo Adicional (Virtual)</h4>
+              <p class="text-xs text-slate-600 mt-1">Requisitos de promedio (&ge;3.8), fechas de inscripción en 2do bloque, tarifas y paso a paso de pago.</p>
+            </div>
+            <a href="https://www.poli.edu.co/modulo-adicional" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between text-xs font-bold text-poli-navy bg-white hover:bg-poli-cyan/10 px-3 py-2 rounded-xl border border-slate-200 transition">
+              <span>poli.edu.co/modulo-adicional</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 2: SIMULADOR DE AUDITORÍA EN ANALYTICS & SMART CAMPUS         -->
+    <!-- ===================================================================== -->
+    <section id="tab-analytics" class="hidden fade-in space-y-8">
+      <!-- Header -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-poli-magenta uppercase tracking-wider">
+          Laboratorio Práctico de Diagnóstico
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-poli-navy">
+          Simulador de Auditoría en Analytics &amp; Smart Campus
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base max-w-4xl">
+          Antes de darle un "sí" a un estudiante que pide <strong>Módulo Adicional</strong> o campañas extra, debes auditar 3 puntos clave en <strong>Analytics</strong>. Selecciona un perfil de estudiante, navega por las pestañas simuladas de Analytics y emite tu veredicto como asesor experto.
+        </p>
+      </div>
+
+      <!-- 3-Step Checklist Guide -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-poli-navy text-white rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-poli-cyan text-poli-navy font-extrabold text-sm flex items-center justify-center">1</span>
+            <h3 class="font-bold text-sm">Validar Promedio &ge; 3.8</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Ruta: <span class="text-poli-yellow font-mono">Analytics &gt; Certificados &gt; Bajar al final &gt; "Último periodo académico cursado"</span>. Verifica promedio &ge; 3.8 y matrícula completa.
+          </p>
+        </div>
+        <div class="bg-poli-navy text-white rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-poli-cyan text-poli-navy font-extrabold text-sm flex items-center justify-center">2</span>
+            <h3 class="font-bold text-sm">Oferta de 2do Bloque</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Ruta: <span class="text-poli-yellow font-mono">Analytics &gt; Proyecciones</span>. Si no ves materias de 2do bloque allí, revisa <span class="text-poli-cyan font-mono">Avance Curricular</span> buscando <strong>Electivas</strong> pendientes.
+          </p>
+        </div>
+        <div class="bg-poli-navy text-white rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-poli-cyan text-poli-navy font-extrabold text-sm flex items-center justify-center">3</span>
+            <h3 class="font-bold text-sm">Regla del Estatus "MA"</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            El estudiante debe ser antiguo, sin bloqueos, y en la ventana de Módulo Adicional <strong>NO debe inscribir materias regulares</strong> del semestre (o quedarán con estatus <code class="bg-white/15 px-1 rounded">MA</code> y se eliminarán).
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Student Selector -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h3 class="text-lg font-extrabold text-poli-navy">Selecciona un Caso de Estudiante para Auditar:</h3>
+            <p class="text-xs text-slate-500">Inspecciona sus pestañas de Analytics y toma la decisión correcta.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="student-selector-btns">
+            <button onclick="loadStudentCase(0)" id="stu-btn-0" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-poli-navy text-white shadow transition cursor-pointer">
+              Caso 1: Camila Rojas
+            </button>
+            <button onclick="loadStudentCase(1)" id="stu-btn-1" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+              Caso 2: Andrés Morales
+            </button>
+            <button onclick="loadStudentCase(2)" id="stu-btn-2" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+              Caso 3: Valentina Torres
+            </button>
+          </div>
+        </div>
+
+        <!-- Student Context Banner -->
+        <div id="student-context-box" class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Simulated Analytics Browser Window -->
+        <div class="rounded-2xl border-2 border-slate-300 overflow-hidden bg-white shadow-inner">
+          <!-- Browser Top Bar -->
+          <div class="bg-slate-800 text-slate-300 px-4 py-2.5 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <span class="ml-2 font-mono text-slate-400">analytics.poli.edu.co/estudiante/auditoria</span>
+            </div>
+            <span class="bg-poli-cyan/20 text-poli-cyan px-2 py-0.5 rounded font-semibold">Vista Simulada Analytics</span>
+          </div>
+
+          <!-- Analytics Sub-tabs -->
+          <div class="bg-slate-100 border-b border-slate-200 px-4 pt-3 flex flex-wrap gap-2">
+            <button onclick="switchAnalyticsSubtab('certificados')" id="ana-tab-certificados" class="px-4 py-2 rounded-t-xl text-xs font-bold bg-white text-poli-navy border-t border-x border-slate-200 cursor-pointer">
+              1. Certificados (Promedio)
+            </button>
+            <button onclick="switchAnalyticsSubtab('proyecciones')" id="ana-tab-proyecciones" class="px-4 py-2 rounded-t-xl text-xs font-bold bg-slate-200/70 text-slate-600 hover:bg-white/60 cursor-pointer">
+              2. Proyecciones (Bloques)
+            </button>
+            <button onclick="switchAnalyticsSubtab('avance')" id="ana-tab-avance" class="px-4 py-2 rounded-t-xl text-xs font-bold bg-slate-200/70 text-slate-600 hover:bg-white/60 cursor-pointer">
+              3. Avance Curricular (Electivas)
+            </button>
+          </div>
+
+          <!-- Analytics Screen Content -->
+          <div id="analytics-screen-content" class="p-6 min-h-[220px] bg-white">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Advisor Decision Panel -->
+        <div class="bg-poli-navy/5 rounded-2xl p-6 border border-poli-navy/15 space-y-4">
+          <h4 class="font-extrabold text-poli-navy text-base">Tu Veredicto Consultivo para este Estudiante:</h4>
+          <div id="advisor-decision-options" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- Populated by JS -->
+          </div>
+          <div id="advisor-decision-feedback" class="hidden rounded-2xl p-4 text-sm leading-relaxed">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 3: PROTOCOLO DE CRISIS Y CASOS CRÍTICOS                       -->
+    <!-- ===================================================================== -->
+    <section id="tab-crisis" class="hidden fade-in space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-poli-yellow uppercase tracking-wider bg-poli-navy px-3 py-1 rounded-full">
+          Manejo de Objeciones y Escalamientos
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-poli-navy">
+          Protocolo de Crisis: ¿Qué hacer si...?
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base max-w-3xl">
+          Haz clic en cada situación crítica para desplegar el <strong>guion consultivo</strong>, la <strong>explicación operativa</strong> y la <strong>acción exacta en CRM / Smart Campus</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="crisis-cards-container">
+        <!-- Crisis Card A -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-6 bg-gradient-to-r from-poli-navy to-[#144872] text-white">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-poli-cyan text-poli-navy px-2.5 py-0.5 rounded-full">Caso Crítico A</span>
+              <span class="text-xs text-slate-300">Intersemestral / Vacacional</span>
+            </div>
+            <h3 class="text-lg font-extrabold leading-snug">
+              "¡Me inscribí al curso hace dos días y NO me generaron la orden de pago!"
+            </h3>
+          </div>
+          <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="bg-amber-50 border-l-4 border-poli-yellow p-3.5 rounded-r-xl text-xs sm:text-sm text-slate-700">
+                <p class="font-bold text-poli-navy mb-1">¿Por qué ocurre esto?</p>
+                <p>La orden de pago <strong>NO se genera automáticamente el mismo día</strong> de la inscripción. El proceso funciona en <strong>3 tiempos obligatorios</strong>:</p>
+              </div>
+              <ol class="space-y-2 text-xs sm:text-sm text-slate-700 list-decimal pl-5">
+                <li><strong>Tiempo 1 (Inscripción):</strong> El estudiante registra su intención en el formulario/plataforma oficial.</li>
+                <li><strong>Tiempo 2 (Cierre y Auditoría de Cupo):</strong> Al cerrar inscripciones, la facultad verifica si se cumple el cupo mínimo (<strong>10</strong> en Presencial / <strong>15</strong> en Virtual).</li>
+                <li><strong>Tiempo 3 (Generación de Recibo):</strong> Solo si el curso alcanza el cupo mínimo, se habilita la orden de pago en fechas estipuladas.</li>
+              </ol>
+            </div>
+            <div class="bg-slate-100 p-4 rounded-2xl text-xs text-slate-700 border border-slate-200">
+              <span class="font-bold text-poli-navy block mb-1">🎙️ Guion Sugerido:</span>
+              "¡Hola! Qué buena noticia que ya te inscribiste. Ten presente que el recibo no se genera de inmediato: primero esperamos el cierre de inscripciones para confirmar que se complete el cupo mínimo (10 presencial / 15 virtual). Apenas se confirme apertura en la fecha del calendario oficial, verás reflejada tu orden de pago."
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisis Card B -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-6 bg-gradient-to-r from-poli-magenta to-[#b8055c] text-white">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-white text-poli-magenta px-2.5 py-0.5 rounded-full">Caso Crítico B</span>
+              <span class="text-xs text-pink-100">Cierre por Cupo Mínimo</span>
+            </div>
+            <h3 class="text-lg font-extrabold leading-snug">
+              "Ya pagué mi curso adicional, pero me informaron que NO dio apertura por falta de cupo."
+            </h3>
+          </div>
+          <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <div class="space-y-3">
+              <p class="text-xs sm:text-sm text-slate-700">
+                Cuando un curso <strong>NO abre</strong> por no reunir el mínimo de estudiantes pagos (10 presencial / 15 virtual), el estudiante tiene <strong>2 caminos oficiales</strong> dentro de las fechas establecidas:
+              </p>
+              <div class="grid grid-cols-1 gap-2.5 text-xs sm:text-sm">
+                <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+                  <p class="font-bold text-emerald-900">Camino 1: Cambio de asignatura</p>
+                  <p class="text-emerald-800 text-xs mt-0.5">Solicitar cambio a otra materia del plan que <strong>sí haya dado apertura</strong>, radicando caso en CRM dentro de las fechas de novedad.</p>
+                </div>
+                <div class="bg-sky-50 border border-sky-200 p-3 rounded-xl">
+                  <p class="font-bold text-sky-900">Camino 2: Abono a matrícula o Devolución</p>
+                  <p class="text-sky-800 text-xs mt-0.5">Si no desea otra materia, radicar caso en CRM (<code class="bg-white px-1 rounded">consulta-alumnos</code>) para pedir <strong>saldo a favor (abono a próxima matrícula)</strong> o <strong>devolución del dinero</strong>.</p>
+                </div>
+              </div>
+            </div>
+            <div class="bg-rose-50 p-3.5 rounded-2xl text-xs text-rose-900 border border-rose-200 font-medium">
+              ⚠️ <strong>Regla de oro:</strong> Si el curso <strong>SÍ dio apertura</strong>, NO proceden cambios de materia ni devoluciones de dinero por arrepentimiento del estudiante.
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisis Card C -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-6 bg-gradient-to-r from-[#0F385A] to-[#1b5a8e] text-white">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-poli-yellow text-poli-navy px-2.5 py-0.5 rounded-full">Caso Crítico C</span>
+              <span class="text-xs text-slate-200">Módulo Adicional Virtual</span>
+            </div>
+            <h3 class="text-lg font-extrabold leading-snug">
+              "Quiero pagar ya mismo mi matrícula completa junto con el Módulo Adicional en un solo recibo."
+            </h3>
+          </div>
+          <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+              <p>
+                <strong>No es posible unificarlos ni cobrarlos al inicio del semestre.</strong> Ambos procesos ocurren en momentos académicos distintos:
+              </p>
+              <ul class="space-y-2 pl-4 list-disc">
+                <li><strong>Paso 1:</strong> El estudiante debe inscribir y pagar primero su <strong>matrícula ordinaria completa</strong>.</li>
+                <li><strong>Paso 2:</strong> Semanas después (según calendario académico), se habilita la ventana de inscripción exclusiva para <strong>Módulo Adicional (solo 2do bloque)</strong>.</li>
+                <li><strong>Paso 3:</strong> Allí se genera la orden independiente por <strong>$512.300</strong>.</li>
+              </ul>
+            </div>
+            <div class="bg-amber-50 p-3.5 rounded-2xl text-xs text-amber-900 border border-amber-200">
+              🚨 <strong>Cuidado con el Estatus MA:</strong> Advierte al estudiante que cuando entre a inscribir el Módulo Adicional, <strong>NO toque ni agregue materias regulares</strong> del semestre, pues quedarán marcadas con estatus <code class="font-bold">MA</code> y el sistema las eliminará automáticamente.
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisis Card D -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-6 bg-gradient-to-r from-[#134e4a] to-[#0f385a] text-white">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-poli-green text-poli-navy px-2.5 py-0.5 rounded-full">Caso Crítico D</span>
+              <span class="text-xs text-teal-100">Exámenes Supletorios</span>
+            </div>
+            <h3 class="text-lg font-extrabold leading-snug">
+              "Estuve incapacitado / tuve turno laboral y no pude presentar mi parcial (o un quiz)."
+            </h3>
+          </div>
+          <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+              <p>Filtra inmediatamente <strong>qué tipo de evaluación perdió</strong>:</p>
+              <div class="space-y-2">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <p class="font-bold text-poli-navy">1. Si fue Quiz, Foro o Entrega:</p>
+                  <p class="text-xs mt-0.5"><strong>NO aplica supletorio.</strong> Debe escalar soporte médico/laboral directamente al docente o vía caso académico para revisión de la facultad.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <p class="font-bold text-poli-navy">2. Si fue Examen Parcial o Final:</p>
+                  <p class="text-xs mt-0.5">Ruta autogestión: <code class="bg-white px-1 rounded border">Smart Campus &gt; Asignaturas &gt; Supletorios &gt; Pagos &gt; Generar Factura</code> (máx. 2 supletorios). Si tiene excusa médica/laboral, radicar ticket a la Facultad <strong>sin prometer exoneración de pago</strong>.</p>
+                </div>
+              </div>
+            </div>
+            <div class="bg-slate-100 p-3.5 rounded-2xl text-xs text-slate-700 border border-slate-200">
+              <strong>Recordatorio vital:</strong> Si paga el supletorio pero no inscribe la materia (o paga menos del valor), se asigna materia <strong>aleatoria sin cambios ni devoluciones</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 4: RETO EVALUATIVO 360° (QUIZ DE CERTIFICACIÓN)                -->
+    <!-- ===================================================================== -->
+    <section id="tab-quiz" class="hidden fade-in space-y-8">
+      <!-- Intro & Identification Form -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+          <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-poli-magenta uppercase tracking-wider">
+              Evaluación de Conocimiento • 10 Casos Situacionales
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-poli-navy">
+              Reto Evaluativo 360°: Campañas Adicionales
+            </h2>
+            <p class="text-sm text-slate-600">
+              Completa tus datos, responde los 10 escenarios reales de atención y descarga tu certificado de resultados junto con la guía de bolsillo.
+            </p>
+          </div>
+          <div class="bg-slate-50 px-5 py-3.5 rounded-2xl border border-slate-200 text-center shrink-0">
+            <p class="text-xs text-slate-500 font-semibold uppercase">Meta de Aprobación</p>
+            <p class="text-2xl font-extrabold text-poli-navy">80% <span class="text-sm font-medium text-slate-500">(8/10)</span></p>
+          </div>
+        </div>
+
+        <!-- Advisor Info Inputs -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-poli-navy/5 p-5 rounded-2xl border border-poli-navy/10">
+          <div>
+            <label for="advisor-name" class="block text-xs font-bold text-poli-navy uppercase tracking-wider mb-1.5">
+              Nombre Completo del Asesor / Experto *
+            </label>
+            <input type="text" id="advisor-name" placeholder="Ej. Laura Camila Gómez" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-poli-cyan focus:ring-2 focus:ring-poli-cyan/20" />
+          </div>
+          <div>
+            <label for="advisor-team" class="block text-xs font-bold text-poli-navy uppercase tracking-wider mb-1.5">
+              Equipo / Campaña *
+            </label>
+            <select id="advisor-team" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-poli-cyan focus:ring-2 focus:ring-poli-cyan/20">
+              <option value="Rematrícula">Rematrícula</option>
+              <option value="Servicio y Atención al Estudiante">Servicio y Atención al Estudiante</option>
+              <option value="Retención y Permanencia">Retención y Permanencia</option>
+              <option value="Formación y Calidad">Formación y Calidad</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Questions Container -->
+      <div id="quiz-questions-list" class="space-y-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Submit Quiz Bar -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-slate-600">
+          Asegúrate de responder las <strong>10 preguntas</strong> antes de calificar tu intento.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+          <button onclick="resetQuiz()" class="px-5 py-3 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+            Reiniciar Intento
+          </button>
+          <button onclick="submitQuiz()" class="px-6 py-3 rounded-xl text-sm font-extrabold bg-poli-navy hover:bg-poli-navyDark text-white shadow-md transition active:scale-95 cursor-pointer">
+            Calificar Evaluación 360°
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Result Summary Card (Hidden until graded) -->
+      <div id="quiz-result-panel" class="hidden rounded-3xl p-6 sm:p-8 border-2 shadow-lg space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p><strong>Politécnico Grancolombiano</strong> • Formación Inicial y Continua (Módulo 4: Campañas Adicionales)</p>
+      <p>Herramienta interactiva de entrenamiento y diagnóstico consultivo.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. TOAST NOTIFICATION SYSTEM (No alert/confirm)
+    // -------------------------------------------------------------------------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-poli-navy text-white border-poli-cyan',
+        success: 'bg-emerald-900 text-white border-poli-green',
+        warning: 'bg-amber-900 text-white border-poli-yellow',
+        error: 'bg-rose-900 text-white border-poli-magenta'
+      };
+      toast.className = `pointer-events-auto border-l-4 ${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 fade-in`;
+      toast.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" class="text-white/70 hover:text-white font-bold ml-2">✕</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 4500);
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. NAVIGATION TABS
+    // -------------------------------------------------------------------------
+    function switchTab(tabId) {
+      const tabs = ['tab-mapa', 'tab-analytics', 'tab-crisis', 'tab-quiz'];
+      tabs.forEach(id => {
+        const el = document.getElementById(id);
+        const btn = document.getElementById('btn-' + id);
+        if (id === tabId) {
+          el.classList.remove('hidden');
+          btn.classList.remove('tab-inactive');
+          btn.classList.add('tab-active');
+        } else {
+          el.classList.add('hidden');
+          btn.classList.remove('tab-active');
+          btn.classList.add('tab-inactive');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. FILTER OFFICIAL SOURCES (TAB 1)
+    // -------------------------------------------------------------------------
+    function filterSources() {
+      const query = document.getElementById('source-search').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.source-item');
+      cards.forEach(card => {
+        const text = (card.innerText + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        card.style.display = text.includes(query) ? 'flex' : 'none';
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. ANALYTICS & SMART CAMPUS AUDITOR SIMULATOR (TAB 2)
+    // -------------------------------------------------------------------------
+    const studentCases = [
+      {
+        name: "Camila Rojas",
+        code: "COD-202310489",
+        program: "Administración de Empresas (Modalidad Virtual)",
+        request: "Quiere inscribir 1 materia en Módulo Adicional para adelantar carrera este semestre.",
+        certificados: {
+          periodo: "2026-1 (Último periodo cursado)",
+          promedio: "4.15",
+          matriculaActual: "Matrícula Completa (5 materias inscritas y pagas)",
+          estado: "Estudiante Antiguo • Sin bloqueos financieros ni disciplinarios"
+        },
+        proyecciones: {
+          materiasBloque1: ["Gestión del Talento Humano (Bloque 1)", "Matemática Financiera (Bloque 1)"],
+          materiasBloque2: ["Electiva II - Innovación Digital (Bloque 2)", "Legislación Comercial (Bloque 2)"],
+          nota: "Tiene oferta activa en Segundo Bloque."
+        },
+        avance: {
+          creditosAprobados: "84 / 140 créditos",
+          electivasPendientes: "2 Electivas disponibles para 2do bloque",
+          prerrequisitos: "Cumplidos al 100%"
+        },
+        options: [
+          {
+            id: "A",
+            label: "✅ Aprobar ruta Módulo Adicional (2do Bloque) y recordar NO tocar materias regulares",
+            correct: true,
+            feedback: "¡Excelente auditoría! Camila cumple todos los requisitos: es estudiante antigua de Virtual, tiene matrícula completa, su promedio en el último periodo cursado es 4.15 (≥ 3.8) y tiene oferta de 2do bloque. Recuérdale pagar $512.300 en fechas de Módulo Adicional y NO inscribir materias regulares en esa ventana (evitando estatus MA)."
+          },
+          {
+            id: "B",
+            label: "❌ Rechazar porque el Módulo Adicional solo aplica para 1er bloque",
+            correct: false,
+            feedback: "Incorrecto. El Módulo Adicional aplica ÚNICAMENTE para Segundo Bloque, y Camila sí tiene oferta disponible en 2do bloque y promedio ≥ 3.8."
+          },
+          {
+            id: "C",
+            label: "🔄 Redirigirla a un Curso Intersemestral Presencial",
+            correct: false,
+            feedback: "Incorrecto. Camila pertenece a Modalidad Virtual; los Intersemestrales son exclusivos para pregrado presencial Bogotá y Medellín."
+          }
+        ]
+      },
+      {
+        name: "Andrés Morales",
+        code: "COD-202420912",
+        program: "Ingeniería de Software (Modalidad Virtual)",
+        request: "Solicita inscribir Módulo Adicional este semestre porque quiere recuperar una materia que perdió.",
+        certificados: {
+          periodo: "2026-1 (Último periodo cursado)",
+          promedio: "3.45",
+          matriculaActual: "Matrícula Completa (4 materias inscritas)",
+          estado: "Estudiante Antiguo • Sin bloqueos"
+        },
+        proyecciones: {
+          materiasBloque1: ["Bases de Datos I (Bloque 1)"],
+          materiasBloque2: ["Arquitectura de Software (Bloque 2)"],
+          nota: "Tiene materia de 2do bloque proyectada, pero revisa su promedio en Certificados."
+        },
+        avance: {
+          creditosAprobados: "52 / 148 créditos",
+          electivasPendientes: "1 Electiva pendiente",
+          prerrequisitos: "Cumplidos"
+        },
+        options: [
+          {
+            id: "A",
+            label: "✅ Aprobar Módulo Adicional porque tiene materia de 2do bloque",
+            correct: false,
+            feedback: "¡Cuidado! Aunque tiene oferta en 2do bloque y matrícula completa, su promedio del último periodo cursado es 3.45, y el requisito obligatorio para Módulo Adicional es promedio ≥ 3.8."
+          },
+          {
+            id: "B",
+            label: "🔄 No cumple para Módulo Adicional (Promedio 3.45 < 3.8); orientar a Curso Vacacional Virtual a fin de año",
+            correct: true,
+            feedback: "¡Diagnóstico perfecto! Al revisar Analytics > Certificados (al final, último periodo cursado), vemos que Andrés tiene promedio 3.45 (< 3.8), lo cual lo inhabilita para Módulo Adicional. La alternativa ideal para él es esperar los Cursos Vacacionales Virtuales de fin de año (8 semanas, hasta 2 materias, cupo mín. 15)."
+          },
+          {
+            id: "C",
+            label: "⚠️ Sugerirle inscribir un Curso Nivelatorio este mes",
+            correct: false,
+            feedback: "Incorrecto. Los Cursos Nivelatorios están inactivos institucionalmente y ya no se ofertan."
+          }
+        ]
+      },
+      {
+        name: "Valentina Torres",
+        code: "COD-202210334",
+        program: "Contaduría Pública (Modalidad Virtual)",
+        request: "Tiene promedio 4.2, pero dice que en Proyecciones no le sale ninguna materia de 2do bloque para Módulo Adicional.",
+        certificados: {
+          periodo: "2026-1 (Último periodo cursado)",
+          promedio: "4.20",
+          matriculaActual: "Matrícula Completa (5 materias inscritas)",
+          estado: "Estudiante Antiguo • Sin bloqueos"
+        },
+        proyecciones: {
+          materiasBloque1: ["Auditoría Financiera (Bloque 1)", "Tributaria II (Bloque 1)"],
+          materiasBloque2: [],
+          nota: "⚠️ En Proyecciones no aparecen asignaturas de 2do bloque."
+        },
+        avance: {
+          creditosAprobados: "110 / 145 créditos",
+          electivasPendientes: "✅ Tiene 2 Electivas Profundización pendientes (se ofertan en 2do bloque)",
+          prerrequisitos: "Sin prerrequisitos bloqueantes"
+        },
+        options: [
+          {
+            id: "A",
+            label: "❌ Decirle que no puede hacer Módulo Adicional porque Proyecciones está vacío en 2do bloque",
+            correct: false,
+            feedback: "Incompleto. Cuando Proyecciones no muestra materias de 2do bloque, el protocolo indica revisar Avance Curricular para verificar si tiene Electivas pendientes."
+          },
+          {
+            id: "B",
+            label: "✅ Validar en Avance Curricular sus Electivas pendientes (que son de 2do bloque) y aprobar ruta Módulo Adicional",
+            correct: true,
+            feedback: "¡Excelente gestión investigativa! Valentina cumple el promedio (4.20 ≥ 3.8) y matrícula completa. Aunque Proyecciones no mostraba 2do bloque, en Avance Curricular confirmamos que tiene Electivas pendientes, las cuales suelen habilitarse en 2do bloque para Módulo Adicional."
+          },
+          {
+            id: "C",
+            label: "📝 Indicarle que pague un Examen Supletorio para adelantar la electiva",
+            correct: false,
+            feedback: "Incorrecto. Los supletorios son exclusivamente para exámenes parciales o finales no presentados de materias ya cursadas."
+          }
+        ]
+      }
+    ];
+
+    let currentStudentIndex = 0;
+    let currentAnalyticsSubtab = 'certificados';
+
+    function loadStudentCase(index) {
+      currentStudentIndex = index;
+      // Update buttons styling
+      [0, 1, 2].forEach(i => {
+        const btn = document.getElementById(`stu-btn-${i}`);
+        if (i === index) {
+          btn.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-poli-navy text-white shadow transition cursor-pointer";
+        } else {
+          btn.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
+        }
+      });
+
+      const stu = studentCases[index];
+      document.getElementById('student-context-box').innerHTML = `
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-extrabold text-poli-navy text-base">${stu.name}</span>
+            <span class="text-xs font-mono bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-600">${stu.code}</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-poli-cyan/15 text-poli-navy">${stu.program}</span>
+          </div>
+          <p class="text-sm text-slate-700"><strong>Solicitud del estudiante:</strong> "${stu.request}"</p>
+        </div>
+      `;
+
+      // Render decision options
+      const optionsContainer = document.getElementById('advisor-decision-options');
+      optionsContainer.innerHTML = stu.options.map((opt, idx) => `
+        <button onclick="evaluateAnalyticsDecision(${idx})" class="text-left p-4 rounded-2xl bg-white hover:bg-poli-cyan/10 border-2 border-slate-200 hover:border-poli-cyan text-xs sm:text-sm font-semibold text-poli-navy transition cursor-pointer shadow-sm">
+          ${opt.label}
+        </button>
+      `).join('');
+
+      document.getElementById('advisor-decision-feedback').classList.add('hidden');
+      switchAnalyticsSubtab('certificados');
+    }
+
+    function switchAnalyticsSubtab(subtab) {
+      currentAnalyticsSubtab = subtab;
+      ['certificados', 'proyecciones', 'avance'].forEach(t => {
+        const el = document.getElementById(`ana-tab-${t}`);
+        if (t === subtab) {
+          el.className = "px-4 py-2 rounded-t-xl text-xs font-bold bg-white text-poli-navy border-t border-x border-slate-200 cursor-pointer";
+        } else {
+          el.className = "px-4 py-2 rounded-t-xl text-xs font-bold bg-slate-200/70 text-slate-600 hover:bg-white/60 cursor-pointer";
+        }
+      });
+
+      const stu = studentCases[currentStudentIndex];
+      const screen = document.getElementById('analytics-screen-content');
+
+      if (subtab === 'certificados') {
+        const isHigh = parseFloat(stu.certificados.promedio) >= 3.8;
+        screen.innerHTML = `
+          <div class="space-y-4 fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <span class="text-xs font-bold uppercase text-slate-400">Ruta: Analytics &gt; Certificados &gt; Final de página</span>
+              <span class="text-xs font-semibold text-poli-navy">${stu.certificados.estado}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <p class="text-xs text-slate-500">Periodo Evaluado</p>
+                <p class="font-bold text-poli-navy text-sm mt-1">${stu.certificados.periodo}</p>
+              </div>
+              <div class="p-4 rounded-2xl ${isHigh ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} border">
+                <p class="text-xs text-slate-600">Promedio Último Periodo Cursado</p>
+                <p class="font-extrabold text-2xl ${isHigh ? 'text-emerald-700' : 'text-rose-700'} mt-0.5">${stu.certificados.promedio}</p>
+                <p class="text-[11px] font-semibold mt-1 ${isHigh ? 'text-emerald-700' : 'text-rose-700'}">
+                  ${isHigh ? '✔ Cumple requisito (≥ 3.8)' : '✖ No cumple requisito (≥ 3.8)'}
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <p class="text-xs text-slate-500">Estado de Matrícula Actual</p>
+                <p class="font-bold text-poli-navy text-sm mt-1">${stu.certificados.matriculaActual}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (subtab === 'proyecciones') {
+        screen.innerHTML = `
+          <div class="space-y-4 fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <span class="text-xs font-bold uppercase text-slate-400">Ruta: Analytics &gt; Proyecciones Académicas</span>
+              <span class="text-xs font-semibold text-poli-cyan">${stu.proyecciones.nota}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <p class="text-xs font-bold text-slate-500 uppercase mb-2">Primer Bloque</p>
+                <ul class="text-xs sm:text-sm space-y-1 text-slate-700">
+                  ${stu.proyecciones.materiasBloque1.map(m => `<li>• ${m}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <p class="text-xs font-bold text-poli-navy uppercase mb-2">Segundo Bloque (Aplica Módulo Adicional)</p>
+                ${stu.proyecciones.materiasBloque2.length > 0
+                  ? `<ul class="text-xs sm:text-sm space-y-1 text-emerald-800 font-medium">${stu.proyecciones.materiasBloque2.map(m => `<li>✔ ${m}</li>`).join('')}</ul>`
+                  : `<p class="text-xs text-amber-700 font-semibold">No se visualizan materias de 2do bloque aquí. Revisa la pestaña "Avance Curricular" para buscar Electivas.</p>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (subtab === 'avance') {
+        screen.innerHTML = `
+          <div class="space-y-4 fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <span class="text-xs font-bold uppercase text-slate-400">Ruta: Analytics &gt; Avance Curricular</span>
+              <span class="text-xs font-semibold text-poli-navy">Créditos: ${stu.avance.creditosAprobados}</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-sm">
+              <p><strong>Electivas en Malla:</strong> <span class="text-poli-navy font-semibold">${stu.avance.electivasPendientes}</span></p>
+              <p><strong>Validación de Prerrequisitos:</strong> <span class="text-slate-700">${stu.avance.prerrequisitos}</span></p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function evaluateAnalyticsDecision(optIndex) {
+      const stu = studentCases[currentStudentIndex];
+      const selected = stu.options[optIndex];
+      const fb = document.getElementById('advisor-decision-feedback');
+      fb.classList.remove('hidden');
+      if (selected.correct) {
+        fb.className = "rounded-2xl p-4 text-sm leading-relaxed bg-emerald-50 border border-emerald-300 text-emerald-950 fade-in";
+        fb.innerHTML = `<p class="font-extrabold text-emerald-800 mb-1">🎉 ¡Veredicto Correcto!</p><p>${selected.feedback}</p>`;
+        showToast("¡Excelente diagnóstico en Analytics!", "success");
+      } else {
+        fb.className = "rounded-2xl p-4 text-sm leading-relaxed bg-rose-50 border border-rose-300 text-rose-950 fade-in";
+        fb.innerHTML = `<p class="font-extrabold text-rose-800 mb-1">⚠️ Revisa nuevamente los datos de Analytics</p><p>${selected.feedback}</p>`;
+        showToast("Revisa la regla de promedio, bloque o modalidad.", "warning");
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. EVALUATION QUIZ 360° (10 SITUATIONAL QUESTIONS)
+    // -------------------------------------------------------------------------
+    const quizQuestions = [
+      {
+        q: "1. Un estudiante de pregrado Presencial en Bogotá desea saber cuántas materias adicionales como máximo puede cursar en todo un año calendario mediante campañas adicionales.",
+        options: [
+          "Hasta 2 materias al año (1 por semestre en Módulo Adicional).",
+          "Hasta 4 materias al año (máximo 2 materias en cada uno de los 2 Cursos Intersemestrales anuales).",
+          "Hasta 6 materias al año combinando Intersemestrales y Vacacionales Virtuales.",
+          "No tiene límite siempre que pague los derechos pecuniarios."
+        ],
+        correct: 1,
+        explanation: "En modalidad Presencial (Bogotá y Medellín), existen 2 Cursos Intersemestrales al año y en cada uno se pueden inscribir hasta 2 materias, sumando un máximo de 4 materias al año."
+      },
+      {
+        q: "2. ¿Cuál es el tope anual de materias adicionales para un estudiante de modalidad Virtual y cómo se distribuye?",
+        options: [
+          "Hasta 4 materias al año: 2 en Cursos Vacacionales (fin de año) + 2 en Módulo Adicional (1 por semestre en 2do bloque).",
+          "Hasta 2 materias al año: únicamente en Cursos Vacacionales de 8 semanas.",
+          "Hasta 3 materias al año: 2 en Intersemestrales y 1 en Módulo Adicional.",
+          "Hasta 4 materias al año: 2 en Módulo Adicional en 1er bloque y 2 en 2do bloque."
+        ],
+        correct: 0,
+        explanation: "En Virtual el tope también es de 4 materias al año: máximo 2 materias en los Cursos Vacacionales de fin de año (8 semanas) + 1 materia por semestre en Módulo Adicional (solo 2do bloque)."
+      },
+      {
+        q: "3. ¿Cuál es la diferencia en el cupo mínimo de estudiantes inscritos y pagos requerido para que un curso dé apertura en Presencial vs. Virtual?",
+        options: [
+          "Presencial requiere 15 estudiantes y Virtual requiere 10 estudiantes.",
+          "Ambos requieren exactamente 12 estudiantes inscritos y pagos.",
+          "Presencial (Intersemestrales) requiere mínimo 10 inscritos y pagos; Virtual (Vacacionales) requiere mínimo 15 inscritos y pagos.",
+          "No existe cupo mínimo; todos los cursos inscritos abren automáticamente."
+        ],
+        correct: 2,
+        explanation: "Para dar apertura oficial, los Intersemestrales Presenciales exigen mínimo 10 estudiantes inscritos y pagos, mientras que los Vacacionales Virtuales exigen mínimo 15."
+      },
+      {
+        q: "4. Un estudiante te escribe preocupado porque inscribió ayer una materia para Curso Vacacional Virtual, pero hoy revisó su portal y aún NO tiene orden de pago generada. ¿Qué debes explicarle?",
+        options: [
+          "Que hubo un error técnico y debe volver a inscribirse 3 veces seguidas.",
+          "Que el recibo no se genera el mismo día: primero cierra la inscripción, luego se valida si se cumple el cupo mínimo (15 en Virtual / 10 en Presencial) y solo si abre el curso se genera la orden en las fechas oficiales.",
+          "Que debe consignar directamente a la cuenta general del Poli sin esperar recibo.",
+          "Que el Módulo Adicional y Vacacionales son gratuitos si tiene promedio mayor a 3.8."
+        ],
+        correct: 1,
+        explanation: "El flujo tiene 3 tiempos: Inscripción -> Cierre y verificación de cupo mínimo -> Generación de orden de pago únicamente si el curso alcanza el cupo para apertura."
+      },
+      {
+        q: "5. En Analytics, ¿cuál es la ruta exacta para verificar si un estudiante virtual cumple con el promedio mínimo (≥ 3.8) exigido para el Módulo Adicional?",
+        options: [
+          "Analytics > Proyecciones > Primer Bloque > Promedio Acumulado Histórico.",
+          "Analytics > Certificados > Bajar al final de la página > 'Último periodo académico cursado'.",
+          "Smart Campus > Supletorios > Histórico de Notas.",
+          "Analytics > Pagos > Derechos Pecuniarios."
+        ],
+        correct: 1,
+        explanation: "La ruta oficial en Analytics es: Certificados > bajar hasta el final > revisar el promedio del 'Último periodo académico cursado', el cual debe ser igual o superior a 3.8."
+      },
+      {
+        q: "6. Durante las fechas de inscripción de Módulo Adicional, un estudiante entra a la plataforma e intenta agregar una materia regular de su semestre junto con su materia de 2do bloque. ¿Qué consecuencia grave ocurre?",
+        options: [
+          "El sistema le otorga un descuento del 50% en ambas materias.",
+          "Las materias regulares inscritas en esa ventana quedan con estatus 'MA' y serán eliminadas por el sistema.",
+          "Se le convierte automáticamente su programa a modalidad presencial.",
+          "No ocurre nada; puede inscribir materias regulares y adicionales al tiempo."
+        ],
+        correct: 1,
+        explanation: "En la ventana de Módulo Adicional el estudiante NUNCA debe inscribir materias regulares del semestre; si lo hace, quedarán marcadas con estatus MA y se eliminarán."
+      },
+      {
+        q: "7. ¿Cuál de las siguientes asignaturas SÍ puede cursarse en los Cursos Vacacionales de Modalidad Virtual?",
+        options: [
+          "Práctica Profesional o Opción de Grado.",
+          "Niveles de Inglés o asignaturas Transversales.",
+          "Materias Coterminales.",
+          "Una asignatura disciplinar/específica del plan de estudios que no sea transversal, práctica, coterminal, opción de grado ni inglés."
+        ],
+        correct: 3,
+        explanation: "Los Vacacionales Virtuales excluyen expresamente transversales, prácticas, coterminales, opción de grado e inglés. Solo aplican para asignaturas disciplinares ofertadas."
+      },
+      {
+        q: "8. Un estudiante pagó su Curso Intersemestral, pero al cierre de validaciones la facultad informa que el curso NO dio apertura por falta de cupo. ¿Qué opciones tiene el estudiante?",
+        options: [
+          "Pierde el dinero porque los pagos de campañas adicionales nunca tienen trámite.",
+          "En las fechas oficiales puede solicitar cambio a otro curso que sí haya abierto, o radicar caso en CRM (consulta-alumnos) para abono a matrícula o devolución de dinero.",
+          "Exigir que le dicten tutoría personalizada individual por el mismo valor.",
+          "Transferir el cupo a un amigo de otra universidad."
+        ],
+        correct: 1,
+        explanation: "Únicamente cuando el curso NO da apertura, el estudiante puede elegir entre cambiarse a otro curso que sí abrió o pedir abono a matrícula / devolución vía CRM en las fechas estipuladas."
+      },
+      {
+        q: "9. Un estudiante virtual no pudo presentar un Quiz y un Foro evaluativo por incapacidad médica y pide generar factura de Examen Supletorio. ¿Cuál es la orientación correcta?",
+        options: [
+          "Guiarlo a Smart Campus > Asignaturas > Supletorios > Pagos > Generar Factura para pagar dos supletorios.",
+          "Informarle que los supletorios aplican ÚNICAMENTE para Examen Parcial o Examen Final (no quizzes, foros ni entregas), y orientarlo a radicar su soporte médico para validación docente/facultad.",
+          "Prometerle que por tener incapacidad médica el Poli le exonera cualquier pago.",
+          "Inscribirlo en un Curso Nivelatorio de recuperación."
+        ],
+        correct: 1,
+        explanation: "Los exámenes supletorios solo cubren Parciales o Finales (máximo 2). No aplican para quizzes, foros ni entregas, y nunca se debe prometer exoneración de pago."
+      },
+      {
+        q: "10. Un estudiante antiguo te llama pidiendo información sobre los 'Cursos Nivelatorios' para adelantar créditos este semestre. ¿Qué debes responder?",
+        options: [
+          "Que los Nivelatorios cuestan $512.300 y se inscriben en 1er bloque.",
+          "Que los Cursos Nivelatorios se encuentran INACTIVOS institucionalmente (ya no se ofertan), y reconducirlo a las campañas vigentes según su modalidad (Intersemestrales o Vacacionales / Módulo Adicional).",
+          "Que solo aplican para estudiantes de convenio Policía Nacional.",
+          "Que debe esperar a que se habiliten en Smart Campus > Supletorios."
+        ],
+        correct: 1,
+        explanation: "Los Cursos Nivelatorios están inactivos institucionalmente y ya no hacen parte de la oferta del Poli. Siempre debemos reconducir al estudiante hacia las campañas vigentes."
+      }
+    ];
+
+    let userAnswers = new Array(quizQuestions.length).fill(null);
+    let quizGraded = false;
+    let lastQuizScore = null;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-questions-list');
+      container.innerHTML = quizQuestions.map((item, qIdx) => {
+        return `
+          <div id="q-card-${qIdx}" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <p class="font-bold text-poli-navy text-sm sm:text-base leading-snug">${item.q}</p>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${item.options.map((opt, oIdx) => {
+                const isSelected = userAnswers[qIdx] === oIdx;
+                let btnStyle = "border-slate-200 bg-slate-50/70 hover:bg-poli-cyan/10 hover:border-poli-cyan text-slate-700";
+                if (isSelected && !quizGraded) {
+                  btnStyle = "border-poli-navy bg-poli-navy text-white font-semibold shadow-sm";
+                } else if (quizGraded) {
+                  if (oIdx === item.correct) {
+                    btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                  } else if (isSelected && oIdx !== item.correct) {
+                    btnStyle = "border-rose-500 bg-rose-50 text-rose-950 font-semibold";
+                  } else {
+                    btnStyle = "border-slate-200 bg-slate-50 opacity-60 text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectQuizOption(${qIdx}, ${oIdx})" ${quizGraded ? 'disabled' : ''} class="w-full text-left px-4 py-3 rounded-2xl border-2 text-xs sm:text-sm transition flex items-start gap-3 ${btnStyle} ${quizGraded ? 'cursor-default' : 'cursor-pointer'}">
+                    <span class="w-6 h-6 rounded-full border border-current flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">
+                      ${String.fromCharCode(65 + oIdx)}
+                    </span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${quizGraded ? `
+              <div class="p-4 rounded-2xl text-xs sm:text-sm ${userAnswers[qIdx] === item.correct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+                <strong>${userAnswers[qIdx] === item.correct ? '✔ ¡Correcto!' : '💡 Retroalimentación:'}</strong> ${item.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      if (quizGraded) return;
+      userAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function submitQuiz() {
+      const advisorName = document.getElementById('advisor-name').value.trim();
+      if (!advisorName) {
+        showToast("Por favor ingresa tu Nombre Completo antes de calificar.", "warning");
+        document.getElementById('advisor-name').focus();
+        return;
+      }
+      const unanswered = userAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        showToast(`Te faltan ${unanswered} pregunta(s) por responder.`, "warning");
+        return;
+      }
+
+      quizGraded = true;
+      let correctCount = 0;
+      quizQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correct) correctCount++;
+      });
+
+      const percentage = Math.round((correctCount / quizQuestions.length) * 100);
+      const passed = percentage >= 80;
+      lastQuizScore = { correctCount, total: quizQuestions.length, percentage, passed };
+
+      // Update top header badge
+      const badge = document.getElementById('global-score-badge');
+      badge.classList.remove('hidden');
+      document.getElementById('badge-text').innerText = `Resultado: ${correctCount}/10 (${percentage}%)`;
+
+      renderQuiz();
+
+      const resultPanel = document.getElementById('quiz-result-panel');
+      resultPanel.classList.remove('hidden');
+      resultPanel.className = `rounded-3xl p-6 sm:p-8 border-2 shadow-lg space-y-5 fade-in ${
+        passed ? 'bg-emerald-50/90 border-emerald-400' : 'bg-amber-50/90 border-amber-400'
+      }`;
+
+      const team = document.getElementById('advisor-team').value;
+      resultPanel.innerHTML = `
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full ${passed ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'}">
+              ${passed ? '🏆 Certificación Aprobada' : '📚 Requiere Refuerzo'}
+            </span>
+            <h3 class="text-2xl font-extrabold text-poli-navy pt-1">
+              ${advisorName} <span class="text-sm font-medium text-slate-600">(${team})</span>
+            </h3>
+            <p class="text-sm text-slate-700">
+              Obtuviste <strong>${correctCount} de ${quizQuestions.length}</strong> respuestas correctas (<strong>${percentage}%</strong>).
+              ${passed
+                ? '¡Dominas las rutas, topes anuales, cupos mínimos y protocolos de Analytics y Smart Campus!'
+                : 'Revisa la retroalimentación de cada pregunta arriba y vuelve a intentarlo para alcanzar el 80%.'}
+            </p>
+          </div>
+          <button onclick="downloadStudyAndResultsKit()" class="px-6 py-3.5 rounded-2xl bg-poli-navy hover:bg-poli-navyDark text-white font-extrabold text-sm shadow-md transition flex items-center gap-2 shrink-0 cursor-pointer">
+            <span>📥 Descargar Certificado + Guía de Bolsillo</span>
+          </button>
+        </div>
+      `;
+
+      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(passed ? "¡Felicitaciones! Evaluación aprobada." : "Evaluación calificada. Revisa tu retroalimentación.", passed ? "success" : "info");
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(quizQuestions.length).fill(null);
+      quizGraded = false;
+      lastQuizScore = null;
+      document.getElementById('quiz-result-panel').classList.add('hidden');
+      document.getElementById('badge-text').innerText = 'Estado: En Entrenamiento';
+      renderQuiz();
+      showToast("Evaluación reiniciada. ¡Mucho éxito!", "info");
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. DOWNLOADABLE STUDY GUIDE + EVALUATION RESULTS (HTML REPORT)
+    // -------------------------------------------------------------------------
+    function downloadStudyAndResultsKit() {
+      const advisorName = (document.getElementById('advisor-name')?.value || '').trim() || 'Asesor / Experto Poli';
+      const advisorTeam = document.getElementById('advisor-team')?.value || 'Atención y Rematrícula';
+      const dateStr = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+
+      let quizSectionHtml = `
+        <div class="box warn">
+          <strong>Nota de Evaluación:</strong> Aún no has finalizado el Reto Evaluativo 360° en la plataforma. Puedes presentar las 10 preguntas en la Pestaña 4 y volver a descargar este archivo para incluir tu puntaje certificado.
+        </div>
+      `;
+
+      if (lastQuizScore) {
+        const rows = quizQuestions.map((q, idx) => {
+          const userAns = userAnswers[idx] !== null ? q.options[userAnswers[idx]] : 'Sin responder';
+          const correctAns = q.options[q.correct];
+          const isOk = userAnswers[idx] === q.correct;
+          return `
+            <tr>
+              <td><strong>#${idx + 1}</strong></td>
+              <td>${q.q}</td>
+              <td style="color:${isOk ? '#15803d' : '#be123c'}; font-weight:bold;">${isOk ? '✔ Correcta' : '✖ Incorrecta'}<br><small>${userAns}</small></td>
+              <td><small>${correctAns}<br><em>${q.explanation}</em></small></td>
+            </tr>
+          `;
+        }).join('');
+
+        quizSectionHtml = `
+          <div class="box ${lastQuizScore.passed ? 'ok' : 'warn'}">
+            <h3 style="margin:0 0 6px 0;">Resultado Reto Evaluativo 360°: ${lastQuizScore.correctCount}/${lastQuizScore.total} (${lastQuizScore.percentage}%) — ${lastQuizScore.passed ? 'APROBADO' : 'EN REFUERZO'}</h3>
+            <p style="margin:0;"><strong>Participante:</strong> ${advisorName} | <strong>Equipo:</strong> ${advisorTeam} | <strong>Fecha:</strong> ${dateStr}</p>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:5%;">#</th>
+                <th style="width:30%;">Situación Evaluada</th>
+                <th style="width:28%;">Tu Respuesta</th>
+                <th style="width:37%;">Respuesta Correcta y Justificación</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+
+      const downloadableHTML = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Guía de Bolsillo y Resultados - Campañas Adicionales Poli</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; color: #1e293b; line-height: 1.5; max-width: 1000px; margin: 24px auto; padding: 0 20px; }
+    .header { background: #0F385A; color: #fff; padding: 24px; border-radius: 14px; margin-bottom: 24px; }
+    .header h1 { margin: 0 0 6px 0; font-size: 22px; color: #15BECE; }
+    .header p { margin: 0; font-size: 13px; color: #e2e8f0; }
+    h2 { color: #0F385A; border-bottom: 2px solid #15BECE; padding-bottom: 6px; margin-top: 28px; font-size: 18px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #0F385A; color: #fff; }
+    tr:nth-child(even) { background: #f8fafc; }
+    .box { padding: 14px 18px; border-radius: 10px; margin: 14px 0; font-size: 13px; }
+    .ok { background: #ecfdf5; border-left: 5px solid #16a34a; }
+    .warn { background: #fffbeb; border-left: 5px solid #f59e0b; }
+    .alert { background: #fff1f2; border-left: 5px solid #e11d48; }
+    .code { font-family: monospace; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+    @media print { .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="text-align:right; margin-bottom:12px;">
+    <button onclick="window.print()" style="background:#0F385A; color:#fff; border:none; padding:10px 18px; border-radius:8px; font-weight:bold; cursor:pointer;">🖨️ Imprimir o Guardar como PDF</button>
+  </div>
+
+  <div class="header">
+    <h1>Misión Campañas 360° • Guía Rápida de Bolsillo y Resultados</h1>
+    <p>Politécnico Grancolombiano | Formación Inicial y Continua — Atención, Servicio y Rematrícula</p>
+  </div>
+
+  <h2>1. Matriz Comparativa de Campañas Adicionales (Tope: 4 materias/año)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Campaña</th>
+        <th>Modalidad</th>
+        <th>Frecuencia y Tope</th>
+        <th>Cupo Mínimo</th>
+        <th>Condiciones y Restricciones Clave</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cursos Intersemestrales</strong></td>
+        <td>Presencial (Bogotá y Medellín)</td>
+        <td>2 veces al año • Máx. 2 materias por campaña (<strong>4 al año</strong>)</td>
+        <td><strong>10</strong> inscritos y pagos</td>
+        <td>Clases presenciales o por Teams. Solo pregrado Bogotá/Medellín. <strong>No aplica</strong> convenio Policía Nacional.</td>
+      </tr>
+      <tr>
+        <td><strong>Cursos Vacacionales Virtuales</strong></td>
+        <td>Virtual</td>
+        <td>1 vez al año (Fin de año • 8 sem.) • Máx. 2 materias</td>
+        <td><strong>15</strong> inscritos y pagos</td>
+        <td><strong>No incluye:</strong> transversales, prácticas, coterminales, opción de grado ni inglés.</td>
+      </tr>
+      <tr>
+        <td><strong>Módulo Adicional</strong></td>
+        <td>Virtual</td>
+        <td>1 por semestre (2 al año) • Máx. 1 materia (<strong>Total Virtual: 4/año</strong>)</td>
+        <td>Individual (según oferta)</td>
+        <td>Solo <strong>2do bloque</strong>, estudiante antiguo, matrícula completa, promedio último periodo <strong>&ge; 3.8</strong>, valor ref. <strong>$512.300</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Exámenes Supletorios</strong></td>
+        <td>Presencial y Virtual</td>
+        <td>Máx. 2 supletorios por periodo</td>
+        <td>N/A (Autogestión)</td>
+        <td>Solo <strong>Parcial o Final</strong> (no quizzes/foros). Ruta: <span class="code">Smart Campus &gt; Asignaturas &gt; Supletorios &gt; Pagos &gt; Generar Factura</span>.</td>
+      </tr>
+      <tr>
+        <td><strong>Cursos Nivelatorios</strong></td>
+        <td>N/A</td>
+        <td><strong>INACTIVO</strong></td>
+        <td>N/A</td>
+        <td>Ya no se ofertan institucionalmente. Reconducir a Intersemestrales o Vacacionales/Módulo Adicional.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Checklist de Auditoría en Analytics (Módulo Adicional)</h2>
+  <div class="box ok">
+    <ol style="margin:0; padding-left:20px;">
+      <li><strong>Promedio &ge; 3.8:</strong> Ir a <span class="code">Analytics &gt; Certificados &gt; Final de página &gt; "Último periodo académico cursado"</span> y confirmar matrícula completa.</li>
+      <li><strong>Oferta 2do Bloque:</strong> Ir a <span class="code">Analytics &gt; Proyecciones</span>. Si no aparecen materias en 2do bloque, revisar <span class="code">Analytics &gt; Avance Curricular</span> buscando <strong>Electivas</strong> pendientes.</li>
+      <li><strong>Prevención Estatus MA:</strong> Advertir al estudiante que en fechas de Módulo Adicional <strong>NO inscriba materias regulares</strong> del semestre (quedarán en estatus <span class="code">MA</span> y se eliminarán).</li>
+    </ol>
+  </div>
+
+  <h2>3. Protocolo Rápido de Resolución de Dudas y Crisis</h2>
+  <div class="box warn">
+    <p><strong>• "Me inscribí y no me generaron orden de pago":</strong> El recibo no sale el mismo día. Primero cierra inscripción, luego se valida cupo mínimo (10 presencial / 15 virtual) y solo si abre el curso se genera el recibo en fechas oficiales.</p>
+    <p><strong>• "Pagué pero el curso NO abrió":</strong> En fechas oficiales puede solicitar cambio a otro curso que sí abrió o radicar caso en CRM (<span class="code">consulta-alumnos</span>) para abono a matrícula o devolución. Si el curso SÍ abrió, no hay cambios ni devoluciones.</p>
+    <p><strong>• "Supletorio con excusa médica/laboral o pago erróneo":</strong> Si tiene excusa, radicar ticket a Facultad (no prometer exoneración). Si paga y no inscribe o paga menos, se asigna materia aleatoria sin cambios ni devoluciones.</p>
+  </div>
+
+  <h2>4. Registro de Evaluación del Asesor</h2>
+  ${quizSectionHtml}
+</body>
+</html>`;
+
+      const blob = new Blob([downloadableHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const safeName = advisorName.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+      a.download = `Guia_y_Resultados_Campanas_Poli_${safeName}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast("¡Descarga lista! Abre el archivo para imprimir o guardar en PDF.", "success");
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. INITIALIZE ON WINDOW LOAD
+    // -------------------------------------------------------------------------
+    window.onload = function () {
+      loadStudentCase(0);
+      renderQuiz();
+    };
+  </script>
+</body>
+</html>
