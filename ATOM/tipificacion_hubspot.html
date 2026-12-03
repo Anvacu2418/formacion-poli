@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Tipificación AtomChat → HubSpot | Politécnico Grancolombiano</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        poli: {
+                            navy: '#10385b',
+                            sky: '#44aed8',
+                            green: '#a3cb36',
+                            yellow: '#fbb017',
+                            magenta: '#d8066b',
+                            light: '#f4f7fa'
+                        }
+                    },
+                    animation: {
+                        'pulse-ring': 'pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite',
+                        'fade-in': 'fadeIn 0.3s ease-out forwards',
+                    },
+                    keyframes: {
+                        pulseRing: {
+                            '0%': { transform: 'scale(0.98)', boxShadow: '0 0 0 0 rgba(216, 6, 107, 0.7)' },
+                            '70%': { transform: 'scale(1.01)', boxShadow: '0 0 0 8px rgba(216, 6, 107, 0)' },
+                            '100%': { transform: 'scale(0.98)', boxShadow: '0 0 0 0 rgba(216, 6, 107, 0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(6px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for simulated AtomChat panels */
+        .atom-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .atom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .atom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .atom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        /* WhatsApp subtle background pattern */
+        .wa-bg {
+            background-color: #efeae2;
+            background-image: radial-gradient(#d5cec4 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        /* Highlight box for active step in simulator */
+        .highlight-target {
+            outline: 2.5px solid #e11d48;
+            outline-offset: 2px;
+            border-radius: 6px;
+            animation: pulseRing 1.8s infinite;
+            position: relative;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-poli-sky/20 selection:text-poli-navy">
+
+    <!-- Toast Notification Container (No alert() used) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Institutional Accent Bar -->
+    <div class="h-1.5 w-full flex">
+        <div class="w-1/4 bg-poli-navy"></div>
+        <div class="w-1/4 bg-poli-sky"></div>
+        <div class="w-1/4 bg-poli-green"></div>
+        <div class="w-1/4 bg-poli-magenta"></div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="space-y-3 max-w-3xl">
+                    <!-- Institutional Badge -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-poli-navy/5 border border-poli-navy/10 text-poli-navy text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-poli-magenta animate-pulse"></span>
+                        Equipo de Redes Sociales | Gestión & Calidad
+                    </div>
+                    
+                    <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-poli-navy tracking-tight leading-tight">
+                        Guía Interactiva: Tipificación de Solicitudes de Primer Nivel <span class="text-poli-sky">(AtomChat → HubSpot)</span>
+                    </h1>
+                    
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Ahora creamos y documentamos los tickets de primer nivel directamente desde <strong class="font-semibold text-poli-navy">AtomChat</strong> hacia <strong class="font-semibold text-poli-navy">HubSpot</strong>, garantizando trazabilidad total sin reprocesos.
+                    </p>
+                </div>
+
+                <!-- Action Button: Copy Executive Summary for Teams -->
+                <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-3 shrink-0">
+                    <button id="copy-teams-btn" onclick="copyTeamsSummary()" class="group inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-poli-navy hover:bg-[#174d7c] text-white font-medium text-sm shadow-sm hover:shadow transition-all cursor-pointer">
+                        <i data-lucide="share-2" class="w-4 h-4 text-poli-sky group-hover:scale-110 transition-transform"></i>
+                        <span>Copiar resumen ejecutivo para Teams</span>
+                    </button>
+                    <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-poli-yellow"></i>
+                        Politécnico Grancolombiano • Operación Digital
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+
+        <!-- SECTION 1: Interactive Step-by-Step Guide & AtomChat Live Simulator -->
+        <section aria-labelledby="simulator-heading" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-poli-sky">Recorrido Paso a Paso</span>
+                    <h2 id="simulator-heading" class="font-display text-xl sm:text-2xl font-bold text-poli-navy mt-1">
+                        Flujo Operativo en AtomChat y Verificación en HubSpot
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-medium text-slate-500 bg-white px-3.5 py-2 rounded-xl border border-slate-200/80 shadow-xs">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping"></span>
+                    <span>Haz clic en los pasos o interactúa directamente dentro de la pantalla simulada</span>
+                </div>
+            </div>
+
+            <!-- Grid Layout: Left Stepper (5 cols) + Right Simulator (7 cols) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                
+                <!-- Left Column: Interactive Stepper -->
+                <div class="lg:col-span-5 space-y-3" id="steps-container">
+                    <!-- Steps injected by JS for clean state management -->
+                </div>
+
+                <!-- Right Column: Interactive AtomChat / HubSpot Mockup Simulator -->
+                <div class="lg:col-span-7 sticky top-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+                        <!-- Simulator Top Bar (Browser / App Chrome) -->
+                        <div class="bg-slate-900 text-slate-300 px-4 py-2.5 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                                <span id="sim-window-title" class="ml-2 font-medium text-slate-200">AtomChat — Conversación Activa (Primer Contacto)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-poli-sky/20 text-poli-sky font-semibold text-[11px]">Modo Interactivo</span>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Simulator Viewport -->
+                        <div id="simulator-viewport" class="relative min-h-[530px] bg-white select-none">
+                            <!-- Content dynamically rendered by JS based on currentStep & interactive actions -->
+                        </div>
+
+                        <!-- Simulator Bottom Interactive Helper Bar -->
+                        <div class="bg-slate-50 border-t border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2 text-xs text-slate-600">
+                                <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-poli-magenta shrink-0"></i>
+                                <span id="sim-hint-text">Haz clic en el ícono de <strong>Información del Cliente</strong> resaltado en rojo.</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="prevStep()" id="btn-prev-step" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                                    ← Anterior
+                                </button>
+                                <button onclick="nextStep()" id="btn-next-step" class="px-3.5 py-1.5 rounded-lg bg-poli-navy hover:bg-[#174d7c] text-white text-xs font-medium transition cursor-pointer">
+                                    Siguiente paso →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Interactive Checklist & FAQ Accordion -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4">
+            
+            <!-- Left: Checklist "Cero Errores antes de cerrar" (6 cols) -->
+            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-poli-green/15 text-[#5b780e] text-xs font-bold uppercase tracking-wide">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            Control de Calidad
+                        </span>
+                        <span id="checklist-counter" class="text-xs font-bold text-poli-navy bg-slate-100 px-3 py-1 rounded-full">
+                            0 / 5 completados
+                        </span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-poli-navy">
+                        Checklist: "Cero Errores antes de cerrar"
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Marca cada validación antes de finalizar tu atención para asegurar que el ticket se cree sin fallos.
+                    </p>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mt-4 mb-6">
+                        <div id="checklist-progress-bar" class="bg-poli-green h-full w-0 transition-all duration-500 rounded-full"></div>
+                    </div>
+
+                    <!-- Checkboxes List -->
+                    <div class="space-y-3" id="checklist-items">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Congratulation Banner (Hidden until 5/5) -->
+                <div id="checklist-success-banner" class="hidden mt-6 p-4 rounded-xl bg-gradient-to-r from-poli-navy to-[#184f7e] text-white animate-fade-in">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-lg bg-poli-green text-poli-navy shrink-0 mt-0.5">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm sm:text-base text-poli-green">
+                                ¡Excelente gestión! Cero errores garantizados 🎉
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-200 mt-0.5 leading-relaxed">
+                                Cumpliste con todos los estándares del Poli. Tu ticket en primer contacto quedó trazable y auditado en HubSpot.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: FAQ / Golden Tips Accordion (6 cols) -->
+            <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs">
+                <div class="mb-6">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-poli-yellow/20 text-[#9c6900] text-xs font-bold uppercase tracking-wide">
+                        <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+                        Tips de Oro
+                    </span>
+                    <h3 class="font-display text-xl font-bold text-poli-navy mt-2">
+                        Preguntas Frecuentes y Buenas Prácticas
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Resuelve dudas rápidas sobre la integración AtomChat → HubSpot y el uso del Agente de Copilot.
+                    </p>
+                </div>
+
+                <div class="space-y-3" id="faq-container">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2 font-medium text-poli-navy">
+                <span class="w-2.5 h-2.5 rounded-xs bg-poli-navy"></span>
+                <span>Politécnico Grancolombiano — Equipo de Redes Sociales</span>
+            </div>
+            <p>Documento operativo interno • Gestión de Primer Nivel AtomChat & HubSpot</p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // --- DATA DEFINITIONS ---
+        const stepsData = [
+            {
+                id: 1,
+                title: 'Abrir "Información del Cliente" en AtomChat',
+                shortTitle: 'Información del Cliente',
+                description: 'Al ingresar a la conversación con el estudiante, ve a la barra lateral derecha y haz clic en el ícono de perfil/contacto ("Información del Cliente", el muñequito en la parte superior derecha).',
+                hint: 'Haz clic en el ícono de perfil/contacto (muñequito) resaltado en la barra lateral derecha.',
+                badge: 'Paso 1 • Panel Lateral'
+            },
+            {
+                id: 2,
+                title: 'Seleccionar "Título relacionamiento poli"',
+                shortTitle: 'Título relacionamiento poli',
+                description: 'Desplázate en el panel derecho de "Información del cliente" hasta el campo "Título relacionamiento poli". Usa su barra de búsqueda para ubicar el título exacto según la Matriz de Tipificación. Tip visual: Si pasas el cursor (hover) sobre una opción larga, verás un tooltip con el nombre completo.',
+                hint: 'Prueba escribir en el buscador o pasa el cursor sobre las opciones para ver el tooltip completo.',
+                badge: 'Paso 2 • Matriz de Tipificación'
+            },
+            {
+                id: 3,
+                title: 'Validar "Programa en ticket"',
+                shortTitle: 'Programa en ticket',
+                description: 'Verifica que aparezca diligenciado el programa académico del estudiante (ej. "Programa en registro académico 1" / "Programa en ticket"). Si aparece "Sin valor" o vacío, debes seleccionarlo/diligenciarlo manualmente.',
+                hint: 'Haz clic en el campo "Programa en ticket" resaltado para asignar el programa académico.',
+                badge: 'Paso 3 • Datos Académicos'
+            },
+            {
+                id: 4,
+                title: 'Generar "Descripción del ticket" con Copilot',
+                shortTitle: 'Descripción con Copilot',
+                description: 'Copia toda la conversación con el estudiante y pégala en nuestro Agente de Copilot. Toma la descripción y el resultado estructurado que te arroja el agente y pégalo en el campo "Descripción del ticket" (parte inferior del panel derecho).',
+                hint: 'Haz clic en el botón "Pegar resumen de Copilot" dentro del campo resaltado para simular el diligenciamiento.',
+                badge: 'Paso 4 • IA Copilot'
+            },
+            {
+                id: 5,
+                title: 'Tipificar en la "T" como Fin Positivo',
+                shortTitle: 'Tipificar "T" → CTR',
+                description: 'Una vez brindada la información al estudiante y diligenciados los campos anteriores, ve a la barra superior derecha y haz clic en el ícono "T" (Tipificar conversación). En la ventana modal, entra a la pestaña "Fin positivo" y selecciona la primera opción: "CTR - Creación Ticket PRIMER CONTACTO".',
+                hint: 'Haz clic en el ícono "T" superior derecho o selecciona "CTR Creación Ticket PRIMER CONTACTO" en el modal.',
+                badge: 'Paso 5 • Cierre AtomChat'
+            },
+            {
+                id: 6,
+                title: 'Auditoría obligatoria en HubSpot',
+                shortTitle: 'Auditoría en HubSpot',
+                description: '¡Paso crítico! Ingresa inmediatamente a HubSpot y verifica en el perfil del estudiante que el ticket haya quedado creado correctamente y que la nota/descripción generada con Copilot esté visible.',
+                hint: 'Revisa la vista previa del perfil en HubSpot confirmando ticket activo y nota estructurada.',
+                badge: 'Paso 6 • Verificación Crítica'
+            }
+        ];
+
+        const titulosMatriz = [
+            "Activación - Dificultad Licencia English Discoveries",
+            "Anulación o Giro Adicional Crédito ICETEX",
+            "Apertura materias segundo ciclo",
+            "Aplazamiento o Devolución de Matrícula",
+            "Aprobación Requisitos de inglés",
+            "Atención a padres de familia y acudientes",
+            "Descuento Convenio Policía Nacional / Fuerzas Militares"
+        ];
+
+        const checklistData = [
+            {
+                id: 'chk1',
+                title: 'Título relacionamiento poli seleccionado según la Matriz',
+                detail: 'Confirmé que el título corresponde exactamente al motivo de contacto del estudiante.'
+            },
+            {
+                id: 'chk2',
+                title: 'Programa académico diligenciado (no está "Sin valor")',
+                detail: 'Verifiqué el programa en registro académico y en el campo "Programa en ticket".'
+            },
+            {
+                id: 'chk3',
+                title: 'Descripción estructurada generada con el Agente de Copilot',
+                detail: 'Copié el chat completo en Copilot y pegué la descripción y resultado en "Descripción del ticket".'
+            },
+            {
+                id: 'chk4',
+                title: 'Tipificado en "T" → Fin positivo → CTR Creación Ticket PRIMER CONTACTO',
+                detail: 'Seleccioné la tipificación correcta únicamente después de completar todos los campos previos.'
+            },
+            {
+                id: 'chk5',
+                title: 'Auditoría realizada directamente en HubSpot',
+                detail: 'Validé en el contacto de HubSpot que existe el ticket y la nota con el resumen.'
+            }
+        ];
+
+        const faqData = [
+            {
+                question: '¿Qué pasa si no diligencio el título antes de dar clic en CTR?',
+                answer: 'Si tipificas como "CTR - Creación Ticket PRIMER CONTACTO" sin haber guardado previamente el "Título relacionamiento poli", el programa y la descripción, la integración hacia HubSpot puede fallar o crear un ticket incompleto sin tipificación válida, generando reprocesos y afectando los indicadores de calidad.'
+            },
+            {
+                question: '¿Por qué es obligatorio usar el Agente de Copilot?',
+                answer: 'El Agente de Copilot estandariza la redacción, extrae los datos clave de la conversación y estructura tanto el motivo como la solución brindada al estudiante. Esto asegura que cualquier área o auditor en HubSpot entienda el caso en segundos sin tener que leer todo el historial del chat.'
+            },
+            {
+                question: '¿Qué hago si el programa sale "Sin valor"?',
+                answer: 'Cuando AtomChat no cruza automáticamente el programa académico del estudiante (mostrando "Sin valor" en Programa en registro académico 1 o Programa en ticket), debes consultar el programa que menciona el estudiante en el chat (ej. Psicología) y seleccionarlo manualmente en el campo "Programa en ticket" antes de tipificar.'
+            }
+        ];
+
+        // --- APPLICATION STATE ---
+        let state = {
+            currentStep: 1,
+            selectedTitulo: 'Descuento Convenio Policía Nacional / Fuerzas Militares',
+            tituloSearchQuery: '',
+            selectedPrograma: 'Sin valor',
+            copilotDescription: '',
+            modalTOpen: false,
+            modalTab: 'Fin positivo',
+            ctrSelected: false,
+            checkedItems: {}
+        };
+
+        // --- TOAST HELPER (Replaces alert) ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColors = {
+                success: 'bg-poli-navy text-white border-poli-sky/40',
+                info: 'bg-slate-800 text-white border-slate-600',
+                warning: 'bg-amber-600 text-white border-amber-400'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium animate-fade-in ${bgColors[type] || bgColors.success}`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'success' ? 'check-circle-2' : 'info'}" class="w-4 h-4 text-poli-green shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(6px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 3200);
+        }
+
+        // --- CLIPBOARD COPY FOR TEAMS ---
+        function copyTeamsSummary() {
+            const summaryText = `📢 *Equipo de Redes Sociales — Nuevo Flujo Primer Contacto (AtomChat → HubSpot)*\n\nHola equipo 👋 Ya está disponible la guía interactiva para gestionar y tipificar solicitudes de primer nivel directamente desde AtomChat:\n\n1️⃣ Abrir *Información del Cliente* (ícono de contacto derecha).\n2️⃣ Seleccionar *Título relacionamiento poli* según la Matriz.\n3️⃣ Validar o diligenciar *Programa en ticket* (que no quede "Sin valor").\n4️⃣ Generar resumen con el *Agente de Copilot* y pegarlo en *Descripción del ticket*.\n5️⃣ Tipificar en la *T* → *Fin positivo* → *CTR - Creación Ticket PRIMER CONTACTO*.\n6️⃣ *Auditoría obligatoria en HubSpot:* verificar ticket y nota creada.\n\n¡Cero reprocesos y trazabilidad al 100%! 💙💛`;
+            
+            const textarea = document.createElement('textarea');
+            textarea.value = summaryText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('¡Resumen ejecutivo copiado! Listo para pegar en Microsoft Teams.');
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente.', 'warning');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // --- STEPPER NAVIGATION ---
+        function setStep(stepNumber) {
+            state.currentStep = stepNumber;
+            // Sync simulator sub-states naturally with the step selected
+            if (stepNumber === 5) {
+                state.modalTOpen = true;
+                state.modalTab = 'Fin positivo';
+            } else {
+                state.modalTOpen = false;
+            }
+
+            if (stepNumber >= 4 && !state.copilotDescription) {
+                // Keep empty on step 4 so user can click to populate, or auto-populate on step 5+
+                if (stepNumber > 4) {
+                    state.copilotDescription = "SOLICITUD: Estudiante solicita información sobre aplicación de descuento por convenio Policía Nacional (madre activa) y fechas límite de pago para 3er semestre de Psicología.\nGESTIÓN: Se informa requisito de certificado laboral/activo no mayor a 30 días y calendario vigente.";
+                }
+            }
+            if (stepNumber >= 4 && state.selectedPrograma === 'Sin valor') {
+                state.selectedPrograma = 'Psicología - Virtual';
+            }
+
+            renderStepper();
+            renderSimulator();
+            lucide.createIcons();
+        }
+
+        function nextStep() {
+            if (state.currentStep < 6) {
+                setStep(state.currentStep + 1);
+            }
+        }
+
+        function prevStep() {
+            if (state.currentStep > 1) {
+                setStep(state.currentStep - 1);
+            }
+        }
+
+        // --- RENDER LEFT STEPPER ---
+        function renderStepper() {
+            const container = document.getElementById('steps-container');
+            container.innerHTML = stepsData.map(step => {
+                const isActive = step.id === state.currentStep;
+                const isCompleted = step.id < state.currentStep;
+                return `
+                    <div onclick="setStep(${step.id})" 
+                         class="group cursor-pointer rounded-2xl border p-4 sm:p-5 transition-all duration-200 ${
+                             isActive 
+                             ? 'bg-white border-poli-navy shadow-md ring-1 ring-poli-navy/10' 
+                             : 'bg-white/70 hover:bg-white border-slate-200/80 hover:border-slate-300'
+                         }">
+                        <div class="flex items-start gap-3.5">
+                            <!-- Step Number Indicator -->
+                            <div class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0 transition-colors ${
+                                isActive 
+                                ? 'bg-poli-navy text-white shadow-xs' 
+                                : isCompleted 
+                                    ? 'bg-poli-green/20 text-[#4f690b]' 
+                                    : 'bg-slate-100 text-slate-500 group-hover:bg-poli-sky/15 group-hover:text-poli-navy'
+                            }">
+                                ${isCompleted && !isActive ? '<i data-lucide="check" class="w-4 h-4"></i>' : step.id}
+                            </div>
+
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-poli-magenta' : 'text-slate-400'}">
+                                        ${step.badge}
+                                    </span>
+                                    ${isActive ? '<span class="text-[11px] font-semibold text-poli-sky">Viendo ahora</span>' : ''}
+                                </div>
+                                <h3 class="font-display font-bold text-sm sm:text-base mt-0.5 ${isActive ? 'text-poli-navy' : 'text-slate-700'}">
+                                    ${step.title}
+                                </h3>
+                                ${isActive ? `
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed animate-fade-in">
+                                        ${step.description}
+                                    </p>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Update bottom nav buttons & hint
+            const activeStepObj = stepsData.find(s => s.id === state.currentStep);
+            document.getElementById('sim-hint-text').innerHTML = activeStepObj.hint;
+            document.getElementById('btn-prev-step').disabled = state.currentStep === 1;
+            const nextBtn = document.getElementById('btn-next-step');
+            if (state.currentStep === 6) {
+                nextBtn.innerHTML = 'Volver al Paso 1 ↺';
+                nextBtn.onclick = () => setStep(1);
+            } else {
+                nextBtn.innerHTML = 'Siguiente paso →';
+                nextBtn.onclick = nextStep;
+            }
+        }
+
+        // --- INTERACTIVE ACTIONS INSIDE SIMULATOR ---
+        function simClickProfileIcon() {
+            showToast('Panel "Información del Cliente" abierto.');
+            if (state.currentStep === 1) setStep(2);
+        }
+
+        function simSearchTitulo(val) {
+            state.tituloSearchQuery = val;
+            renderSimulator();
+            lucide.createIcons();
+            const input = document.getElementById('sim-titulo-search');
+            if (input) {
+                input.focus();
+                input.setSelectionRange(val.length, val.length);
+            }
+        }
+
+        function simSelectTitulo(titulo) {
+            state.selectedTitulo = titulo;
+            showToast(`Título seleccionado: "${titulo}"`);
+            if (state.currentStep === 2) {
+                setTimeout(() => setStep(3), 450);
+            } else {
+                renderSimulator();
+                lucide.createIcons();
+            }
+        }
+
+        function simSelectPrograma(prog) {
+            state.selectedPrograma = prog;
+            showToast(`Programa actualizado a: ${prog}`);
+            if (state.currentStep === 3 && prog !== 'Sin valor') {
+                setTimeout(() => setStep(4), 450);
+            } else {
+                renderSimulator();
+                lucide.createIcons();
+            }
+        }
+
+        function simPasteCopilot() {
+            state.copilotDescription = "MOTIVO: Estudiante consulta descuento convenio Policía Nacional (madre activa) y plazo máximo de pago para 3er semestre de Psicología.\nRESPUESTA: Se solicita certificado de activo no mayor a 30 días para tramitar el beneficio y se comparten fechas de calendario académico.";
+            showToast('Descripción estructurada del Agente de Copilot pegada.');
+            renderSimulator();
+            lucide.createIcons();
+        }
+
+        function simToggleModalT(open) {
+            state.modalTOpen = open;
+            if (open && state.currentStep !== 5) {
+                state.currentStep = 5;
+                renderStepper();
+            }
+            renderSimulator();
+            lucide.createIcons();
+        }
+
+        function simSelectCTR() {
+            state.ctrSelected = true;
+            showToast('¡Tipificación CTR - Creación Ticket PRIMER CONTACTO seleccionada!');
+            renderSimulator();
+            lucide.createIcons();
+        }
+
+        // --- RENDER RIGHT SIMULATOR ---
+        function renderSimulator() {
+            const viewport = document.getElementById('simulator-viewport');
+            const windowTitle = document.getElementById('sim-window-title');
+            const step = state.currentStep;
+
+            // STEP 6: HUBSPOT AUDIT VIEW
+            if (step === 6) {
+                windowTitle.textContent = 'HubSpot CRM — Ficha de Contacto & Auditoría de Ticket';
+                viewport.innerHTML = `
+                    <div class="p-4 sm:p-6 bg-slate-50 min-h-[530px] flex flex-col justify-between animate-fade-in">
+                        <!-- HubSpot Top Mock Header -->
+                        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
+                            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-poli-navy text-white font-display font-bold flex items-center justify-center text-sm">
+                                        MP
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <h4 class="font-display font-bold text-slate-900 text-sm sm:text-base">MARIA PAULA MONTEJO MARTINEZ</h4>
+                                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Sincronizado</span>
+                                        </div>
+                                        <p class="text-xs text-slate-500">paulamontejomartinez12@gmail.com • Doc: 1028785029</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[11px] font-semibold text-slate-400 block">Canal de origen</span>
+                                    <span class="text-xs font-bold text-poli-navy">AtomChat • WhatsApp Servicio</span>
+                                </div>
+                            </div>
+
+                            <!-- Verification Cards Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                                <!-- Ticket Created Verification -->
+                                <div class="highlight-target bg-emerald-50/60 border border-emerald-200 rounded-xl p-3.5">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
+                                            <i data-lucide="ticket" class="w-4 h-4 text-emerald-600"></i>
+                                            Ticket Creado (Primer Contacto)
+                                        </span>
+                                        <span class="text-[11px] font-mono bg-white px-2 py-0.5 rounded border border-emerald-200 text-emerald-700">#TCK-84920</span>
+                                    </div>
+                                    <div class="space-y-1.5 text-xs text-slate-700">
+                                        <p><span class="text-slate-500">Título:</span> <strong>${state.selectedTitulo}</strong></p>
+                                        <p><span class="text-slate-500">Programa:</span> <strong>${state.selectedPrograma === 'Sin valor' ? 'Psicología - Virtual' : state.selectedPrograma}</strong></p>
+                                        <p><span class="text-slate-500">Estado:</span> <span class="text-emerald-700 font-semibold">Cerrado en Primer Contacto (CTR)</span></p>
+                                    </div>
+                                </div>
+
+                                <!-- Copilot Note Verification -->
+                                <div class="highlight-target bg-sky-50/70 border border-sky-200 rounded-xl p-3.5">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-poli-navy">
+                                            <i data-lucide="file-text" class="w-4 h-4 text-poli-sky"></i>
+                                            Nota / Descripción Copilot
+                                        </span>
+                                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-poli-sky/20 text-poli-navy">Verificado</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-700 bg-white/90 p-2.5 rounded-lg border border-sky-100 leading-relaxed">
+                                        ${state.copilotDescription || "MOTIVO: Estudiante consulta descuento convenio Policía Nacional (madre activa) y plazo máximo de pago para 3er semestre de Psicología.\nRESPUESTA: Se solicita certificado de activo no mayor a 30 días para tramitar el beneficio."}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Critical Reminder Banner -->
+                        <div class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                            <div class="text-xs text-amber-900">
+                                <strong>Regla de Oro de Auditoría:</strong> Nunca des por cerrada tu gestión sin refrescar la ficha del estudiante en HubSpot y confirmar visualmente ambas tarjetas (Ticket + Nota).
+                            </div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // STEPS 1 TO 5: ATOMCHAT INTERFACE MOCKUP
+            windowTitle.textContent = 'AtomChat — Conversación Activa (Primer Contacto)';
+            
+            const filteredTitulos = titulosMatriz.filter(t => 
+                t.toLowerCase().includes(state.tituloSearchQuery.toLowerCase())
+            );
+
+            viewport.innerHTML = `
+                <div class="flex flex-col h-[530px] relative text-xs">
+                    <!-- AtomChat Top Conversation Header -->
+                    <div class="bg-white border-b border-slate-200 px-3.5 py-2.5 flex items-center justify-between shrink-0">
+                        <div>
+                            <div class="font-bold text-slate-800 text-xs sm:text-sm">MARIA PAULA MONTEJO MARTINEZ</div>
+                            <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-2">
+                                <span>Teléfono <strong>+57 322 8546967</strong></span>
+                                <span>•</span>
+                                <span>Grupo <strong>Servicio</strong></span>
+                                <span class="hidden sm:inline">• Agente <strong>Valentina Cuellar</strong></span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-200 text-slate-600 text-[11px]">
+                                <i data-lucide="list-filter" class="w-3 h-3"></i> Etapa del cliente
+                            </span>
+                            <!-- T Button (Tipificar) -->
+                            <button onclick="simToggleModalT(true)" 
+                                    title="Tipificar conversación"
+                                    class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-serif font-bold text-base text-slate-800 flex items-center justify-center cursor-pointer transition ${step === 5 && !state.modalTOpen ? 'highlight-target' : ''}">
+                                T
+                            </button>
+                            <span class="w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 text-slate-400 flex items-center justify-center">
+                                <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- AtomChat Main Split Body -->
+                    <div class="flex flex-1 min-h-0 overflow-hidden">
+                        
+                        <!-- Left Chat Area (Hidden on very small screens when panel is active, visible on sm+) -->
+                        <div class="${step === 1 ? 'flex-1' : 'hidden sm:flex sm:w-[46%]'} wa-bg p-3 flex-col justify-between border-r border-slate-200 overflow-y-auto atom-scroll">
+                            <div class="space-y-2.5">
+                                <div class="bg-white rounded-lg p-2.5 shadow-2xs max-w-[88%]">
+                                    <div class="text-[10px] font-bold text-slate-500 mb-0.5">MARIA PAULA MONTEJO</div>
+                                    <p class="text-slate-800 text-[11px] leading-snug">Me podrías ayudar con el descuento de la policía en el recibo y cuando hay plazo máximo porfa</p>
+                                    <p class="text-slate-800 text-[11px] mt-1">En la matrícula de tercer semestre de psicología</p>
+                                    <div class="text-[9px] text-slate-400 text-right mt-1">02:12 pm</div>
+                                </div>
+
+                                <div class="bg-[#dcf8c6] rounded-lg p-2.5 shadow-2xs max-w-[88%] ml-auto">
+                                    <div class="text-[10px] font-bold text-emerald-800 text-right mb-0.5">Valentina Cuellar Polania</div>
+                                    <p class="text-slate-800 text-[11px] leading-snug">Claro, Paula, en este caso me compartes el certificado de que está activo, no mayor a 30 días para solicitar la aplicación del beneficio. Quedo atenta.</p>
+                                    <div class="text-[9px] text-slate-500 text-right mt-1">02:20 pm ✓✓</div>
+                                </div>
+
+                                <div class="flex justify-center my-1">
+                                    <span class="bg-white/90 border border-amber-300 text-amber-800 px-2.5 py-0.5 rounded-full text-[10px] font-medium">
+                                        T tipificado como <strong>CTDO - CONTACTADO</strong>
+                                    </span>
+                                </div>
+
+                                <div class="bg-white rounded-lg p-2.5 shadow-2xs max-w-[85%]">
+                                    <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded border border-slate-200 mb-1">
+                                        <i data-lucide="file-check" class="w-4 h-4 text-poli-navy shrink-0"></i>
+                                        <span class="text-[10px] font-medium text-slate-700 truncate">Certificado_Policia_Activo.pdf</span>
+                                    </div>
+                                    <p class="text-slate-800 text-[11px]">Mta es este. Es mi mamá la que trabaja ahí</p>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Chat Composer Mock -->
+                            <div class="mt-3 bg-white rounded-lg border border-slate-200 px-2.5 py-1.5 flex items-center justify-between text-[11px] text-slate-400">
+                                <span>Escribe un mensaje al estudiante...</span>
+                                <i data-lucide="send" class="w-3.5 h-3.5 text-poli-navy"></i>
+                            </div>
+                        </div>
+
+                        <!-- Center/Right Customer Info Drawer (Visible on Steps 2, 3, 4, 5) -->
+                        ${step >= 2 ? `
+                        <div class="flex-1 bg-white p-3.5 overflow-y-auto atom-scroll space-y-3 animate-fade-in">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
+                                <span class="font-bold text-slate-800 text-xs">Información del cliente</span>
+                                <span class="text-[10px] text-slate-400">HubSpot Sync</span>
+                            </div>
+
+                            <!-- Basic Read-Only Info -->
+                            <div class="grid grid-cols-2 gap-2 text-[11px] bg-slate-50 p-2 rounded-lg border border-slate-100">
+                                <div>
+                                    <span class="text-slate-400 block text-[10px]">Correo</span>
+                                    <span class="text-slate-700 font-medium truncate block">paulamontejo...12@gmail.com</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block text-[10px]">Número de documento</span>
+                                    <span class="text-slate-700 font-medium">1028785029</span>
+                                </div>
+                            </div>
+
+                            <!-- STEP 2 TARGET: Título relacionamiento poli -->
+                            <div class="${step === 2 ? 'highlight-target p-2 bg-rose-50/30' : ''} transition-all">
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">
+                                    Título relacionamiento poli <span class="text-rose-500">*</span>
+                                </label>
+                                
+                                ${step === 2 ? `
+                                    <!-- Interactive Searchable Dropdown with Hover Tooltips -->
+                                    <div class="border border-slate-300 rounded-lg bg-white shadow-sm overflow-hidden">
+                                        <div class="flex items-center gap-1.5 px-2.5 py-1.5 border-b border-slate-200 bg-slate-50">
+                                            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400"></i>
+                                            <input id="sim-titulo-search" 
+                                                   type="text" 
+                                                   value="${state.tituloSearchQuery}"
+                                                   oninput="simSearchTitulo(this.value)"
+                                                   placeholder="Buscar en matriz (ej. Policía, Inglés)..." 
+                                                   class="w-full text-[11px] bg-transparent focus:outline-none text-slate-800">
+                                        </div>
+                                        <div class="max-h-32 overflow-y-auto atom-scroll divide-y divide-slate-100">
+                                            ${filteredTitulos.map(t => `
+                                                <div onclick="simSelectTitulo('${t}')" 
+                                                     title="${t}"
+                                                     class="group relative px-2.5 py-1.5 hover:bg-poli-sky/10 cursor-pointer flex items-center gap-2 text-[11px] ${state.selectedTitulo === t ? 'bg-poli-navy/5 font-semibold text-poli-navy' : 'text-slate-700'}">
+                                                    <span class="w-3.5 h-3.5 rounded border ${state.selectedTitulo === t ? 'bg-poli-navy border-poli-navy text-white' : 'border-slate-300'} flex items-center justify-center text-[9px] shrink-0">
+                                                        ${state.selectedTitulo === t ? '✓' : ''}
+                                                    </span>
+                                                    <span class="truncate">${t}</span>
+                                                    <!-- Floating Visual Tooltip on Hover -->
+                                                    <div class="hidden group-hover:block fixed sm:absolute right-2 -top-8 z-30 bg-slate-800 text-white text-[10px] px-2.5 py-1 rounded shadow-lg max-w-[230px] whitespace-normal pointer-events-none">
+                                                        ${t}
+                                                    </div>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                ` : `
+                                    <div onclick="setStep(2)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium text-[11px] flex items-center justify-between cursor-pointer hover:border-poli-sky">
+                                        <span class="truncate">${state.selectedTitulo}</span>
+                                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                                    </div>
+                                `}
+                            </div>
+
+                            <!-- STEP 3 TARGET: Programa en ticket -->
+                            <div class="${step === 3 ? 'highlight-target p-2 bg-rose-50/30' : ''} transition-all">
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="text-[11px] font-semibold text-slate-600">
+                                        Programa en ticket <span class="text-rose-500">*</span>
+                                    </label>
+                                    ${state.selectedPrograma === 'Sin valor' 
+                                        ? '<span class="text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.2 rounded">¡Validar!</span>' 
+                                        : '<span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded">Diligenciado ✓</span>'}
+                                </div>
+                                <select onchange="simSelectPrograma(this.value)" 
+                                        class="w-full px-2.5 py-1.5 rounded-lg border ${state.selectedPrograma === 'Sin valor' ? 'border-rose-300 bg-rose-50/50 text-rose-700 font-semibold' : 'border-slate-200 bg-white text-slate-800 font-medium'} text-[11px] focus:outline-none focus:border-poli-sky cursor-pointer">
+                                    <option value="Sin valor" ${state.selectedPrograma === 'Sin valor' ? 'selected' : ''}>Sin valor (Seleccionar programa...)</option>
+                                    <option value="Psicología - Virtual" ${state.selectedPrograma === 'Psicología - Virtual' ? 'selected' : ''}>Psicología - Virtual</option>
+                                    <option value="Administración de Empresas" ${state.selectedPrograma === 'Administración de Empresas' ? 'selected' : ''}>Administración de Empresas</option>
+                                    <option value="Derecho - Presencial" ${state.selectedPrograma === 'Derecho - Presencial' ? 'selected' : ''}>Derecho - Presencial</option>
+                                    <option value="Ingeniería de Software" ${state.selectedPrograma === 'Ingeniería de Software' ? 'selected' : ''}>Ingeniería de Software</option>
+                                </select>
+                            </div>
+
+                            <!-- STEP 4 TARGET: Descripción del ticket (Copilot) -->
+                            <div class="${step === 4 ? 'highlight-target p-2 bg-rose-50/30' : ''} transition-all">
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="text-[11px] font-semibold text-slate-600">
+                                        Descripción del ticket <span class="text-rose-500">*</span>
+                                    </label>
+                                    <button onclick="simPasteCopilot()" 
+                                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-poli-navy hover:bg-poli-sky text-white text-[10px] font-semibold transition cursor-pointer">
+                                        <i data-lucide="sparkles" class="w-2.5 h-2.5 text-poli-yellow"></i>
+                                        Pegar de Copilot
+                                    </button>
+                                </div>
+                                <textarea readonly 
+                                          rows="3" 
+                                          placeholder="Sin valor — Pega aquí el resumen estructurado del Agente de Copilot..."
+                                          class="w-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[10px] text-slate-700 leading-snug focus:outline-none resize-none">${state.copilotDescription}</textarea>
+                            </div>
+                        </div>
+                        ` : ''}
+
+                        <!-- Far-Right Vertical Icon Strip (Always present in AtomChat) -->
+                        <div class="w-11 bg-slate-50 border-l border-slate-200 flex flex-col items-center py-3 gap-3 shrink-0">
+                            <!-- Profile / Contact Icon (Step 1 Target) -->
+                            <button onclick="simClickProfileIcon()" 
+                                    title="Información del Cliente"
+                                    class="group relative w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer ${
+                                        step === 1 
+                                        ? 'highlight-target bg-white text-poli-navy shadow-sm' 
+                                        : 'bg-poli-navy/10 text-poli-navy'
+                                    }">
+                                <i data-lucide="user-square-2" class="w-4 h-4"></i>
+                                ${step === 1 ? `
+                                    <span class="absolute right-10 bg-slate-800 text-white text-[10px] font-semibold px-2 py-1 rounded whitespace-nowrap shadow-md">
+                                        Información del Cliente →
+                                    </span>
+                                ` : ''}
+                            </button>
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400">
+                                <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                            </div>
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 5 MODAL OVERLAY: Tipificar conversación -->
+                    ${state.modalTOpen ? `
+                    <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-[1px] z-30 flex items-center justify-center p-3 sm:p-5 animate-fade-in">
+                        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
+                            <!-- Modal Header -->
+                            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                                <h4 class="font-display font-bold text-slate-800 text-sm">Tipificar conversación</h4>
+                                <button onclick="simToggleModalT(false)" class="text-slate-400 hover:text-slate-700 cursor-pointer">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Modal Tabs -->
+                            <div class="px-4 pt-2 border-b border-slate-200 flex items-center gap-4 text-[11px] font-medium">
+                                <span class="pb-2 text-slate-400">Favoritas</span>
+                                <span class="pb-2 text-slate-400">Seguimiento</span>
+                                <span class="pb-2 text-poli-navy font-bold border-b-2 border-rose-600 bg-rose-50/50 px-2 rounded-t">
+                                    Fin positivo
+                                </span>
+                                <span class="pb-2 text-slate-400">Fin negativo</span>
+                            </div>
+
+                            <!-- Modal Options List -->
+                            <div class="p-3.5 space-y-2 bg-slate-50/50">
+                                <!-- First Option: CTR Creation Ticket PRIMER CONTACTO -->
+                                <div onclick="simSelectCTR()" 
+                                     class="highlight-target bg-white border border-slate-200 hover:border-poli-navy rounded-xl p-2.5 flex items-center justify-between cursor-pointer transition ${state.ctrSelected ? 'ring-2 ring-emerald-500 bg-emerald-50/40' : ''}">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="star" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">CTR</span>
+                                        <span class="font-bold text-slate-800 text-xs">Creación Ticket PRIMER CONTACTO</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 text-[10px] text-slate-500">
+                                        <span class="px-1.5 py-0.5 rounded-full bg-slate-100">✓ 1m</span>
+                                    </div>
+                                </div>
+
+                                <!-- Other Distractor Options (Grayed out for clarity) -->
+                                <div class="opacity-55 bg-white border border-slate-100 rounded-xl p-2 flex items-center justify-between text-[11px]">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-poli-sky font-mono text-[10px]">t086_serv</span>
+                                        <span class="text-slate-600">SERV - Acceso a Simuladores - DERIVACIÓN</span>
+                                    </div>
+                                    <span class="text-[10px] text-slate-400">20m</span>
+                                </div>
+                                <div class="opacity-55 bg-white border border-slate-100 rounded-xl p-2 flex items-center justify-between text-[11px]">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-poli-sky font-mono text-[10px]">t011_serv</span>
+                                        <span class="text-slate-600">SERV - Cambio de Sede - DERIVACIÓN</span>
+                                    </div>
+                                    <span class="text-[10px] text-slate-400">20m</span>
+                                </div>
+                            </div>
+
+                            <!-- Modal Footer -->
+                            <div class="px-4 py-2.5 bg-white border-t border-slate-100 flex items-center justify-between">
+                                <span class="text-[11px] text-emerald-700 font-medium">
+                                    ${state.ctrSelected ? '✓ Listo para tipificar y auditar en HubSpot' : 'Selecciona la primera opción (CTR)'}
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="simToggleModalT(false)" class="px-3 py-1 rounded-lg border border-slate-200 text-slate-600 text-xs cursor-pointer">
+                                        Cancelar
+                                    </button>
+                                    <button onclick="setStep(6)" 
+                                            class="px-3.5 py-1 rounded-lg ${state.ctrSelected ? 'bg-poli-navy text-white hover:bg-[#174d7c]' : 'bg-slate-200 text-slate-500'} text-xs font-semibold transition cursor-pointer">
+                                        Tipificar →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // --- RENDER INTERACTIVE CHECKLIST ---
+        function toggleChecklist(id) {
+            state.checkedItems[id] = !state.checkedItems[id];
+            renderChecklist();
+            lucide.createIcons();
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-items');
+            const total = checklistData.length;
+            const completedCount = Object.values(state.checkedItems).filter(Boolean).length;
+            const percentage = Math.round((completedCount / total) * 100);
+
+            document.getElementById('checklist-counter').textContent = `${completedCount} / ${total} completados`;
+            document.getElementById('checklist-progress-bar').style.width = `${percentage}%`;
+
+            const successBanner = document.getElementById('checklist-success-banner');
+            if (completedCount === total) {
+                successBanner.classList.remove('hidden');
+            } else {
+                successBanner.classList.add('hidden');
+            }
+
+            container.innerHTML = checklistData.map(item => {
+                const isChecked = !!state.checkedItems[item.id];
+                return `
+                    <label onclick="toggleChecklist('${item.id}')" 
+                           class="flex items-start gap-3 p-3.5 rounded-xl border transition-all cursor-pointer select-none ${
+                               isChecked 
+                               ? 'bg-poli-green/10 border-poli-green/50' 
+                               : 'bg-slate-50/70 hover:bg-slate-50 border-slate-200/80'
+                           }">
+                        <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                            isChecked 
+                            ? 'bg-poli-green border-poli-green text-poli-navy' 
+                            : 'bg-white border-slate-300'
+                        }">
+                            ${isChecked ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : ''}
+                        </div>
+                        <div class="text-xs sm:text-sm">
+                            <div class="font-semibold ${isChecked ? 'text-poli-navy line-through decoration-poli-navy/40' : 'text-slate-800'}">
+                                ${item.title}
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                                ${item.detail}
+                            </p>
+                        </div>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        // --- RENDER FAQ ACCORDION ---
+        function toggleFaq(index) {
+            const answerEl = document.getElementById(`faq-answer-${index}`);
+            const iconEl = document.getElementById(`faq-icon-${index}`);
+            const isHidden = answerEl.classList.contains('hidden');
+
+            // Close all others for clean editorial accordion feel
+            faqData.forEach((_, idx) => {
+                document.getElementById(`faq-answer-${idx}`).classList.add('hidden');
+                document.getElementById(`faq-icon-${idx}`).style.transform = 'rotate(0deg)';
+            });
+
+            if (isHidden) {
+                answerEl.classList.remove('hidden');
+                iconEl.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        function renderFaq() {
+            const container = document.getElementById('faq-container');
+            container.innerHTML = faqData.map((faq, idx) => `
+                <div class="rounded-xl border border-slate-200/90 overflow-hidden bg-slate-50/40">
+                    <button onclick="toggleFaq(${idx})" 
+                            class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-slate-100/70 transition cursor-pointer">
+                        <span class="font-display font-bold text-xs sm:text-sm text-poli-navy">
+                            ${faq.question}
+                        </span>
+                        <i id="faq-icon-${idx}" data-lucide="chevron-down" class="w-4 h-4 text-poli-sky shrink-0 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-answer-${idx}" class="${idx === 0 ? '' : 'hidden'} px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-white">
+                        ${faq.answer}
+                    </div>
+                </div>
+            `).join('');
+            if (faqData.length > 0) {
+                document.getElementById('faq-icon-0').style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // --- INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderStepper();
+            renderSimulator();
+            renderChecklist();
+            renderFaq();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
