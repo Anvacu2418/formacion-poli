@@ -110,24 +110,42 @@
                     </div>
                     
                     <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-poli-navy tracking-tight leading-tight">
-                        Guía Interactiva: Tipificación de Solicitudes de Primer Nivel <span class="text-poli-sky">(AtomChat → HubSpot)</span>
+                        Guía Interactiva: Creación de Tickets de Primer Contacto <span class="text-poli-sky">(ATOM → HubSpot)</span>
                     </h1>
                     
                     <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-                        Ahora creamos y documentamos los tickets de primer nivel directamente desde <strong class="font-semibold text-poli-navy">AtomChat</strong> hacia <strong class="font-semibold text-poli-navy">HubSpot</strong>, garantizando trazabilidad total sin reprocesos.
+                        Consulta el estado académico detectado automáticamente por el bot, limpia filtros previos y crea tickets de <strong class="font-semibold text-poli-navy">Primer Contacto (CTR)</strong> directamente desde <strong class="font-semibold text-poli-navy">ATOM</strong> hacia <strong class="font-semibold text-poli-navy">HubSpot</strong>.
                     </p>
                 </div>
 
-                <!-- Action Button: Copy Executive Summary for Teams -->
-                <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-3 shrink-0">
-                    <button id="copy-teams-btn" onclick="copyTeamsSummary()" class="group inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-poli-navy hover:bg-[#174d7c] text-white font-medium text-sm shadow-sm hover:shadow transition-all cursor-pointer">
-                        <i data-lucide="share-2" class="w-4 h-4 text-poli-sky group-hover:scale-110 transition-transform"></i>
-                        <span>Copiar resumen ejecutivo para Teams</span>
-                    </button>
-                    <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                <!-- Institutional Tag -->
+                <div class="flex items-center lg:items-end shrink-0">
+                    <span class="text-xs text-slate-400 flex items-center gap-1.5 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/70">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-poli-yellow"></i>
                         Politécnico Grancolombiano • Operación Digital
                     </span>
+                </div>
+            </div>
+
+            <!-- Exclusive Scope Banner (Regla de Oro) -->
+            <div class="mt-6 rounded-2xl bg-gradient-to-r from-poli-navy via-[#14436d] to-poli-navy p-4 sm:p-5 text-white shadow-sm border border-poli-sky/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-poli-yellow text-poli-navy flex items-center justify-center shrink-0 shadow-xs">
+                        <i data-lucide="alert-octagon" class="w-5 h-5 stroke-[2.5]"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-poli-green text-poli-navy font-display font-extrabold text-[11px] uppercase tracking-wider">
+                                Solo Primer Contacto (CTR) en ATOM
+                            </span>
+                            <span class="px-2 py-0.5 rounded bg-poli-magenta text-white font-display font-bold text-[11px] uppercase tracking-wider">
+                                Derivaciones → Directo en HubSpot
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-100 mt-1.5 leading-relaxed">
+                            <strong>Regla de Oro:</strong> Este flujo en ATOM aplica <strong>únicamente para solicitudes de Primer Contacto (CTR)</strong>. Si el caso requiere <strong>Derivación</strong>, NO se crea por este medio; debes crear el ticket directamente en <strong>HubSpot</strong> como siempre.
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -142,12 +160,12 @@
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-poli-sky">Recorrido Paso a Paso</span>
                     <h2 id="simulator-heading" class="font-display text-xl sm:text-2xl font-bold text-poli-navy mt-1">
-                        Flujo Operativo en AtomChat y Verificación en HubSpot
+                        Flujo Operativo en ATOM y Auditoría en HubSpot
                     </h2>
                 </div>
                 <div class="flex items-center gap-2 text-xs font-medium text-slate-500 bg-white px-3.5 py-2 rounded-xl border border-slate-200/80 shadow-xs">
                     <span class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping"></span>
-                    <span>Haz clic en los pasos o interactúa directamente dentro de la pantalla simulada</span>
+                    <span>Alterna escenarios académicos y prueba cada paso dentro del simulador</span>
                 </div>
             </div>
 
@@ -160,7 +178,34 @@
                 </div>
 
                 <!-- Right Column: Interactive AtomChat / HubSpot Mockup Simulator -->
-                <div class="lg:col-span-7 sticky top-6">
+                <div class="lg:col-span-7 sticky top-6 space-y-3">
+                    
+                    <!-- Interactive Scenario Switcher Bar -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-poli-navy flex items-center gap-1.5">
+                                <i data-lucide="layers" class="w-3.5 h-3.5 text-poli-sky"></i>
+                                Simular Casuística Académica del Estudiante:
+                            </span>
+                            <span class="text-[11px] text-slate-400">Consulta automática del bot</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="scenario-switcher">
+                            <button onclick="setScenario('one')" id="scen-btn-one" class="px-3 py-2 rounded-xl border text-left transition cursor-pointer">
+                                <div class="font-display font-bold text-xs">1 Registro Activo</div>
+                                <div class="text-[10px] opacity-80">NO llenar Programa en ticket</div>
+                            </button>
+                            <button onclick="setScenario('two')" id="scen-btn-two" class="px-3 py-2 rounded-xl border text-left transition cursor-pointer">
+                                <div class="font-display font-bold text-xs">2 Registros Activos</div>
+                                <div class="text-[10px] opacity-80">Escribir programa manual</div>
+                            </button>
+                            <button onclick="setScenario('none')" id="scen-btn-none" class="px-3 py-2 rounded-xl border text-left transition cursor-pointer">
+                                <div class="font-display font-bold text-xs">Sin Datos (Temporal)</div>
+                                <div class="text-[10px] opacity-80">Flujo habitual / Validar HS</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Window -->
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
                         <!-- Simulator Top Bar (Browser / App Chrome) -->
                         <div class="bg-slate-900 text-slate-300 px-4 py-2.5 flex items-center justify-between text-xs">
@@ -168,7 +213,7 @@
                                 <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
                                 <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
                                 <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-                                <span id="sim-window-title" class="ml-2 font-medium text-slate-200">AtomChat — Conversación Activa (Primer Contacto)</span>
+                                <span id="sim-window-title" class="ml-2 font-medium text-slate-200">ATOM — Conversación Activa (Primer Contacto)</span>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="px-2 py-0.5 rounded bg-poli-sky/20 text-poli-sky font-semibold text-[11px]">Modo Interactivo</span>
@@ -176,7 +221,7 @@
                         </div>
 
                         <!-- Dynamic Simulator Viewport -->
-                        <div id="simulator-viewport" class="relative min-h-[530px] bg-white select-none">
+                        <div id="simulator-viewport" class="relative min-h-[550px] bg-white select-none">
                             <!-- Content dynamically rendered by JS based on currentStep & interactive actions -->
                         </div>
 
@@ -200,53 +245,146 @@
             </div>
         </section>
 
-        <!-- SECTION 2: Interactive Checklist & FAQ Accordion -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4">
+        <!-- SECTION 2: Quick Decision Matrix Table -->
+        <section aria-labelledby="matrix-heading" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-poli-magenta">Consulta Rápida</span>
+                    <h2 id="matrix-heading" class="font-display text-xl sm:text-2xl font-bold text-poli-navy mt-1">
+                        Matriz de Decisión Rápida (Resumen Operativo)
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Identifica de un vistazo qué acción tomar según los registros académicos activos que trae el bot en la conversación.
+                    </p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-poli-navy/5 text-poli-navy text-xs font-bold">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-poli-green"></i>
+                    Aplica solo a Primer Contacto (CTR)
+                </span>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-poli-navy text-white font-display">
+                            <th class="py-3.5 px-4 font-bold w-1/3">Situación en la Conversación</th>
+                            <th class="py-3.5 px-4 font-bold">Qué hacer en ATOM / HubSpot</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="py-3.5 px-4 font-semibold text-poli-navy align-top">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
+                                    <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                                    Antes de cada ticket nuevo
+                                </span>
+                            </td>
+                            <td class="py-3.5 px-4 text-slate-700 leading-relaxed">
+                                Haz clic en <strong>Titulo relacionamiento poli</strong> y luego en <strong>Limpiar selección</strong> para borrar solicitudes anteriores del estudiante antes de elegir el título actual.
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="py-3.5 px-4 font-semibold text-poli-navy align-top">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                                    1 registro académico activo
+                                </span>
+                            </td>
+                            <td class="py-3.5 px-4 text-slate-700 leading-relaxed">
+                                <strong>NO llenar <em>Programa en ticket</em></strong> (dejar vacío / Sin valor). El sistema asocia el ticket automáticamente al único registro activo. Diligencia Título + Descripción (Copilot) y tipifica <strong>CTR</strong>.
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="py-3.5 px-4 font-semibold text-poli-navy align-top">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 text-poli-navy border border-sky-200 text-xs font-bold">
+                                    2 registros académicos activos
+                                </span>
+                            </td>
+                            <td class="py-3.5 px-4 text-slate-700 leading-relaxed">
+                                <strong>Escribir manualmente el programa en <em>Programa en ticket</em></strong> (campo de texto libre, no desplegable), tomando como referencia el programa consultado visible en la conversación (ej. <em>Psicología</em>).
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="py-3.5 px-4 font-semibold text-poli-navy align-top">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">
+                                    No aparecen datos académicos
+                                </span>
+                            </td>
+                            <td class="py-3.5 px-4 text-slate-700 leading-relaxed">
+                                Situación temporal en chats asignados antes de la actualización: <strong>Opción 1:</strong> Crear el ticket con el procedimiento habitual (como 1 registro activo). <strong>Opción 2:</strong> Validar primero el contacto en <strong>HubSpot</strong> si requieres confirmar registros.
+                            </td>
+                        </tr>
+                        <tr class="bg-poli-magenta/5 hover:bg-poli-magenta/10 transition">
+                            <td class="py-3.5 px-4 font-semibold text-poli-magenta align-top">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-poli-magenta text-white text-xs font-bold">
+                                    Solicitud requiere Derivación
+                                </span>
+                            </td>
+                            <td class="py-3.5 px-4 text-slate-800 leading-relaxed">
+                                <strong>NO crear el ticket por ATOM.</strong> Este flujo aplica <strong>únicamente para Primer Contacto (CTR)</strong>. Si el caso requiere derivación, crea el ticket directamente en <strong>HubSpot</strong>.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Interactive Comprehension Quiz & FAQ Accordion -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
             
-            <!-- Left: Checklist "Cero Errores antes de cerrar" (6 cols) -->
+            <!-- Left: Interactive Comprehension Quiz "Pon a prueba lo aprendido" (6 cols) -->
             <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-4 mb-2">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-poli-green/15 text-[#5b780e] text-xs font-bold uppercase tracking-wide">
-                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                            Control de Calidad
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-poli-sky/15 text-poli-navy text-xs font-bold uppercase tracking-wide">
+                            <i data-lucide="brain-circuit" class="w-3.5 h-3.5 text-poli-sky"></i>
+                            Actividad Práctica
                         </span>
-                        <span id="checklist-counter" class="text-xs font-bold text-poli-navy bg-slate-100 px-3 py-1 rounded-full">
-                            0 / 5 completados
-                        </span>
+                        <div class="flex items-center gap-2">
+                            <span id="quiz-score-badge" class="text-xs font-bold text-poli-navy bg-slate-100 px-3 py-1 rounded-full">
+                                Puntaje: 0 / 4
+                            </span>
+                            <button onclick="resetQuiz()" title="Reiniciar reto" class="p-1.5 rounded-lg text-slate-400 hover:text-poli-navy hover:bg-slate-100 transition cursor-pointer">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
                     </div>
                     <h3 class="font-display text-xl font-bold text-poli-navy">
-                        Checklist: "Cero Errores antes de cerrar"
+                        Reto de Comprensión: Casos Reales en Redes
                     </h3>
                     <p class="text-sm text-slate-500 mt-1">
-                        Marca cada validación antes de finalizar tu atención para asegurar que el ticket se cree sin fallos.
+                        Responde estos 4 escenarios rápidos para validar que tienes claros los criterios antes de gestionar tus conversaciones.
                     </p>
 
-                    <!-- Progress Bar -->
-                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mt-4 mb-6">
-                        <div id="checklist-progress-bar" class="bg-poli-green h-full w-0 transition-all duration-500 rounded-full"></div>
+                    <!-- Quiz Progress Bar -->
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mt-4 mb-5">
+                        <div id="quiz-progress-bar" class="bg-poli-sky h-full w-0 transition-all duration-500 rounded-full"></div>
                     </div>
 
-                    <!-- Checkboxes List -->
-                    <div class="space-y-3" id="checklist-items">
+                    <!-- Quiz Questions Container -->
+                    <div class="space-y-4" id="quiz-container">
                         <!-- Rendered via JS -->
                     </div>
                 </div>
 
-                <!-- Congratulation Banner (Hidden until 5/5) -->
-                <div id="checklist-success-banner" class="hidden mt-6 p-4 rounded-xl bg-gradient-to-r from-poli-navy to-[#184f7e] text-white animate-fade-in">
-                    <div class="flex items-start gap-3">
-                        <div class="p-2 rounded-lg bg-poli-green text-poli-navy shrink-0 mt-0.5">
-                            <i data-lucide="award" class="w-5 h-5"></i>
+                <!-- Quiz Summary Banner (Shown when all 4 are answered) -->
+                <div id="quiz-summary-banner" class="hidden mt-6 p-4 rounded-xl bg-gradient-to-r from-poli-navy to-[#184f7e] text-white animate-fade-in">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-poli-green text-poli-navy shrink-0 mt-0.5">
+                                <i data-lucide="trophy" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 id="quiz-summary-title" class="font-display font-bold text-sm sm:text-base text-poli-green">
+                                    ¡Reto completado!
+                                </h4>
+                                <p id="quiz-summary-text" class="text-xs sm:text-sm text-slate-200 mt-0.5 leading-relaxed">
+                                    Ya dominas las reglas de creación de tickets de Primer Contacto (CTR) en ATOM.
+                                </p>
+                            </div>
                         </div>
-                        <div>
-                            <h4 class="font-display font-bold text-sm sm:text-base text-poli-green">
-                                ¡Excelente gestión! Cero errores garantizados 🎉
-                            </h4>
-                            <p class="text-xs sm:text-sm text-slate-200 mt-0.5 leading-relaxed">
-                                Cumpliste con todos los estándares del Poli. Tu ticket en primer contacto quedó trazable y auditado en HubSpot.
-                            </p>
-                        </div>
+                        <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold shrink-0 transition cursor-pointer">
+                            Repetir ↺
+                        </button>
                     </div>
                 </div>
             </div>
@@ -262,7 +400,7 @@
                         Preguntas Frecuentes y Buenas Prácticas
                     </h3>
                     <p class="text-sm text-slate-500 mt-1">
-                        Resuelve dudas rápidas sobre la integración AtomChat → HubSpot y el uso del Agente de Copilot.
+                        Resuelve dudas clave sobre los registros académicos activos, limpieza de filtros y el uso del Agente de Copilot.
                     </p>
                 </div>
 
@@ -282,7 +420,7 @@
                 <span class="w-2.5 h-2.5 rounded-xs bg-poli-navy"></span>
                 <span>Politécnico Grancolombiano — Equipo de Redes Sociales</span>
             </div>
-            <p>Documento operativo interno • Gestión de Primer Nivel AtomChat & HubSpot</p>
+            <p>Documento operativo interno • Gestión de Primer Nivel ATOM & HubSpot</p>
         </div>
     </footer>
 
@@ -292,50 +430,50 @@
         const stepsData = [
             {
                 id: 1,
-                title: 'Abrir "Información del Cliente" en AtomChat',
+                title: 'Abrir "Información del Cliente" y revisar registros',
                 shortTitle: 'Información del Cliente',
-                description: 'Al ingresar a la conversación con el estudiante, ve a la barra lateral derecha y haz clic en el ícono de perfil/contacto ("Información del Cliente", el muñequito en la parte superior derecha).',
+                description: 'Cuando el estudiante escribe por WhatsApp, el bot consulta en HubSpot el estado y programa de su registro académico. Haz clic en el ícono de contacto ("Información del Cliente" en la barra derecha) para ver sus registros activos.',
                 hint: 'Haz clic en el ícono de perfil/contacto (muñequito) resaltado en la barra lateral derecha.',
-                badge: 'Paso 1 • Panel Lateral'
+                badge: 'Paso 1 • Consulta del Bot'
             },
             {
                 id: 2,
-                title: 'Seleccionar "Título relacionamiento poli"',
-                shortTitle: 'Título relacionamiento poli',
-                description: 'Desplázate en el panel derecho de "Información del cliente" hasta el campo "Título relacionamiento poli". Usa su barra de búsqueda para ubicar el título exacto según la Matriz de Tipificación. Tip visual: Si pasas el cursor (hover) sobre una opción larga, verás un tooltip con el nombre completo.',
-                hint: 'Prueba escribir en el buscador o pasa el cursor sobre las opciones para ver el tooltip completo.',
-                badge: 'Paso 2 • Matriz de Tipificación'
+                title: 'Limpiar filtro previo ("Limpiar selección") y elegir Título',
+                shortTitle: 'Limpiar selección y Título',
+                description: '¡Paso crítico! Si el estudiante ya escribió antes, "Titulo relacionamiento poli" puede traer una solicitud anterior. Haz clic en el campo, pulsa "Limpiar selección" y luego busca y elige el título actual según la matriz (pasa el cursor para ver el tooltip completo).',
+                hint: 'Haz clic en "Limpiar selección" dentro del desplegable y selecciona el título actual.',
+                badge: 'Paso 2 • Limpiar Filtro'
             },
             {
                 id: 3,
-                title: 'Validar "Programa en ticket"',
-                shortTitle: 'Programa en ticket',
-                description: 'Verifica que aparezca diligenciado el programa académico del estudiante (ej. "Programa en registro académico 1" / "Programa en ticket"). Si aparece "Sin valor" o vacío, debes seleccionarlo/diligenciarlo manualmente.',
-                hint: 'Haz clic en el campo "Programa en ticket" resaltado para asignar el programa académico.',
-                badge: 'Paso 3 • Datos Académicos'
+                title: 'Regla de Registros Activos: 1 vs. 2 Registros',
+                shortTitle: '1 vs. 2 Registros Activos',
+                description: '• Si tiene 1 registro activo: NO llenes "Programa en ticket" (déjalo vacío, se asocia solo). • Si tiene 2 registros activos (ej. Psicología y Administración): ESCRIBE manualmente el programa consultado en "Programa en ticket" (texto libre, no desplegable).',
+                hint: 'Cambia entre "1 Registro Activo" y "2 Registros Activos" arriba del simulador para probar la regla.',
+                badge: 'Paso 3 • Lógica Académica'
             },
             {
                 id: 4,
-                title: 'Generar "Descripción del ticket" con Copilot',
+                title: 'Completar "Descripción del ticket" con Copilot',
                 shortTitle: 'Descripción con Copilot',
-                description: 'Copia toda la conversación con el estudiante y pégala en nuestro Agente de Copilot. Toma la descripción y el resultado estructurado que te arroja el agente y pégalo en el campo "Descripción del ticket" (parte inferior del panel derecho).',
-                hint: 'Haz clic en el botón "Pegar resumen de Copilot" dentro del campo resaltado para simular el diligenciamiento.',
+                description: 'Copia toda la conversación con el estudiante y pégala en nuestro Agente de Copilot. Toma la descripción y el resultado estructurado que te arroja y pégalo en el campo "Descripción del ticket".',
+                hint: 'Haz clic en "Pegar de Copilot" dentro del campo resaltado para simular el diligenciamiento.',
                 badge: 'Paso 4 • IA Copilot'
             },
             {
                 id: 5,
-                title: 'Tipificar en la "T" como Fin Positivo',
+                title: 'Tipificar en la "T" → Fin positivo → CTR',
                 shortTitle: 'Tipificar "T" → CTR',
-                description: 'Una vez brindada la información al estudiante y diligenciados los campos anteriores, ve a la barra superior derecha y haz clic en el ícono "T" (Tipificar conversación). En la ventana modal, entra a la pestaña "Fin positivo" y selecciona la primera opción: "CTR - Creación Ticket PRIMER CONTACTO".',
-                hint: 'Haz clic en el ícono "T" superior derecho o selecciona "CTR Creación Ticket PRIMER CONTACTO" en el modal.',
-                badge: 'Paso 5 • Cierre AtomChat'
+                description: 'Recuerda: solo Primer Contacto (las derivaciones van directo en HubSpot). Haz clic en la "T" superior derecha, entra a "Fin positivo" y elige la primera opción: "CTR - Creación Ticket PRIMER CONTACTO".',
+                hint: 'Selecciona "CTR Creación Ticket PRIMER CONTACTO" en el modal de tipificación.',
+                badge: 'Paso 5 • Solo Primer Contacto'
             },
             {
                 id: 6,
                 title: 'Auditoría obligatoria en HubSpot',
                 shortTitle: 'Auditoría en HubSpot',
-                description: '¡Paso crítico! Ingresa inmediatamente a HubSpot y verifica en el perfil del estudiante que el ticket haya quedado creado correctamente y que la nota/descripción generada con Copilot esté visible.',
-                hint: 'Revisa la vista previa del perfil en HubSpot confirmando ticket activo y nota estructurada.',
+                description: '¡Verificación final! Ingresa a HubSpot y cerciórate de que el ticket haya quedado creado, asociado al registro académico correcto y con la nota/descripción generada por Copilot.',
+                hint: 'Revisa la ficha en HubSpot confirmando ticket asociado al registro correcto y nota de Copilot.',
                 badge: 'Paso 6 • Verificación Crítica'
             }
         ];
@@ -350,60 +488,113 @@
             "Descuento Convenio Policía Nacional / Fuerzas Militares"
         ];
 
-        const checklistData = [
+        const quizData = [
             {
-                id: 'chk1',
-                title: 'Título relacionamiento poli seleccionado según la Matriz',
-                detail: 'Confirmé que el título corresponde exactamente al motivo de contacto del estudiante.'
+                id: 'q1',
+                tag: 'Caso 1 • Dos Registros Activos',
+                question: 'Un estudiante escribe consultando su matrícula de Psicología. Al abrir "Información del cliente" ves: Registro 1: Activo (Psicología) y Registro 2: Activo (Administración de Empresas). ¿Qué debes hacer en el campo "Programa en ticket"?',
+                options: [
+                    {
+                        text: 'Dejarlo vacío porque el sistema lo asocia automáticamente.',
+                        correct: false,
+                        feedback: 'Incorrecto. Cuando hay DOS registros activos, el sistema no sabe a cuál programa asociarlo; debes escribirlo manualmente.'
+                    },
+                    {
+                        text: 'Escribir manualmente "Psicología" en el campo de texto libre.',
+                        correct: true,
+                        feedback: '¡Exacto! Al tener 2 registros activos, escribes manualmente el programa consultado tomando como referencia lo visible en la conversación.'
+                    },
+                    {
+                        text: 'Seleccionar "Psicología" en una lista desplegable.',
+                        correct: false,
+                        feedback: 'Recuerda que "Programa en ticket" no es desplegable; es un campo de texto libre.'
+                    }
+                ]
             },
             {
-                id: 'chk2',
-                title: 'Programa académico diligenciado (no está "Sin valor")',
-                detail: 'Verifiqué el programa en registro académico y en el campo "Programa en ticket".'
+                id: 'q2',
+                tag: 'Caso 2 • Un Registro Activo',
+                question: 'Atiendes un caso de Primer Contacto (CTR) de un estudiante que tiene UN solo registro académico activo (Ingeniería Industrial). ¿Cómo diligencias "Programa en ticket"?',
+                options: [
+                    {
+                        text: 'NO se llena (se deja vacío); el ticket se asocia solo al registro activo.',
+                        correct: true,
+                        feedback: '¡Correcto! Con 1 registro activo no debes llenar "Programa en ticket", ya que se asocia automáticamente.'
+                    },
+                    {
+                        text: 'Es obligatorio escribir el nombre del programa en mayúsculas.',
+                        correct: false,
+                        feedback: 'No es necesario. Solo se diligencia manualmente cuando el estudiante tiene DOS registros académicos activos.'
+                    }
+                ]
             },
             {
-                id: 'chk3',
-                title: 'Descripción estructurada generada con el Agente de Copilot',
-                detail: 'Copié el chat completo en Copilot y pegué la descripción y resultado en "Descripción del ticket".'
+                id: 'q3',
+                tag: 'Caso 3 • Estudiante Recurrente',
+                question: 'Un estudiante que ya había escrito la semana pasada vuelve a contactarnos por otro tema. Al abrir su ficha, notas que "Titulo relacionamiento poli" ya tiene un título cargado de antes. ¿Cuál es el primer paso obligatorio?',
+                options: [
+                    {
+                        text: 'Dejar ese título para conservar el historial de su contacto anterior.',
+                        correct: false,
+                        feedback: '¡Cuidado! Si no lo limpias, el nuevo ticket se creará en HubSpot con el título equivocado.'
+                    },
+                    {
+                        text: 'Hacer clic en el campo, pulsar "Limpiar selección" y elegir el título actual.',
+                        correct: true,
+                        feedback: '¡Muy bien! Siempre debes hacer clic en "Limpiar selección" antes de buscar y elegir el título de la nueva consulta.'
+                    }
+                ]
             },
             {
-                id: 'chk4',
-                title: 'Tipificado en "T" → Fin positivo → CTR Creación Ticket PRIMER CONTACTO',
-                detail: 'Seleccioné la tipificación correcta únicamente después de completar todos los campos previos.'
-            },
-            {
-                id: 'chk5',
-                title: 'Auditoría realizada directamente en HubSpot',
-                detail: 'Validé en el contacto de HubSpot que existe el ticket y la nota con el resumen.'
+                id: 'q4',
+                tag: 'Caso 4 • Alcance de ATOM vs. HubSpot',
+                question: 'Después de revisar la solicitud del estudiante, identificas que el caso requiere escalamiento (DERIVACIÓN) a otra área. ¿Cómo gestionas el ticket?',
+                options: [
+                    {
+                        text: 'Diligencio los datos en ATOM y tipifico con el código de derivación.',
+                        correct: false,
+                        feedback: 'Incorrecto. La creación de tickets desde ATOM aplica EXCLUSIVAMENTE para Primer Contacto (CTR).'
+                    },
+                    {
+                        text: 'Creo el ticket directamente en HubSpot como siempre, sin crearlo por ATOM.',
+                        correct: true,
+                        feedback: '¡Excelente! Solo Primer Contacto (CTR) se crea desde ATOM; las derivaciones van directo en HubSpot.'
+                    }
+                ]
             }
         ];
 
         const faqData = [
             {
-                question: '¿Qué pasa si no diligencio el título antes de dar clic en CTR?',
-                answer: 'Si tipificas como "CTR - Creación Ticket PRIMER CONTACTO" sin haber guardado previamente el "Título relacionamiento poli", el programa y la descripción, la integración hacia HubSpot puede fallar o crear un ticket incompleto sin tipificación válida, generando reprocesos y afectando los indicadores de calidad.'
+                question: '¿Por qué "Programa en ticket" es un campo de texto libre y no un desplegable?',
+                answer: 'Porque cada estudiante tiene combinaciones de programas distintos y el sistema no puede generar listas desplegables personalizadas para cada caso. Por eso, cuando el estudiante tiene DOS registros académicos activos, debes escribir manualmente el nombre del programa tomando como referencia exacta lo que muestra el bot en "Programa en registro académico 1" o "2".'
             },
             {
-                question: '¿Por qué es obligatorio usar el Agente de Copilot?',
-                answer: 'El Agente de Copilot estandariza la redacción, extrae los datos clave de la conversación y estructura tanto el motivo como la solución brindada al estudiante. Esto asegura que cualquier área o auditor en HubSpot entienda el caso en segundos sin tener que leer todo el historial del chat.'
+                question: '¿Qué pasa si olvido hacer clic en "Limpiar selección" antes de crear un ticket nuevo?',
+                answer: 'Si el estudiante ya se había comunicado anteriormente por WhatsApp, ATOM conserva el valor anterior en "Titulo relacionamiento poli". Si no pulsas "Limpiar selección", el ticket nuevo se creará en HubSpot con un título viejo que no corresponde a la consulta actual.'
             },
             {
-                question: '¿Qué hago si el programa sale "Sin valor"?',
-                answer: 'Cuando AtomChat no cruza automáticamente el programa académico del estudiante (mostrando "Sin valor" en Programa en registro académico 1 o Programa en ticket), debes consultar el programa que menciona el estudiante en el chat (ej. Psicología) y seleccionarlo manualmente en el campo "Programa en ticket" antes de tipificar.'
+                question: '¿Qué hago si no me aparece el estado ni el programa académico en la conversación?',
+                answer: 'Es una situación temporal en conversaciones que fueron asignadas antes de que existiera esta funcionalidad del bot. Tienes dos opciones: (1) Crear el ticket siguiendo el procedimiento habitual como si tuviera un solo registro activo, o (2) Validar primero el contacto en HubSpot si necesitas confirmar sus registros académicos.'
+            },
+            {
+                question: '¿Puedo crear tickets de Derivación desde ATOM usando este mismo flujo?',
+                answer: 'No. Este flujo en ATOM aplica exclusivamente para Primer Contacto (CTR). Si la solicitud del estudiante requiere escalamiento o derivación a otra área, debes crear el ticket directamente en HubSpot como se hace habitualmente.'
             }
         ];
 
         // --- APPLICATION STATE ---
         let state = {
             currentStep: 1,
-            selectedTitulo: 'Descuento Convenio Policía Nacional / Fuerzas Militares',
+            scenario: 'two', // 'one' (1 activo), 'two' (2 activos), 'none' (sin datos temporal)
+            previousFilterCleared: false,
+            selectedTitulo: 'Contenidos programáticos (Consulta anterior)',
             tituloSearchQuery: '',
-            selectedPrograma: 'Sin valor',
+            manualProgramaText: '',
             copilotDescription: '',
             modalTOpen: false,
-            modalTab: 'Fin positivo',
             ctrSelected: false,
-            checkedItems: {}
+            quizAnswers: {}
         };
 
         // --- TOAST HELPER (Replaces alert) ---
@@ -427,47 +618,58 @@
                 toast.style.transform = 'translateY(6px)';
                 toast.style.transition = 'all 0.25s ease';
                 setTimeout(() => toast.remove(), 260);
-            }, 3200);
+            }, 3400);
         }
 
-        // --- CLIPBOARD COPY FOR TEAMS ---
-        function copyTeamsSummary() {
-            const summaryText = `📢 *Equipo de Redes Sociales — Nuevo Flujo Primer Contacto (AtomChat → HubSpot)*\n\nHola equipo 👋 Ya está disponible la guía interactiva para gestionar y tipificar solicitudes de primer nivel directamente desde AtomChat:\n\n1️⃣ Abrir *Información del Cliente* (ícono de contacto derecha).\n2️⃣ Seleccionar *Título relacionamiento poli* según la Matriz.\n3️⃣ Validar o diligenciar *Programa en ticket* (que no quede "Sin valor").\n4️⃣ Generar resumen con el *Agente de Copilot* y pegarlo en *Descripción del ticket*.\n5️⃣ Tipificar en la *T* → *Fin positivo* → *CTR - Creación Ticket PRIMER CONTACTO*.\n6️⃣ *Auditoría obligatoria en HubSpot:* verificar ticket y nota creada.\n\n¡Cero reprocesos y trazabilidad al 100%! 💙💛`;
-            
-            const textarea = document.createElement('textarea');
-            textarea.value = summaryText;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                showToast('¡Resumen ejecutivo copiado! Listo para pegar en Microsoft Teams.');
-            } catch (err) {
-                showToast('No se pudo copiar automáticamente.', 'warning');
+        // --- SCENARIO SWITCHER ---
+        function setScenario(scen) {
+            state.scenario = scen;
+            if (scen === 'one') {
+                state.manualProgramaText = '';
+                showToast('Escenario: 1 Registro Activo (No llenar Programa en ticket).', 'info');
+            } else if (scen === 'two') {
+                showToast('Escenario: 2 Registros Activos (Escribir programa manualmente).', 'info');
+            } else {
+                state.manualProgramaText = '';
+                showToast('Escenario: Sin datos visibles (Procedimiento habitual o validar HubSpot).', 'info');
             }
-            document.body.removeChild(textarea);
+            updateScenarioButtons();
+            renderSimulator();
+            lucide.createIcons();
+        }
+
+        function updateScenarioButtons() {
+            ['one', 'two', 'none'].forEach(key => {
+                const btn = document.getElementById(`scen-btn-${key}`);
+                if (!btn) return;
+                if (state.scenario === key) {
+                    btn.className = 'px-3 py-2 rounded-xl border border-poli-navy bg-poli-navy text-white text-left transition cursor-pointer shadow-xs';
+                } else {
+                    btn.className = 'px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 text-slate-700 text-left transition cursor-pointer';
+                }
+            });
         }
 
         // --- STEPPER NAVIGATION ---
         function setStep(stepNumber) {
             state.currentStep = stepNumber;
-            // Sync simulator sub-states naturally with the step selected
             if (stepNumber === 5) {
                 state.modalTOpen = true;
-                state.modalTab = 'Fin positivo';
             } else {
                 state.modalTOpen = false;
             }
 
-            if (stepNumber >= 4 && !state.copilotDescription) {
-                // Keep empty on step 4 so user can click to populate, or auto-populate on step 5+
-                if (stepNumber > 4) {
-                    state.copilotDescription = "SOLICITUD: Estudiante solicita información sobre aplicación de descuento por convenio Policía Nacional (madre activa) y fechas límite de pago para 3er semestre de Psicología.\nGESTIÓN: Se informa requisito de certificado laboral/activo no mayor a 30 días y calendario vigente.";
-                }
+            if (stepNumber >= 3 && !state.previousFilterCleared) {
+                state.previousFilterCleared = true;
+                state.selectedTitulo = 'Descuento Convenio Policía Nacional / Fuerzas Militares';
             }
-            if (stepNumber >= 4 && state.selectedPrograma === 'Sin valor') {
-                state.selectedPrograma = 'Psicología - Virtual';
+
+            if (stepNumber >= 4 && state.scenario === 'two' && !state.manualProgramaText) {
+                state.manualProgramaText = 'Psicología';
+            }
+
+            if (stepNumber > 4 && !state.copilotDescription) {
+                state.copilotDescription = "MOTIVO: Estudiante consulta descuento convenio Policía Nacional (madre activa) y plazo máximo de pago para 3er semestre de Psicología.\nGESTIÓN: Se informa requisito de certificado de activo no mayor a 30 días para aplicar el beneficio y calendario vigente.";
             }
 
             renderStepper();
@@ -501,7 +703,6 @@
                              : 'bg-white/70 hover:bg-white border-slate-200/80 hover:border-slate-300'
                          }">
                         <div class="flex items-start gap-3.5">
-                            <!-- Step Number Indicator -->
                             <div class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold text-sm shrink-0 transition-colors ${
                                 isActive 
                                 ? 'bg-poli-navy text-white shadow-xs' 
@@ -533,7 +734,6 @@
                 `;
             }).join('');
 
-            // Update bottom nav buttons & hint
             const activeStepObj = stepsData.find(s => s.id === state.currentStep);
             document.getElementById('sim-hint-text').innerHTML = activeStepObj.hint;
             document.getElementById('btn-prev-step').disabled = state.currentStep === 1;
@@ -553,6 +753,15 @@
             if (state.currentStep === 1) setStep(2);
         }
 
+        function simClearSelection() {
+            state.previousFilterCleared = true;
+            state.selectedTitulo = '';
+            state.tituloSearchQuery = '';
+            showToast('¡Filtro anterior limpiado! Ahora selecciona el título actual.');
+            renderSimulator();
+            lucide.createIcons();
+        }
+
         function simSearchTitulo(val) {
             state.tituloSearchQuery = val;
             renderSimulator();
@@ -565,6 +774,7 @@
         }
 
         function simSelectTitulo(titulo) {
+            state.previousFilterCleared = true;
             state.selectedTitulo = titulo;
             showToast(`Título seleccionado: "${titulo}"`);
             if (state.currentStep === 2) {
@@ -575,19 +785,19 @@
             }
         }
 
-        function simSelectPrograma(prog) {
-            state.selectedPrograma = prog;
-            showToast(`Programa actualizado a: ${prog}`);
-            if (state.currentStep === 3 && prog !== 'Sin valor') {
-                setTimeout(() => setStep(4), 450);
-            } else {
-                renderSimulator();
-                lucide.createIcons();
-            }
+        function simInputManualPrograma(val) {
+            state.manualProgramaText = val;
+        }
+
+        function simFillSuggestedPrograma() {
+            state.manualProgramaText = 'Psicología';
+            showToast('Programa "Psicología" diligenciado manualmente.');
+            renderSimulator();
+            lucide.createIcons();
         }
 
         function simPasteCopilot() {
-            state.copilotDescription = "MOTIVO: Estudiante consulta descuento convenio Policía Nacional (madre activa) y plazo máximo de pago para 3er semestre de Psicología.\nRESPUESTA: Se solicita certificado de activo no mayor a 30 días para tramitar el beneficio y se comparten fechas de calendario académico.";
+            state.copilotDescription = "MOTIVO: Estudiante consulta descuento convenio Policía Nacional (madre activa) y plazo máximo de pago para 3er semestre de Psicología.\nGESTIÓN: Se informa requisito de certificado de activo no mayor a 30 días para aplicar el beneficio y fechas límite de matrícula.";
             showToast('Descripción estructurada del Agente de Copilot pegada.');
             renderSimulator();
             lucide.createIcons();
@@ -616,12 +826,42 @@
             const windowTitle = document.getElementById('sim-window-title');
             const step = state.currentStep;
 
+            // Academic records metadata by scenario
+            const academicMeta = {
+                one: {
+                    prog1: 'Psicología',
+                    estado1: 'Activo',
+                    prog2: 'Sin valor',
+                    estado2: 'Sin valor',
+                    badgeText: '1 Registro Activo Detectado',
+                    badgeClass: 'bg-emerald-100 text-emerald-800',
+                    hubspotProg: 'Psicología (Asociado automáticamente)'
+                },
+                two: {
+                    prog1: 'Psicología',
+                    estado1: 'Activo',
+                    prog2: 'Administración de Empresas',
+                    estado2: 'Activo',
+                    badgeText: '2 Registros Activos Detectados',
+                    badgeClass: 'bg-sky-100 text-poli-navy',
+                    hubspotProg: state.manualProgramaText ? `${state.manualProgramaText} (Ingresado manualmente)` : 'Psicología (Ingresado manualmente)'
+                },
+                none: {
+                    prog1: 'Sin valor',
+                    estado1: 'Sin valor',
+                    prog2: 'Sin valor',
+                    estado2: 'Sin valor',
+                    badgeText: 'Sin datos previos (Chat anterior)',
+                    badgeClass: 'bg-amber-100 text-amber-800',
+                    hubspotProg: 'Asociado según flujo habitual / validado en HubSpot'
+                }
+            }[state.scenario];
+
             // STEP 6: HUBSPOT AUDIT VIEW
             if (step === 6) {
                 windowTitle.textContent = 'HubSpot CRM — Ficha de Contacto & Auditoría de Ticket';
                 viewport.innerHTML = `
-                    <div class="p-4 sm:p-6 bg-slate-50 min-h-[530px] flex flex-col justify-between animate-fade-in">
-                        <!-- HubSpot Top Mock Header -->
+                    <div class="p-4 sm:p-6 bg-slate-50 min-h-[550px] flex flex-col justify-between animate-fade-in">
                         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
                             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
                                 <div class="flex items-center gap-3">
@@ -637,8 +877,8 @@
                                     </div>
                                 </div>
                                 <div class="text-right">
-                                    <span class="text-[11px] font-semibold text-slate-400 block">Canal de origen</span>
-                                    <span class="text-xs font-bold text-poli-navy">AtomChat • WhatsApp Servicio</span>
+                                    <span class="text-[11px] font-semibold text-slate-400 block">Escenario aplicado</span>
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-bold ${academicMeta.badgeClass}">${academicMeta.badgeText}</span>
                                 </div>
                             </div>
 
@@ -649,14 +889,14 @@
                                     <div class="flex items-center justify-between mb-2">
                                         <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
                                             <i data-lucide="ticket" class="w-4 h-4 text-emerald-600"></i>
-                                            Ticket Creado (Primer Contacto)
+                                            Ticket Primer Contacto (CTR)
                                         </span>
                                         <span class="text-[11px] font-mono bg-white px-2 py-0.5 rounded border border-emerald-200 text-emerald-700">#TCK-84920</span>
                                     </div>
                                     <div class="space-y-1.5 text-xs text-slate-700">
-                                        <p><span class="text-slate-500">Título:</span> <strong>${state.selectedTitulo}</strong></p>
-                                        <p><span class="text-slate-500">Programa:</span> <strong>${state.selectedPrograma === 'Sin valor' ? 'Psicología - Virtual' : state.selectedPrograma}</strong></p>
-                                        <p><span class="text-slate-500">Estado:</span> <span class="text-emerald-700 font-semibold">Cerrado en Primer Contacto (CTR)</span></p>
+                                        <p><span class="text-slate-500">Título:</span> <strong>${state.selectedTitulo || 'Descuento Convenio Policía Nacional'}</strong></p>
+                                        <p><span class="text-slate-500">Registro asociado:</span> <strong>${academicMeta.hubspotProg}</strong></p>
+                                        <p><span class="text-slate-500">Tipo:</span> <span class="text-emerald-700 font-semibold">Primer Contacto (CTR)</span></p>
                                     </div>
                                 </div>
 
@@ -670,7 +910,7 @@
                                         <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-poli-sky/20 text-poli-navy">Verificado</span>
                                     </div>
                                     <p class="text-[11px] text-slate-700 bg-white/90 p-2.5 rounded-lg border border-sky-100 leading-relaxed">
-                                        ${state.copilotDescription || "MOTIVO: Estudiante consulta descuento convenio Policía Nacional (madre activa) y plazo máximo de pago para 3er semestre de Psicología.\nRESPUESTA: Se solicita certificado de activo no mayor a 30 días para tramitar el beneficio."}
+                                        ${state.copilotDescription || "MOTIVO: Estudiante consulta descuento convenio Policía Nacional (madre activa) y plazo máximo de pago para 3er semestre de Psicología.\nGESTIÓN: Se informa requisito de certificado de activo no mayor a 30 días."}
                                     </p>
                                 </div>
                             </div>
@@ -680,7 +920,7 @@
                         <div class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
                             <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
                             <div class="text-xs text-amber-900">
-                                <strong>Regla de Oro de Auditoría:</strong> Nunca des por cerrada tu gestión sin refrescar la ficha del estudiante en HubSpot y confirmar visualmente ambas tarjetas (Ticket + Nota).
+                                <strong>Auditoría Obligatoria:</strong> Confirma siempre en HubSpot que el ticket quedó asociado al registro académico correcto y con la nota de Copilot. Recuerda: si hubiese requerido <strong>Derivación</strong>, el ticket se creaba directamente aquí en HubSpot.
                             </div>
                         </div>
                     </div>
@@ -689,14 +929,14 @@
             }
 
             // STEPS 1 TO 5: ATOMCHAT INTERFACE MOCKUP
-            windowTitle.textContent = 'AtomChat — Conversación Activa (Primer Contacto)';
+            windowTitle.textContent = 'ATOM — Conversación Activa (Solo Primer Contacto)';
             
             const filteredTitulos = titulosMatriz.filter(t => 
                 t.toLowerCase().includes(state.tituloSearchQuery.toLowerCase())
             );
 
             viewport.innerHTML = `
-                <div class="flex flex-col h-[530px] relative text-xs">
+                <div class="flex flex-col h-[550px] relative text-xs">
                     <!-- AtomChat Top Conversation Header -->
                     <div class="bg-white border-b border-slate-200 px-3.5 py-2.5 flex items-center justify-between shrink-0">
                         <div>
@@ -704,17 +944,13 @@
                             <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-2">
                                 <span>Teléfono <strong>+57 322 8546967</strong></span>
                                 <span>•</span>
-                                <span>Grupo <strong>Servicio</strong></span>
-                                <span class="hidden sm:inline">• Agente <strong>Valentina Cuellar</strong></span>
+                                <span class="px-1.5 py-0.2 rounded font-semibold ${academicMeta.badgeClass}">${academicMeta.badgeText}</span>
                             </div>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-200 text-slate-600 text-[11px]">
-                                <i data-lucide="list-filter" class="w-3 h-3"></i> Etapa del cliente
-                            </span>
                             <!-- T Button (Tipificar) -->
                             <button onclick="simToggleModalT(true)" 
-                                    title="Tipificar conversación"
+                                    title="Tipificar conversación (Solo Primer Contacto)"
                                     class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-serif font-bold text-base text-slate-800 flex items-center justify-center cursor-pointer transition ${step === 5 && !state.modalTOpen ? 'highlight-target' : ''}">
                                 T
                             </button>
@@ -727,34 +963,26 @@
                     <!-- AtomChat Main Split Body -->
                     <div class="flex flex-1 min-h-0 overflow-hidden">
                         
-                        <!-- Left Chat Area (Hidden on very small screens when panel is active, visible on sm+) -->
-                        <div class="${step === 1 ? 'flex-1' : 'hidden sm:flex sm:w-[46%]'} wa-bg p-3 flex-col justify-between border-r border-slate-200 overflow-y-auto atom-scroll">
+                        <!-- Left Chat Area -->
+                        <div class="${step === 1 ? 'flex-1' : 'hidden sm:flex sm:w-[44%]'} wa-bg p-3 flex-col justify-between border-r border-slate-200 overflow-y-auto atom-scroll">
                             <div class="space-y-2.5">
-                                <div class="bg-white rounded-lg p-2.5 shadow-2xs max-w-[88%]">
+                                <div class="bg-white rounded-lg p-2.5 shadow-2xs max-w-[90%]">
                                     <div class="text-[10px] font-bold text-slate-500 mb-0.5">MARIA PAULA MONTEJO</div>
                                     <p class="text-slate-800 text-[11px] leading-snug">Me podrías ayudar con el descuento de la policía en el recibo y cuando hay plazo máximo porfa</p>
-                                    <p class="text-slate-800 text-[11px] mt-1">En la matrícula de tercer semestre de psicología</p>
+                                    <p class="text-slate-800 text-[11px] mt-1">En la matrícula de tercer semestre de <strong>psicología</strong></p>
                                     <div class="text-[9px] text-slate-400 text-right mt-1">02:12 pm</div>
                                 </div>
 
-                                <div class="bg-[#dcf8c6] rounded-lg p-2.5 shadow-2xs max-w-[88%] ml-auto">
+                                <div class="bg-[#dcf8c6] rounded-lg p-2.5 shadow-2xs max-w-[90%] ml-auto">
                                     <div class="text-[10px] font-bold text-emerald-800 text-right mb-0.5">Valentina Cuellar Polania</div>
-                                    <p class="text-slate-800 text-[11px] leading-snug">Claro, Paula, en este caso me compartes el certificado de que está activo, no mayor a 30 días para solicitar la aplicación del beneficio. Quedo atenta.</p>
+                                    <p class="text-slate-800 text-[11px] leading-snug">Claro, Paula, me compartes el certificado de que está activo, no mayor a 30 días para solicitar la aplicación del beneficio. Quedo atenta.</p>
                                     <div class="text-[9px] text-slate-500 text-right mt-1">02:20 pm ✓✓</div>
                                 </div>
 
                                 <div class="flex justify-center my-1">
-                                    <span class="bg-white/90 border border-amber-300 text-amber-800 px-2.5 py-0.5 rounded-full text-[10px] font-medium">
-                                        T tipificado como <strong>CTDO - CONTACTADO</strong>
+                                    <span class="bg-white/95 border border-poli-sky/40 text-poli-navy px-2.5 py-1 rounded-lg text-[10px] font-medium shadow-2xs text-center">
+                                        🤖 Bot HubSpot: <strong>${academicMeta.badgeText}</strong>
                                     </span>
-                                </div>
-
-                                <div class="bg-white rounded-lg p-2.5 shadow-2xs max-w-[85%]">
-                                    <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded border border-slate-200 mb-1">
-                                        <i data-lucide="file-check" class="w-4 h-4 text-poli-navy shrink-0"></i>
-                                        <span class="text-[10px] font-medium text-slate-700 truncate">Certificado_Policia_Activo.pdf</span>
-                                    </div>
-                                    <p class="text-slate-800 text-[11px]">Mta es este. Es mi mamá la que trabaja ahí</p>
                                 </div>
                             </div>
 
@@ -770,30 +998,37 @@
                         <div class="flex-1 bg-white p-3.5 overflow-y-auto atom-scroll space-y-3 animate-fade-in">
                             <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
                                 <span class="font-bold text-slate-800 text-xs">Información del cliente</span>
-                                <span class="text-[10px] text-slate-400">HubSpot Sync</span>
+                                <span class="text-[10px] font-semibold text-poli-sky">Consulta Bot HubSpot</span>
                             </div>
 
-                            <!-- Basic Read-Only Info -->
-                            <div class="grid grid-cols-2 gap-2 text-[11px] bg-slate-50 p-2 rounded-lg border border-slate-100">
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Correo</span>
-                                    <span class="text-slate-700 font-medium truncate block">paulamontejo...12@gmail.com</span>
-                                </div>
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">Número de documento</span>
-                                    <span class="text-slate-700 font-medium">1028785029</span>
-                                </div>
-                            </div>
-
-                            <!-- STEP 2 TARGET: Título relacionamiento poli -->
+                            <!-- STEP 2 TARGET: Titulo relacionamiento poli + Limpiar selección -->
                             <div class="${step === 2 ? 'highlight-target p-2 bg-rose-50/30' : ''} transition-all">
-                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">
-                                    Título relacionamiento poli <span class="text-rose-500">*</span>
-                                </label>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="text-[11px] font-semibold text-slate-600">
+                                        Titulo relacionamiento poli <span class="text-rose-500">*</span>
+                                    </label>
+                                    ${!state.previousFilterCleared ? `
+                                        <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded">Filtro previo cargado</span>
+                                    ` : `
+                                        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded">Filtro limpio ✓</span>
+                                    `}
+                                </div>
                                 
                                 ${step === 2 ? `
-                                    <!-- Interactive Searchable Dropdown with Hover Tooltips -->
+                                    <!-- Interactive Searchable Dropdown with "Limpiar selección" -->
                                     <div class="border border-slate-300 rounded-lg bg-white shadow-sm overflow-hidden">
+                                        <!-- Limpiar selección button bar -->
+                                        <div class="flex items-center justify-between px-2.5 py-1.5 bg-amber-50/90 border-b border-amber-200">
+                                            <span class="text-[10px] text-amber-900 font-medium truncate max-w-[170px]">
+                                                ${state.selectedTitulo ? `Actual: ${state.selectedTitulo}` : 'Sin título seleccionado'}
+                                            </span>
+                                            <button onclick="simClearSelection()" 
+                                                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-700 text-white font-bold text-[10px] transition cursor-pointer shrink-0">
+                                                <i data-lucide="eraser" class="w-3 h-3"></i>
+                                                Limpiar selección
+                                            </button>
+                                        </div>
+
                                         <div class="flex items-center gap-1.5 px-2.5 py-1.5 border-b border-slate-200 bg-slate-50">
                                             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400"></i>
                                             <input id="sim-titulo-search" 
@@ -803,7 +1038,7 @@
                                                    placeholder="Buscar en matriz (ej. Policía, Inglés)..." 
                                                    class="w-full text-[11px] bg-transparent focus:outline-none text-slate-800">
                                         </div>
-                                        <div class="max-h-32 overflow-y-auto atom-scroll divide-y divide-slate-100">
+                                        <div class="max-h-28 overflow-y-auto atom-scroll divide-y divide-slate-100">
                                             ${filteredTitulos.map(t => `
                                                 <div onclick="simSelectTitulo('${t}')" 
                                                      title="${t}"
@@ -812,7 +1047,6 @@
                                                         ${state.selectedTitulo === t ? '✓' : ''}
                                                     </span>
                                                     <span class="truncate">${t}</span>
-                                                    <!-- Floating Visual Tooltip on Hover -->
                                                     <div class="hidden group-hover:block fixed sm:absolute right-2 -top-8 z-30 bg-slate-800 text-white text-[10px] px-2.5 py-1 rounded shadow-lg max-w-[230px] whitespace-normal pointer-events-none">
                                                         ${t}
                                                     </div>
@@ -822,30 +1056,65 @@
                                     </div>
                                 ` : `
                                     <div onclick="setStep(2)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 font-medium text-[11px] flex items-center justify-between cursor-pointer hover:border-poli-sky">
-                                        <span class="truncate">${state.selectedTitulo}</span>
+                                        <span class="truncate">${state.selectedTitulo || 'Seleccionar título...'}</span>
                                         <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
                                     </div>
                                 `}
                             </div>
 
-                            <!-- STEP 3 TARGET: Programa en ticket -->
+                            <!-- Academic Records Read-Only Fields (From Bot) -->
+                            <div class="grid grid-cols-2 gap-2 text-[10px] bg-slate-50 p-2 rounded-lg border border-slate-200/80">
+                                <div>
+                                    <span class="text-slate-400 block">Programa en registro académico 1</span>
+                                    <span class="font-bold ${academicMeta.prog1 === 'Sin valor' ? 'text-slate-400' : 'text-poli-navy'}">${academicMeta.prog1}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block">Estado registro académico</span>
+                                    <span class="font-bold ${academicMeta.estado1 === 'Activo' ? 'text-emerald-700' : 'text-slate-400'}">${academicMeta.estado1}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block">Programa en registro académico 2</span>
+                                    <span class="font-bold ${academicMeta.prog2 === 'Sin valor' ? 'text-slate-400' : 'text-poli-navy'}">${academicMeta.prog2}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block">Estado registro académico 2</span>
+                                    <span class="font-bold ${academicMeta.estado2 === 'Activo' ? 'text-emerald-700' : 'text-slate-400'}">${academicMeta.estado2}</span>
+                                </div>
+                            </div>
+
+                            <!-- STEP 3 TARGET: Programa en ticket (Free-text conditional field) -->
                             <div class="${step === 3 ? 'highlight-target p-2 bg-rose-50/30' : ''} transition-all">
                                 <div class="flex items-center justify-between mb-1">
                                     <label class="text-[11px] font-semibold text-slate-600">
-                                        Programa en ticket <span class="text-rose-500">*</span>
+                                        Programa en ticket <span class="text-slate-400 font-normal">(Texto libre)</span>
                                     </label>
-                                    ${state.selectedPrograma === 'Sin valor' 
-                                        ? '<span class="text-[10px] font-bold text-rose-600 bg-rose-100 px-1.5 py-0.2 rounded">¡Validar!</span>' 
-                                        : '<span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded">Diligenciado ✓</span>'}
+                                    ${state.scenario === 'two' 
+                                        ? '<span class="text-[10px] font-bold text-poli-navy bg-sky-100 px-1.5 py-0.2 rounded">2 activos: ¡Escribir manual!</span>' 
+                                        : '<span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded">NO llenar (Dejar vacío)</span>'}
                                 </div>
-                                <select onchange="simSelectPrograma(this.value)" 
-                                        class="w-full px-2.5 py-1.5 rounded-lg border ${state.selectedPrograma === 'Sin valor' ? 'border-rose-300 bg-rose-50/50 text-rose-700 font-semibold' : 'border-slate-200 bg-white text-slate-800 font-medium'} text-[11px] focus:outline-none focus:border-poli-sky cursor-pointer">
-                                    <option value="Sin valor" ${state.selectedPrograma === 'Sin valor' ? 'selected' : ''}>Sin valor (Seleccionar programa...)</option>
-                                    <option value="Psicología - Virtual" ${state.selectedPrograma === 'Psicología - Virtual' ? 'selected' : ''}>Psicología - Virtual</option>
-                                    <option value="Administración de Empresas" ${state.selectedPrograma === 'Administración de Empresas' ? 'selected' : ''}>Administración de Empresas</option>
-                                    <option value="Derecho - Presencial" ${state.selectedPrograma === 'Derecho - Presencial' ? 'selected' : ''}>Derecho - Presencial</option>
-                                    <option value="Ingeniería de Software" ${state.selectedPrograma === 'Ingeniería de Software' ? 'selected' : ''}>Ingeniería de Software</option>
-                                </select>
+
+                                ${state.scenario === 'two' ? `
+                                    <div class="flex gap-1.5">
+                                        <input type="text" 
+                                               value="${state.manualProgramaText}"
+                                               oninput="simInputManualPrograma(this.value)"
+                                               placeholder="Escribe el programa (ej. Psicología)..."
+                                               class="flex-1 px-2.5 py-1.5 rounded-lg border border-poli-sky bg-white text-slate-800 font-medium text-[11px] focus:outline-none">
+                                        <button onclick="simFillSuggestedPrograma()" 
+                                                class="px-2 py-1 rounded-lg bg-poli-sky/15 hover:bg-poli-sky/25 text-poli-navy font-bold text-[10px] cursor-pointer shrink-0">
+                                            Ej: Psicología
+                                        </button>
+                                    </div>
+                                    <p class="text-[10px] text-slate-500 mt-1">
+                                        Como tiene 2 programas activos, escribe manualmente cuál corresponde a esta consulta.
+                                    </p>
+                                ` : `
+                                    <input type="text" 
+                                           disabled 
+                                           value="" 
+                                           placeholder="${state.scenario === 'one' ? 'Sin valor — NO llenar (1 registro activo se asocia solo)' : 'Sin valor — Flujo habitual (no llenar)'}"
+                                           class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-100 text-slate-400 italic text-[11px] cursor-not-allowed">
+                                `}
                             </div>
 
                             <!-- STEP 4 TARGET: Descripción del ticket (Copilot) -->
@@ -861,16 +1130,15 @@
                                     </button>
                                 </div>
                                 <textarea readonly 
-                                          rows="3" 
-                                          placeholder="Sin valor — Pega aquí el resumen estructurado del Agente de Copilot..."
+                                          rows="2" 
+                                          placeholder="Sin valor — Pega aquí la descripción y resultado del Agente de Copilot..."
                                           class="w-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[10px] text-slate-700 leading-snug focus:outline-none resize-none">${state.copilotDescription}</textarea>
                             </div>
                         </div>
                         ` : ''}
 
-                        <!-- Far-Right Vertical Icon Strip (Always present in AtomChat) -->
+                        <!-- Far-Right Vertical Icon Strip -->
                         <div class="w-11 bg-slate-50 border-l border-slate-200 flex flex-col items-center py-3 gap-3 shrink-0">
-                            <!-- Profile / Contact Icon (Step 1 Target) -->
                             <button onclick="simClickProfileIcon()" 
                                     title="Información del Cliente"
                                     class="group relative w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer ${
@@ -898,15 +1166,16 @@
                     ${state.modalTOpen ? `
                     <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-[1px] z-30 flex items-center justify-center p-3 sm:p-5 animate-fade-in">
                         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
-                            <!-- Modal Header -->
                             <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-                                <h4 class="font-display font-bold text-slate-800 text-sm">Tipificar conversación</h4>
+                                <div>
+                                    <h4 class="font-display font-bold text-slate-800 text-sm">Tipificar conversación</h4>
+                                    <span class="text-[10px] text-poli-magenta font-semibold">Recuerda: Derivaciones se crean directo en HubSpot</span>
+                                </div>
                                 <button onclick="simToggleModalT(false)" class="text-slate-400 hover:text-slate-700 cursor-pointer">
                                     <i data-lucide="x" class="w-4 h-4"></i>
                                 </button>
                             </div>
 
-                            <!-- Modal Tabs -->
                             <div class="px-4 pt-2 border-b border-slate-200 flex items-center gap-4 text-[11px] font-medium">
                                 <span class="pb-2 text-slate-400">Favoritas</span>
                                 <span class="pb-2 text-slate-400">Seguimiento</span>
@@ -916,50 +1185,39 @@
                                 <span class="pb-2 text-slate-400">Fin negativo</span>
                             </div>
 
-                            <!-- Modal Options List -->
-                            <div class="p-3.5 space-y-2 bg-slate-50/50">
-                                <!-- First Option: CTR Creation Ticket PRIMER CONTACTO -->
+                            <div class="p-3 space-y-2 max-h-64 overflow-y-auto atom-scroll">
                                 <div onclick="simSelectCTR()" 
-                                     class="highlight-target bg-white border border-slate-200 hover:border-poli-navy rounded-xl p-2.5 flex items-center justify-between cursor-pointer transition ${state.ctrSelected ? 'ring-2 ring-emerald-500 bg-emerald-50/40' : ''}">
+                                     class="highlight-target p-2.5 rounded-xl border ${state.ctrSelected ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 bg-slate-50/70 hover:bg-poli-sky/10'} flex items-center justify-between cursor-pointer transition">
                                     <div class="flex items-center gap-2">
-                                        <i data-lucide="star" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <i data-lucide="star" class="w-4 h-4 ${state.ctrSelected ? 'text-amber-400 fill-amber-400' : 'text-slate-400'}"></i>
                                         <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">CTR</span>
                                         <span class="font-bold text-slate-800 text-xs">Creación Ticket PRIMER CONTACTO</span>
                                     </div>
-                                    <div class="flex items-center gap-1.5 text-[10px] text-slate-500">
-                                        <span class="px-1.5 py-0.5 rounded-full bg-slate-100">✓ 1m</span>
-                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-600 text-[10px] font-semibold">1m</span>
                                 </div>
 
-                                <!-- Other Distractor Options (Grayed out for clarity) -->
-                                <div class="opacity-55 bg-white border border-slate-100 rounded-xl p-2 flex items-center justify-between text-[11px]">
+                                <div class="p-2.5 rounded-xl border border-slate-100 text-slate-400 flex items-center justify-between opacity-65">
                                     <div class="flex items-center gap-2">
-                                        <span class="text-poli-sky font-mono text-[10px]">t086_serv</span>
-                                        <span class="text-slate-600">SERV - Acceso a Simuladores - DERIVACIÓN</span>
+                                        <i data-lucide="star" class="w-4 h-4"></i>
+                                        <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 font-mono text-[10px]">t086_serv_up_te</span>
+                                        <span class="text-xs">SERV - Acceso a Simuladores (No usar)</span>
                                     </div>
-                                    <span class="text-[10px] text-slate-400">20m</span>
-                                </div>
-                                <div class="opacity-55 bg-white border border-slate-100 rounded-xl p-2 flex items-center justify-between text-[11px]">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-poli-sky font-mono text-[10px]">t011_serv</span>
-                                        <span class="text-slate-600">SERV - Cambio de Sede - DERIVACIÓN</span>
-                                    </div>
-                                    <span class="text-[10px] text-slate-400">20m</span>
+                                    <span class="text-[10px]">20m</span>
                                 </div>
                             </div>
 
-                            <!-- Modal Footer -->
-                            <div class="px-4 py-2.5 bg-white border-t border-slate-100 flex items-center justify-between">
-                                <span class="text-[11px] text-emerald-700 font-medium">
-                                    ${state.ctrSelected ? '✓ Listo para tipificar y auditar en HubSpot' : 'Selecciona la primera opción (CTR)'}
+                            <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                                <span class="text-[11px] text-slate-500">
+                                    ${state.ctrSelected ? '✅ Seleccionado: CTR Creación Ticket PRIMER CONTACTO' : 'Haz clic en la opción CTR resaltada'}
                                 </span>
                                 <div class="flex items-center gap-2">
-                                    <button onclick="simToggleModalT(false)" class="px-3 py-1 rounded-lg border border-slate-200 text-slate-600 text-xs cursor-pointer">
+                                    <button onclick="simToggleModalT(false)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-medium cursor-pointer">
                                         Cancelar
                                     </button>
-                                    <button onclick="setStep(6)" 
-                                            class="px-3.5 py-1 rounded-lg ${state.ctrSelected ? 'bg-poli-navy text-white hover:bg-[#174d7c]' : 'bg-slate-200 text-slate-500'} text-xs font-semibold transition cursor-pointer">
-                                        Tipificar →
+                                    <button onclick="simToggleModalT(false); setStep(6); showToast('Conversación tipificada como CTR. ¡Verifica ahora en HubSpot!');" 
+                                            ${!state.ctrSelected ? 'disabled' : ''}
+                                            class="px-3.5 py-1.5 rounded-lg bg-poli-navy text-white text-xs font-semibold disabled:opacity-40 cursor-pointer">
+                                        Tipificar
                                     </button>
                                 </div>
                             </div>
@@ -970,54 +1228,101 @@
             `;
         }
 
-        // --- RENDER INTERACTIVE CHECKLIST ---
-        function toggleChecklist(id) {
-            state.checkedItems[id] = !state.checkedItems[id];
-            renderChecklist();
+        // --- RENDER INTERACTIVE COMPREHENSION QUIZ ---
+        function selectQuizOption(questionId, optionIndex) {
+            state.quizAnswers[questionId] = optionIndex;
+            renderQuiz();
             lucide.createIcons();
         }
 
-        function renderChecklist() {
-            const container = document.getElementById('checklist-items');
-            const total = checklistData.length;
-            const completedCount = Object.values(state.checkedItems).filter(Boolean).length;
-            const percentage = Math.round((completedCount / total) * 100);
+        function resetQuiz() {
+            state.quizAnswers = {};
+            renderQuiz();
+            lucide.createIcons();
+            showToast('Reto de comprensión reiniciado.', 'info');
+        }
 
-            document.getElementById('checklist-counter').textContent = `${completedCount} / ${total} completados`;
-            document.getElementById('checklist-progress-bar').style.width = `${percentage}%`;
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            const total = quizData.length;
+            let answeredCount = 0;
+            let correctCount = 0;
 
-            const successBanner = document.getElementById('checklist-success-banner');
-            if (completedCount === total) {
-                successBanner.classList.remove('hidden');
+            quizData.forEach(q => {
+                const chosenIdx = state.quizAnswers[q.id];
+                if (chosenIdx !== undefined) {
+                    answeredCount++;
+                    if (q.options[chosenIdx] && q.options[chosenIdx].correct) {
+                        correctCount++;
+                    }
+                }
+            });
+
+            document.getElementById('quiz-score-badge').textContent = `Puntaje: ${correctCount} / ${total}`;
+            document.getElementById('quiz-progress-bar').style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+            const summaryBanner = document.getElementById('quiz-summary-banner');
+            const summaryTitle = document.getElementById('quiz-summary-title');
+            const summaryText = document.getElementById('quiz-summary-text');
+
+            if (answeredCount === total) {
+                summaryBanner.classList.remove('hidden');
+                if (correctCount === total) {
+                    summaryTitle.textContent = '¡Puntaje perfecto (4/4)! Equipo 100% listo 🎉';
+                    summaryText.textContent = 'Dominas todas las reglas de ATOM y HubSpot para Primer Contacto (CTR).';
+                } else {
+                    summaryTitle.textContent = `Completado: ${correctCount} de ${total} respuestas correctas`;
+                    summaryText.textContent = 'Revisa la retroalimentación en rojo arriba o pulsa "Repetir" para reforzar los conceptos.';
+                }
             } else {
-                successBanner.classList.add('hidden');
+                summaryBanner.classList.add('hidden');
             }
 
-            container.innerHTML = checklistData.map(item => {
-                const isChecked = !!state.checkedItems[item.id];
+            container.innerHTML = quizData.map(q => {
+                const chosenIdx = state.quizAnswers[q.id];
+                const isAnswered = chosenIdx !== undefined;
+                const chosenOption = isAnswered ? q.options[chosenIdx] : null;
+
                 return `
-                    <label onclick="toggleChecklist('${item.id}')" 
-                           class="flex items-start gap-3 p-3.5 rounded-xl border transition-all cursor-pointer select-none ${
-                               isChecked 
-                               ? 'bg-poli-green/10 border-poli-green/50' 
-                               : 'bg-slate-50/70 hover:bg-slate-50 border-slate-200/80'
-                           }">
-                        <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                            isChecked 
-                            ? 'bg-poli-green border-poli-green text-poli-navy' 
-                            : 'bg-white border-slate-300'
-                        }">
-                            ${isChecked ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : ''}
+                    <div class="rounded-xl border ${isAnswered ? (chosenOption.correct ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30') : 'border-slate-200/90 bg-slate-50/50'} p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-poli-sky">${q.tag}</span>
+                            ${isAnswered ? `
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${chosenOption.correct ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                    ${chosenOption.correct ? '✓ Correcto' : '✕ Revisa este punto'}
+                                </span>
+                            ` : ''}
                         </div>
-                        <div class="text-xs sm:text-sm">
-                            <div class="font-semibold ${isChecked ? 'text-poli-navy line-through decoration-poli-navy/40' : 'text-slate-800'}">
-                                ${item.title}
+                        <p class="font-display font-bold text-xs sm:text-sm text-poli-navy leading-snug mb-3">
+                            ${q.question}
+                        </p>
+                        <div class="space-y-2">
+                            ${q.options.map((opt, idx) => {
+                                const isSelected = chosenIdx === idx;
+                                let btnStyle = 'bg-white hover:bg-poli-sky/5 border-slate-200 text-slate-700';
+                                if (isSelected) {
+                                    btnStyle = opt.correct
+                                        ? 'bg-emerald-600 border-emerald-600 text-white font-semibold shadow-2xs'
+                                        : 'bg-rose-600 border-rose-600 text-white font-semibold shadow-2xs';
+                                } else if (isAnswered && opt.correct) {
+                                    btnStyle = 'bg-emerald-50 border-emerald-300 text-emerald-900 font-medium';
+                                }
+
+                                return `
+                                    <button onclick="selectQuizOption('${q.id}', ${idx})"
+                                            class="w-full text-left px-3 py-2 rounded-lg border text-xs transition flex items-center justify-between gap-2 cursor-pointer ${btnStyle}">
+                                        <span>${opt.text}</span>
+                                        ${isSelected ? `<i data-lucide="${opt.correct ? 'check-circle-2' : 'x-circle'}" class="w-4 h-4 shrink-0"></i>` : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        ${isAnswered ? `
+                            <div class="mt-2.5 text-[11px] leading-relaxed px-2.5 py-2 rounded-lg ${chosenOption.correct ? 'bg-emerald-100/70 text-emerald-900' : 'bg-rose-100/70 text-rose-900'} animate-fade-in">
+                                ${chosenOption.feedback}
                             </div>
-                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                                ${item.detail}
-                            </p>
-                        </div>
-                    </label>
+                        ` : ''}
+                    </div>
                 `;
             }).join('');
         }
@@ -1028,7 +1333,6 @@
             const iconEl = document.getElementById(`faq-icon-${index}`);
             const isHidden = answerEl.classList.contains('hidden');
 
-            // Close all others for clean editorial accordion feel
             faqData.forEach((_, idx) => {
                 document.getElementById(`faq-answer-${idx}`).classList.add('hidden');
                 document.getElementById(`faq-icon-${idx}`).style.transform = 'rotate(0deg)';
@@ -1063,9 +1367,10 @@
 
         // --- INITIALIZATION ---
         window.addEventListener('DOMContentLoaded', () => {
+            updateScenarioButtons();
             renderStepper();
             renderSimulator();
-            renderChecklist();
+            renderQuiz();
             renderFaq();
             lucide.createIcons();
         });
