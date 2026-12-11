@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILUMNO | Plan Maestro de Empalme - Laura</title>
+    <link rel="icon" type="image/png" href="./images/logo.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        pastelMint: '#E6F7F2',
+                        pastelMintDark: '#0D9488',
+                        pastelLav: '#F1EEFF',
+                        pastelLavDark: '#6D28D9',
+                        pastelPeach: '#FFF3E8',
+                        pastelPeachDark: '#EA580C',
+                        pastelSky: '#E8F4FD',
+                        pastelSkyDark: '#0284C7',
+                        pastelRose: '#FDF0F5',
+                        pastelRoseDark: '#DB2777',
+                        ilumnoNavy: '#00264D'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #FAF9FC; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        .pastel-card { transition: all 0.2s ease; }
+        .pastel-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(100, 116, 139, 0.08); }
+        @keyframes pulseSoft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.65; }
+        }
+        .pulse-soft { animation: pulseSoft 2.5s infinite; }
+    </style>
+</head>
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+
+    <!-- ================================================================= -->
+    <!-- HEADER SUPERIOR PASTEL                                            -->
+    <!-- ================================================================= -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 px-4 md:px-8 py-3.5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#E8F4FD] to-[#F1EEFF] border border-indigo-100 flex items-center justify-center shadow-xs">
+                    <i class="fas fa-sparkles text-indigo-600 text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#FDF0F5] text-[#DB2777] text-[10px] font-extrabold uppercase tracking-wider">Cubrimiento Vacaciones • POLI</span>
+                        <span class="text-[11px] font-semibold text-slate-400">17 Dic 2026 – 13 Ene 2027</span>
+                    </div>
+                    <h1 class="text-lg md:text-xl font-extrabold text-[#00264D] leading-tight mt-0.5">Ruta Operativa & Empalme de Formación — Laura</h1>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Botón Alerta Activa -->
+                <button onclick="toggleAlertsDrawer()" class="relative px-3.5 py-2 rounded-xl bg-[#FFF3E8] hover:bg-orange-100 text-[#EA580C] border border-orange-200/70 text-xs font-extrabold flex items-center gap-2 transition">
+                    <i class="fas fa-bell pulse-soft"></i>
+                    <span>Alertas Clave</span>
+                    <span id="alert-counter-badge" class="px-1.5 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px]">0</span>
+                </button>
+
+                <!-- Modo Edición Links (Para Angie) -->
+                <button onclick="toggleLinkEditorMode()" id="btn-edit-links" class="px-3.5 py-2 rounded-xl bg-[#F1EEFF] hover:bg-purple-100 text-[#6D28D9] border border-purple-200/70 text-xs font-extrabold flex items-center gap-1.5 transition">
+                    <i class="fas fa-link"></i> <span>Editar Links Videos</span>
+                </button>
+
+                <!-- Exportar Reporte de Retorno -->
+                <button onclick="exportSummaryReport()" class="px-3.5 py-2 rounded-xl bg-[#E6F7F2] hover:bg-teal-100 text-[#0D9488] border border-teal-200/70 text-xs font-extrabold flex items-center gap-1.5 transition">
+                    <i class="fas fa-file-export"></i> <span>Descargar Avance</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- CONTENIDO PRINCIPAL                                               -->
+    <!-- ================================================================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8 space-y-6">
+
+        <!-- BANNER DE BIENVENIDA Y PROGRESO GLOBAL -->
+        <section class="bg-gradient-to-r from-[#E8F4FD] via-[#F1EEFF] to-[#FDF0F5] rounded-3xl p-6 border border-indigo-100/80 shadow-xs">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 text-[#00264D] text-[11px] font-extrabold shadow-2xs">
+                        <i class="fas fa-heart text-pink-500"></i> Guía Interactiva de Cubrimiento • Angie Cuéllar
+                    </span>
+                    <h2 class="text-xl md:text-2xl font-extrabold text-[#00264D]">¡Hola Laura! Este es tu mapa paso a paso para mantener la operación al 100%</h2>
+                    <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
+                        Aquí tienes organizadas tus entregas por semana y en diagrama de Gantt. Ve marcando cada actividad completada, abre los <strong>videos tutoriales</strong> cuando necesites recordar un paso y deja tus <strong>observaciones</strong> para mi regreso el <strong>14 de enero</strong>.
+                    </p>
+                </div>
+
+                <!-- Tarjeta de Progreso Pastel -->
+                <div class="bg-white/90 backdrop-blur-sm p-5 rounded-2xl border border-white shadow-xs min-w-[260px] space-y-3">
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase block">Progreso del Cubrimiento</span>
+                            <span id="global-progress-text" class="text-3xl font-extrabold text-[#00264D]">0%</span>
+                        </div>
+                        <span id="global-count-text" class="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">0 / 0 tareas</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5">
+                        <div id="global-progress-bar" class="h-full rounded-full bg-gradient-to-r from-teal-400 via-indigo-400 to-pink-400 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] font-semibold text-slate-500">
+                        <span><i class="fas fa-check-circle text-teal-500 mr-1"></i><span id="stat-done">0</span> listas</span>
+                        <span><i class="fas fa-clock text-amber-500 mr-1"></i><span id="stat-pending">0</span> pendientes</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL DE ALERTAS INTELIGENTES (DESPLEGABLE / DESTACADO) -->
+        <section id="alerts-panel" class="bg-white rounded-3xl border border-orange-200/80 p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-[#EA580C] flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-[#FFF3E8] flex items-center justify-center"><i class="fas fa-bell"></i></span>
+                    Recordatorios Críticos y Alertas de Hitos Inamovibles
+                </h3>
+                <button onclick="document.getElementById('alerts-panel').classList.add('hidden')" class="text-xs font-bold text-slate-400 hover:text-slate-600">Ocultar panel</button>
+            </div>
+            <div id="alerts-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- NAVEGACIÓN DE VISTAS: CRONOGRAMA GANTT VS CHECKLIST DETALLADO VS BITÁCORA PUENTE -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+            <div class="flex flex-wrap gap-2">
+                <button onclick="switchMainView('gantt')" id="view-btn-gantt" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-[#00264D] text-white shadow-xs flex items-center gap-2 transition">
+                    <i class="fas fa-stream text-amber-300"></i> <span>1. Vista Cronograma Gantt</span>
+                </button>
+                <button onclick="switchMainView('tasks')" id="view-btn-tasks" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 flex items-center gap-2 transition">
+                    <i class="fas fa-check-double text-teal-600"></i> <span>2. Checklist Detallado & Videos</span>
+                </button>
+                <button onclick="switchMainView('bridge')" id="view-btn-bridge" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 flex items-center gap-2 transition">
+                    <i class="fas fa-book-open text-pink-600"></i> <span>3. Bitácora Puente (Novedades U)</span>
+                </button>
+            </div>
+
+            <!-- Filtro rápido por Semana -->
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-400">Filtrar:</span>
+                <select id="week-filter" onchange="renderAllViews()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 outline-none focus:border-indigo-400">
+                    <option value="all">Todas las semanas (17 Dic – 13 Ene)</option>
+                    <option value="empalme">Pre-Empalme (17 – 18 Dic)</option>
+                    <option value="sem52">Semana 52 (21 – 25 Dic)</option>
+                    <option value="sem53">Semana 53 (28 Dic – 1 Ene)</option>
+                    <option value="sem1">Semana 1 Ene (4 – 8 Ene)</option>
+                    <option value="sem2">Semana 2 Ene (11 – 13 Ene)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 1: DIAGRAMA DE GANTT EN COLORES PASTELES                    -->
+        <!-- ================================================================= -->
+        <section id="view-gantt" class="space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-5 md:p-6 shadow-xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-extrabold text-[#00264D]">Mapa Visual Tipo Gantt (17 Dic 2026 – 13 Ene 2027)</h3>
+                        <p class="text-xs text-slate-500">Haz clic sobre cualquier barra del Gantt para marcarla como completada, ver su video explicativo o agregar una observación.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#BAE6FD] border border-sky-400"></span> Cohorte & OJT</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#DDD6FE] border border-purple-400"></span> Pre/Pos & Bases</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#FBCFE8] border border-pink-400"></span> Evaluaciones & Coach</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#FED7AA] border border-orange-400"></span> Calibraciones & Liderazgo</span>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto pb-2">
+                    <table class="w-full border-collapse text-xs min-w-[920px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 font-extrabold text-[11px] border-b border-slate-200">
+                                <th class="p-3 text-left w-72 rounded-tl-2xl">Frente / Entregable Clave</th>
+                                <th class="p-2.5 text-center bg-[#E8F4FD]/60 text-[#0284C7] border-l border-slate-200">Pre-Empalme<br><span class="font-normal text-[10px]">17 – 18 Dic</span></th>
+                                <th class="p-2.5 text-center bg-[#F1EEFF]/60 text-[#6D28D9] border-l border-slate-200">Semana 52<br><span class="font-normal text-[10px]">21 – 25 Dic</span></th>
+                                <th class="p-2.5 text-center bg-[#FDF0F5]/60 text-[#DB2777] border-l border-slate-200">Semana 53<br><span class="font-normal text-[10px]">28 Dic – 1 Ene</span></th>
+                                <th class="p-2.5 text-center bg-[#E6F7F2]/60 text-[#0D9488] border-l border-slate-200">Semana 1 (2027)<br><span class="font-normal text-[10px]">4 – 8 Ene</span></th>
+                                <th class="p-2.5 text-center bg-[#FFF3E8]/60 text-[#EA580C] border-l border-slate-200 rounded-tr-2xl">Semana 2 (2027)<br><span class="font-normal text-[10px]">11 – 13 Ene</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="gantt-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 2: CHECKLIST DETALLADO CON BOTONES DE VIDEO Y OBSERVACIONES -->
+        <!-- ================================================================= -->
+        <section id="view-tasks" class="hidden space-y-6">
+            <div id="tasks-cards-container" class="space-y-6"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 3: BITÁCORA PUENTE DE NOVEDADES (PARA EL REGRESO DE ANGIE)  -->
+        <!-- ================================================================= -->
+        <section id="view-bridge" class="hidden space-y-5">
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-base font-extrabold text-[#00264D] flex items-center gap-2">
+                            <i class="fas fa-book-open text-pink-500"></i> Bitácora Puente de Novedades & Cambios de la U
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Laura: cada vez que llegue un correo de la U (ampliaciones de pago 2027-1, fechas ICFES, resoluciones o cambios en Banner/HubSpot), regístralo aquí para que Angie tenga trazabilidad exacta el 14 de enero.
+                        </p>
+                    </div>
+                    <button onclick="addBridgeNote()" class="px-4 py-2.5 rounded-xl bg-[#FDF0F5] hover:bg-pink-100 text-[#DB2777] border border-pink-200 font-extrabold text-xs flex items-center gap-2 self-start">
+                        <i class="fas fa-plus"></i> Registrar Novedad
+                    </button>
+                </div>
+
+                <!-- Formulario rápido para agregar novedad -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-50/80 p-4 rounded-2xl border border-slate-200/70">
+                    <div>
+                        <label class="text-[11px] font-bold text-slate-500 block mb-1">Fecha</label>
+                        <input id="bridge-date" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold text-slate-500 block mb-1">Proceso / Tema</label>
+                        <input id="bridge-topic" type="text" placeholder="Ej: Ampliación pago 2027-1" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="text-[11px] font-bold text-slate-500 block mb-1">Detalle del cambio y bases actualizadas (Teams / ATOM / GIAN / SOPSER)</label>
+                        <input id="bridge-detail" type="text" placeholder="Qué cambió exactamente y dónde ya quedó cargado..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
+                    </div>
+                </div>
+
+                <div id="bridge-notes-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- MODAL DETALLE DE TAREA / OBSERVACIÓN / EDITAR LINK DE VIDEO       -->
+    <!-- ================================================================= -->
+    <div id="task-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div class="flex justify-between items-start gap-3 border-b border-slate-100 pb-3">
+                <div>
+                    <span id="modal-week-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-indigo-50 text-indigo-700">Semana</span>
+                    <h3 id="modal-task-title" class="text-base font-extrabold text-[#00264D] mt-1">Título de la tarea</h3>
+                </div>
+                <button onclick="closeTaskModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fas fa-times"></i></button>
+            </div>
+
+            <p id="modal-task-desc" class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-100"></p>
+
+            <!-- Botones de Video y Recurso -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <a id="modal-video-btn" href="#" target="_blank" class="px-4 py-2.5 rounded-xl bg-[#F1EEFF] hover:bg-purple-100 text-[#6D28D9] border border-purple-200 text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                    <i class="fas fa-play-circle text-sm"></i> <span>Ver Video Explicativo</span>
+                </a>
+                <a id="modal-resource-btn" href="#" target="_blank" class="px-4 py-2.5 rounded-xl bg-[#E8F4FD] hover:bg-sky-100 text-[#0284C7] border border-sky-200 text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                    <i class="fas fa-folder-open text-sm"></i> <span>Abrir Carpeta / Archivo</span>
+                </a>
+            </div>
+
+            <!-- Campos editables para links (visible si Angie activa Editar Links) -->
+            <div id="modal-link-editor" class="hidden space-y-2.5 bg-purple-50/60 p-3.5 rounded-2xl border border-purple-100">
+                <span class="text-[11px] font-extrabold text-purple-800 block"><i class="fas fa-pen mr-1"></i> Configurar enlaces reales para Laura:</span>
+                <div>
+                    <label class="text-[10px] font-bold text-slate-500 block">URL Video Tutorial (Drive / Stream / YouTube):</label>
+                    <input id="modal-video-input" type="url" placeholder="https://..." class="w-full px-3 py-1.5 rounded-lg border border-purple-200 bg-white text-xs">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-slate-500 block">URL Carpeta / Herramienta / Forms:</label>
+                    <input id="modal-resource-input" type="url" placeholder="https://..." class="w-full px-3 py-1.5 rounded-lg border border-purple-200 bg-white text-xs">
+                </div>
+            </div>
+
+            <!-- Caja de Observaciones de Laura -->
+            <div>
+                <label class="text-xs font-extrabold text-[#00264D] block mb-1.5">
+                    <i class="fas fa-comment-dots text-pink-500 mr-1"></i> Observaciones / Bitácora de Laura en esta tarea:
+                </label>
+                <textarea id="modal-obs-input" rows="3" placeholder="Escribe aquí si quedó pendiente algún caso, novedad con algún asesor o comentario para Angie..." class="w-full p-3 rounded-2xl border border-slate-200 text-xs focus:border-indigo-400 outline-none"></textarea>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                    <input id="modal-done-checkbox" type="checkbox" class="w-4 h-4 rounded text-teal-600">
+                    <span class="text-xs font-extrabold text-slate-700">Marcar tarea como Completada</span>
+                </label>
+                <div class="flex gap-2">
+                    <button onclick="closeTaskModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Cancelar</button>
+                    <button onclick="saveTaskModalChanges()" class="px-5 py-2 rounded-xl bg-[#00264D] hover:bg-blue-950 text-white text-xs font-extrabold shadow-sm">Guardar Cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- ================================================================= -->
+    <!-- LÓGICA INTERACTIVA & BASE DE TAREAS DEL EMPALME                   -->
+    <!-- ================================================================= -->
+    <script>
+        let editLinksMode = false;
+        let currentModalTaskId = null;
+
+        const WEEKS_META = {
+            empalme: { label: 'Pre-Empalme (17 – 18 Dic)', bg: 'bg-[#E8F4FD]', text: 'text-[#0284C7]', border: 'border-sky-200' },
+            sem52:   { label: 'Semana 52 (21 – 25 Dic)',   bg: 'bg-[#F1EEFF]', text: 'text-[#6D28D9]', border: 'border-purple-200' },
+            sem53:   { label: 'Semana 53 (28 Dic – 1 Ene)', bg: 'bg-[#FDF0F5]', text: 'text-[#DB2777]', border: 'border-pink-200' },
+            sem1:    { label: 'Semana 1 Ene (4 – 8 Ene)',  bg: 'bg-[#E6F7F2]', text: 'text-[#0D9488]', border: 'border-teal-200' },
+            sem2:    { label: 'Semana 2 Ene (11 – 13 Ene)', bg: 'bg-[#FFF3E8]', text: 'text-[#EA580C]', border: 'border-orange-200' }
+        };
+
+        const DEFAULT_TASKS = [
+            // PRE-EMPALME (17-18 DIC)
+            {
+                id: 't1',
+                week: 'empalme',
+                dateLabel: 'Jue 17 – Vie 18 Dic',
+                category: 'Cohorte & OJT',
+                ganttColor: 'bg-[#BAE6FD] border-sky-400 text-sky-950',
+                title: 'Co-formación Cohorte Nueva (Días 1 y 2) + Entrega Consola',
+                desc: 'Angie lidera Día 1 (Módulo 0 + Módulo 1 Comercial) y Día 2 (Financiero, Reintegro y Analytics). Laura acompaña para conocer al grupo y dominar la Consola del Formador (asistencia, planning y correo diario).',
+                critical: true,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: './formador.html',
+                obs: ''
+            },
+
+            // SEMANA 52 (21 - 25 DIC)
+            {
+                id: 't2',
+                week: 'sem52',
+                dateLabel: 'Lun 21 – Vie 25 Dic',
+                category: 'Cohorte & OJT',
+                ganttColor: 'bg-[#BAE6FD] border-sky-400 text-sky-950',
+                title: 'Liderar Días 3 al 7 de la Cohorte Nueva + Correo Diario',
+                desc: 'Continuar formación con el curso web: Día 3 (Inscripción y Campañas), Día 4 (Aplazamientos y Soporte), Día 5 (Grados y Saber Pro), Día 6 (CRM HubSpot y Genesys) y Día 7 (Sandbox, Matriz y 2h Canguro). Enviar correo de asistencia cada día.',
+                critical: true,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: './index.html',
+                obs: ''
+            },
+            {
+                id: 't3',
+                week: 'sem52',
+                dateLabel: 'Lun 21 Dic (8:00 am & 4:00 pm)',
+                category: 'Pre/Pos & Bases',
+                ganttColor: 'bg-[#DDD6FE] border-purple-400 text-purple-950',
+                title: 'Actualizar Geeko (8:00 am) + Seguimiento ATOM (4:00 pm)',
+                desc: 'Revisión semanal de micros de Geeko y reunión con Angela Becerra (4:00 pm). Auditar fallas en Atom Inbox, llenar Bitácora de Alertas y escalar GLPI usando la skill auditor-alertas-atom-poli.',
+                critical: false,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            },
+            {
+                id: 't4',
+                week: 'sem52',
+                dateLabel: 'Lun 21 – Mié 23 Dic',
+                category: 'Evaluaciones & Coach',
+                ganttColor: 'bg-[#FBCFE8] border-pink-400 text-pink-950',
+                title: 'Lanzar Link Evaluación Mensual de Diciembre',
+                desc: 'Compartir en Teams y con líderes el enlace de Microsoft Forms de la Evaluación de Diciembre (ya quedó montada) para Expertos y Staff.',
+                critical: true,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            },
+            {
+                id: 't5',
+                week: 'sem52',
+                dateLabel: 'Jue 24 Dic (12:00 m – 2:00 pm)',
+                category: 'Pre/Pos & Bases',
+                ganttColor: 'bg-[#DDD6FE] border-purple-400 text-purple-950',
+                title: 'Pre-turno y Pos-turno Sem 52 + Asistencia y Resumen',
+                desc: 'Cargar Planning, ejecutar y grabar ambos espacios, enviar correo de asistencia y generar Resumen Ejecutivo (Staff) + Guía de Apuntes (Expertos) con la skill resumen-pre-pos-turno-poli.',
+                critical: false,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            },
+            {
+                id: 't6',
+                week: 'sem52',
+                dateLabel: 'Diario (21 – 25 Dic)',
+                category: 'Pre/Pos & Bases',
+                ganttColor: 'bg-[#DDD6FE] border-purple-400 text-purple-950',
+                title: 'Comunicados Teams y Actualización ATOM, GIAN y SOPSER',
+                desc: 'Revisar correos de la U diariamente, publicar comunicados con skill comunicados-poli y actualizar ATOM, GIAN y Excel SOPSER (siempre guardando copia de respaldo y anotando en Bitácora Puente).',
+                critical: false,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            },
+
+            // SEMANA 53 (28 DIC - 1 ENE)
+            {
+                id: 't7',
+                week: 'sem53',
+                dateLabel: 'Lun 28 Dic',
+                category: 'Cohorte & OJT',
+                ganttColor: 'bg-[#BAE6FD] border-sky-400 text-sky-950',
+                title: 'Cierre Cohorte (Día 8: Contratación) + Inicio OJT en Piso',
+                desc: 'Aplicar evaluaciones finales (Comercial, Producto, Herramientas), cruzar notas en Consola del Formador, enviar correo de CONTRATACIÓN (Titulares y Back Up) y arrancar acompañamiento OJT.',
+                critical: true,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: './formador.html',
+                obs: ''
+            },
+            {
+                id: 't8',
+                week: 'sem53',
+                dateLabel: 'Lun 28 Dic (8:00 am & 4:00 pm)',
+                category: 'Pre/Pos & Bases',
+                ganttColor: 'bg-[#DDD6FE] border-purple-400 text-purple-950',
+                title: 'Actualizar Geeko + Reunión Seguimiento ATOM (Sem 53)',
+                desc: 'Actualizar micros de Geeko a las 8:00 am y participar en la reunión de seguimiento ATOM con Angela Becerra a las 4:00 pm.',
+                critical: false,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            },
+            {
+                id: 't9',
+                week: 'sem53',
+                dateLabel: 'Mar 29 – Jue 31 Dic',
+                category: 'Evaluaciones & Coach',
+                ganttColor: 'bg-[#FBCFE8] border-pink-400 text-pink-950',
+                title: 'Correo "¿Cómo nos fue?" + Informe Final Evaluación Diciembre',
+                desc: 'Enviar corte de pendientes ("¿Cómo nos fue?") para asegurar participación, descargar CSV de resultados, analizar 1er intento con skill analista-evaluaciones-poli y enviar informe final de cierre de mes.',
+                critical: true,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            },
+            {
+                id: 't10',
+                week: 'sem53',
+                dateLabel: 'Lun 28 – Mié 30 Dic',
+                category: 'Evaluaciones & Coach',
+                ganttColor: 'bg-[#FBCFE8] border-pink-400 text-pink-950',
+                title: 'Cerrar Coaching Pendientes de Diciembre (si aplica)',
+                desc: 'Ejecutar los coaching que hayan quedado pendientes y pasar la transcripción por la skill bitacora-coaching-poli para copiar y pegar la fila en el Excel de 24 columnas.',
+                critical: false,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            },
+            {
+                id: 't11',
+                week: 'sem53',
+                dateLabel: 'Jue 31 Dic – Vie 1 Ene',
+                category: 'Calibraciones & Liderazgo',
+                ganttColor: 'bg-[#FED7AA] border-orange-400 text-orange-950',
+                title: 'Pre/Pos Turno Sem 53 + Calibración Quincenal U (Danna Mendivelso)',
+                desc: 'Ejecutar Pre y Pos turno del jueves 31 dic con asistencia y resumen. Validar en correo si la Calibración Quincenal del viernes 1 de enero (10:00 am) se reprograma por festivo.',
+                critical: false,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            },
+
+            // SEMANA 1 ENE (4 - 8 ENE)
+            {
+                id: 't12',
+                week: 'sem1',
+                dateLabel: 'Lun 4 – Jue 7 Ene',
+                category: 'Calibraciones & Liderazgo',
+                ganttColor: 'bg-[#FED7AA] border-orange-400 text-orange-950',
+                title: 'Calibraciones U (RYC, Recaudos, OG Diplomados, Idiomas) + ATOM',
+                desc: 'Lun 4: Geeko (8 am) y ATOM (4 pm). Mar 5: Calibración RYC (10 am) y Recaudos (11 am). Mié 6: Tráfico (9 am) y OG Diplomados (11 am). Jue 7: Calibración Idiomas (9:30 am). Documentar cambios de criterio.',
+                critical: false,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            },
+            {
+                id: 't13',
+                week: 'sem1',
+                dateLabel: 'Lun 4 – Vie 8 Ene',
+                category: 'Evaluaciones & Coach',
+                ganttColor: 'bg-[#FBCFE8] border-pink-400 text-pink-950',
+                title: 'Enviar Informe Mensual de Coaching + Ruta Formativa de Enero',
+                desc: 'Consolidar el Informe Ejecutivo Mensual de Coaching para jefatura y construir en apoyo con Calidad el correo oficial de Ruta Formativa de Enero (skill rutas-formativas).',
+                critical: true,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            },
+            {
+                id: 't14',
+                week: 'sem1',
+                dateLabel: 'Jue 7 Ene (12:00 m – 2:00 pm)',
+                category: 'Pre/Pos & Bases',
+                ganttColor: 'bg-[#DDD6FE] border-purple-400 text-purple-950',
+                title: 'Pre-turno y Pos-turno Sem 1 (2027) + Cierre OJT Cohorte Dic',
+                desc: 'Ejecutar Pre y Pos turno con novedades de calibraciones de la primera semana de enero, enviar asistencia/resumen y validar certificación final OJT de la cohorte del 17 de diciembre.',
+                critical: false,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            },
+
+            // SEMANA 2 ENE (11 - 13 ENE)
+            {
+                id: 't15',
+                week: 'sem2',
+                dateLabel: 'Lun 11 Ene (12:00 m & 4:00 pm)',
+                category: 'Calibraciones & Liderazgo',
+                ganttColor: 'bg-[#FED7AA] border-orange-400 text-orange-950',
+                title: 'Reunión Primaria (Sandra Gómez + Calidad) & Seguimiento ATOM',
+                desc: 'Presentar en conjunto con Calidad el balance de acciones logradas en diciembre (evaluación, coaching, refuerzos) y el plan de trabajo de enero a las 12:00 m. A las 4:00 pm Seguimiento ATOM.',
+                critical: true,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            },
+            {
+                id: 't16',
+                week: 'sem2',
+                dateLabel: 'Mar 12 – Mié 13 Ene',
+                category: 'Calibraciones & Liderazgo',
+                ganttColor: 'bg-[#FED7AA] border-orange-400 text-orange-950',
+                title: 'Calibraciones Servicio (Tecnología, Facultades, Cartera) y Reincidentes',
+                desc: 'Mar 12: Calibración Tecnología (10 am). Mié 13: Tráfico (9 am), Facultades (9 am), Cartera/Tesorería (10 am) y POLI Reincidentes (10 am - Danna Mendivelso). Dejar todo listo para regreso de Angie el Jue 14 ene.',
+                critical: false,
+                done: false,
+                videoUrl: 'https://drive.google.com/',
+                resourceUrl: '',
+                obs: ''
+            }
+        ];
+
+        let tasks = [];
+        let bridgeNotes = [];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            document.getElementById('bridge-date').valueAsDate = new Date();
+            renderAllViews();
+        });
+
+        function loadState() {
+            try {
+                const savedTasks = localStorage.getItem('ilumno_empalme_laura_tasks_v1');
+                tasks = savedTasks ? JSON.parse(savedTasks) : JSON.parse(JSON.stringify(DEFAULT_TASKS));
+
+                const savedBridge = localStorage.getItem('ilumno_empalme_laura_bridge_v1');
+                bridgeNotes = savedBridge ? JSON.parse(savedBridge) : [
+                    { id: 'b1', date: '2026-12-17', topic: 'Inicio Cohorte Dic 2026', detail: 'Arranque oficial del grupo nuevo. Angie lidera Días 1-2 y Laura toma control desde el Día 3 (Lunes 21 dic).', synced: true }
+                ];
+            } catch (e) {
+                tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('ilumno_empalme_laura_tasks_v1', JSON.stringify(tasks));
+            localStorage.setItem('ilumno_empalme_laura_bridge_v1', JSON.stringify(bridgeNotes));
+        }
+
+        function renderAllViews() {
+            updateStatsAndAlerts();
+            renderGanttTable();
+            renderTaskCards();
+            renderBridgeNotes();
+        }
+
+        function updateStatsAndAlerts() {
+            const total = tasks.length;
+            const done = tasks.filter(t => t.done).length;
+            const pending = total - done;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('global-progress-text').textContent = `${pct}%`;
+            document.getElementById('global-count-text').textContent = `${done} / ${total} tareas`;
+            document.getElementById('global-progress-bar').style.width = `${pct}%`;
+            document.getElementById('stat-done').textContent = done;
+            document.getElementById('stat-pending').textContent = pending;
+
+            const criticalPending = tasks.filter(t => t.critical && !t.done);
+            document.getElementById('alert-counter-badge').textContent = criticalPending.length;
+
+            const alertsContainer = document.getElementById('alerts-list-container');
+            if (criticalPending.length === 0) {
+                alertsContainer.innerHTML = `<div class="col-span-full p-4 rounded-2xl bg-[#E6F7F2] text-[#0D9488] text-xs font-extrabold text-center">¡Excelente trabajo Laura! Todos los hitos críticos están completados.</div>`;
+            } else {
+                alertsContainer.innerHTML = criticalPending.slice(0, 6).map(t => `
+                    <div onclick="openTaskModal('${t.id}')" class="p-3.5 rounded-2xl bg-[#FFF3E8]/70 hover:bg-[#FFF3E8] border border-orange-200/80 cursor-pointer transition flex items-start justify-between gap-2.5">
+                        <div class="space-y-1">
+                            <span class="px-2 py-0.5 rounded-md bg-white text-[#EA580C] text-[10px] font-extrabold inline-block">${t.dateLabel}</span>
+                            <h4 class="text-xs font-extrabold text-slate-800 leading-snug">${t.title}</h4>
+                        </div>
+                        <span class="w-6 h-6 rounded-full bg-white text-[#EA580C] flex items-center justify-center flex-shrink-0 text-[10px] shadow-2xs"><i class="fas fa-arrow-right"></i></span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderGanttTable() {
+            const filter = document.getElementById('week-filter').value;
+            const tbody = document.getElementById('gantt-table-body');
+            const weeksOrder = ['empalme', 'sem52', 'sem53', 'sem1', 'sem2'];
+
+            const filtered = filter === 'all' ? tasks : tasks.filter(t => t.week === filter);
+
+            tbody.innerHTML = filtered.map(t => {
+                const cells = weeksOrder.map(wKey => {
+                    if (t.week !== wKey) {
+                        return `<td class="p-2 border-l border-slate-100 bg-slate-50/30"></td>`;
+                    }
+                    const statusBadge = t.done
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#E6F7F2] text-[#0D9488] border border-teal-300 font-extrabold text-[10px] w-full justify-center"><i class="fas fa-check-circle"></i> Listo</span>`
+                        : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl ${t.ganttColor} border font-extrabold text-[10px] w-full justify-center shadow-2xs">${t.dateLabel}</span>`;
+
+                    return `
+                        <td onclick="openTaskModal('${t.id}')" class="p-2 border-l border-slate-100 cursor-pointer hover:opacity-85 transition">
+                            ${statusBadge}
+                        </td>
+                    `;
+                }).join('');
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition ${t.done ? 'opacity-65' : ''}">
+                        <td class="p-3 text-left">
+                            <div class="flex items-start gap-2.5">
+                                <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="mt-0.5 w-4 h-4 rounded text-teal-600 cursor-pointer">
+                                <div onclick="openTaskModal('${t.id}')" class="cursor-pointer">
+                                    <span class="text-[10px] font-extrabold uppercase text-slate-400 block">${t.category} ${t.critical ? '• <span class="text-pink-600">Hito Clave</span>' : ''}</span>
+                                    <span class="text-xs font-extrabold text-[#00264D] ${t.done ? 'line-through text-slate-400' : ''}">${t.title}</span>
+                                    ${t.obs ? `<span class="block text-[10px] text-indigo-600 font-semibold mt-0.5"><i class="fas fa-comment-dots mr-1"></i>${t.obs}</span>` : ''}
+                                </div>
+                            </div>
+                        </td>
+                        ${cells}
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderTaskCards() {
+            const filter = document.getElementById('week-filter').value;
+            const container = document.getElementById('tasks-cards-container');
+            const weeksToRender = filter === 'all' ? Object.keys(WEEKS_META) : [filter];
+
+            container.innerHTML = weeksToRender.map(wKey => {
+                const meta = WEEKS_META[wKey];
+                const weekTasks = tasks.filter(t => t.week === wKey);
+                if (weekTasks.length === 0) return '';
+
+                return `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl ${meta.bg} border ${meta.border}">
+                            <h3 class="text-sm font-extrabold ${meta.text}">${meta.label}</h3>
+                            <span class="text-xs font-extrabold ${meta.text}">${weekTasks.filter(x => x.done).length} / ${weekTasks.length} completadas</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${weekTasks.map(t => `
+                                <div class="pastel-card bg-white rounded-3xl p-5 border ${t.done ? 'border-teal-200 bg-teal-50/10' : 'border-slate-200/80'} shadow-2xs flex flex-col justify-between space-y-4">
+                                    <div class="space-y-2">
+                                        <div class="flex items-start justify-between gap-2">
+                                            <div class="flex items-center gap-2">
+                                                <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="w-4 h-4 rounded text-teal-600 cursor-pointer">
+                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${meta.bg} ${meta.text}">${t.dateLabel}</span>
+                                            </div>
+                                            ${t.critical ? `<span class="px-2 py-0.5 rounded-full bg-[#FDF0F5] text-[#DB2777] text-[10px] font-extrabold">Prioritario</span>` : ''}
+                                        </div>
+                                        <h4 class="text-sm font-extrabold text-[#00264D] ${t.done ? 'line-through text-slate-400' : ''}">${t.title}</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed">${t.desc}</p>
+                                        ${t.obs ? `
+                                            <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-[11px] text-indigo-900">
+                                                <strong>Observación Laura:</strong> ${t.obs}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                                        <a href="${t.videoUrl || '#'}" target="_blank" onclick="if(!'${t.videoUrl}'){event.preventDefault(); openTaskModal('${t.id}');}" class="px-3 py-1.5 rounded-xl bg-[#F1EEFF] hover:bg-purple-100 text-[#6D28D9] text-[11px] font-extrabold flex items-center gap-1.5 transition">
+                                            <i class="fas fa-play-circle"></i> Video Explicativo
+                                        </a>
+                                        ${t.resourceUrl ? `
+                                            <a href="${t.resourceUrl}" target="_blank" class="px-3 py-1.5 rounded-xl bg-[#E8F4FD] hover:bg-sky-100 text-[#0284C7] text-[11px] font-extrabold flex items-center gap-1.5 transition">
+                                                <i class="fas fa-external-link-alt"></i> Ir al Recurso
+                                            </a>
+                                        ` : ''}
+                                        <button onclick="openTaskModal('${t.id}')" class="ml-auto px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
+                                            <i class="fas fa-pen mr-1"></i> Nota / Link
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderBridgeNotes() {
+            const list = document.getElementById('bridge-notes-list');
+            if (bridgeNotes.length === 0) {
+                list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 bg-slate-50 rounded-2xl">Aún no hay novedades registradas.</div>`;
+                return;
+            }
+            list.innerHTML = bridgeNotes.map((n, idx) => `
+                <div class="p-4 rounded-2xl bg-[#FDF0F5]/40 border border-pink-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-white text-[#DB2777] text-[10px] font-extrabold border border-pink-100">${n.date}</span>
+                            <strong class="text-xs font-extrabold text-[#00264D]">${n.topic}</strong>
+                        </div>
+                        <p class="text-xs text-slate-600">${n.detail}</p>
+                    </div>
+                    <button onclick="deleteBridgeNote(${idx})" class="text-slate-400 hover:text-rose-600 text-xs self-end sm:self-center p-1.5"><i class="fas fa-trash-alt"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function addBridgeNote() {
+            const date = document.getElementById('bridge-date').value;
+            const topic = document.getElementById('bridge-topic').value.trim();
+            const detail = document.getElementById('bridge-detail').value.trim();
+            if (!topic || !detail) {
+                showToast('Completa el tema y el detalle de la novedad', 'info');
+                return;
+            }
+            bridgeNotes.unshift({ id: 'b' + Date.now(), date, topic, detail });
+            document.getElementById('bridge-topic').value = '';
+            document.getElementById('bridge-detail').value = '';
+            saveState();
+            renderBridgeNotes();
+            showToast('Novedad guardada en Bitácora Puente', 'success');
+        }
+
+        function deleteBridgeNote(idx) {
+            bridgeNotes.splice(idx, 1);
+            saveState();
+            renderBridgeNotes();
+        }
+
+        function toggleTaskDone(id) {
+            const t = tasks.find(x => x.id === id);
+            if (t) {
+                t.done = !t.done;
+                saveState();
+                renderAllViews();
+                if (t.done) showToast('¡Tarea marcada como completada!', 'success');
+            }
+        }
+
+        function openTaskModal(id) {
+            const t = tasks.find(x => x.id === id);
+            if (!t) return;
+            currentModalTaskId = id;
+            const meta = WEEKS_META[t.week];
+
+            document.getElementById('modal-week-badge').textContent = `${meta.label} • ${t.dateLabel}`;
+            document.getElementById('modal-task-title').textContent = t.title;
+            document.getElementById('modal-task-desc').textContent = t.desc;
+            document.getElementById('modal-obs-input').value = t.obs || '';
+            document.getElementById('modal-done-checkbox').checked = !!t.done;
+
+            const vBtn = document.getElementById('modal-video-btn');
+            vBtn.href = t.videoUrl || '#';
+            const rBtn = document.getElementById('modal-resource-btn');
+            if (t.resourceUrl) {
+                rBtn.href = t.resourceUrl;
+                rBtn.classList.remove('hidden');
+            } else {
+                rBtn.classList.add('hidden');
+            }
+
+            document.getElementById('modal-video-input').value = t.videoUrl || '';
+            document.getElementById('modal-resource-input').value = t.resourceUrl || '';
+            if (editLinksMode) {
+                document.getElementById('modal-link-editor').classList.remove('hidden');
+            } else {
+                document.getElementById('modal-link-editor').classList.add('hidden');
+            }
+
+            document.getElementById('task-modal').classList.remove('hidden');
+        }
+
+        function closeTaskModal() {
+            document.getElementById('task-modal').classList.add('hidden');
+            currentModalTaskId = null;
+        }
+
+        function saveTaskModalChanges() {
+            const t = tasks.find(x => x.id === currentModalTaskId);
+            if (!t) return;
+            t.obs = document.getElementById('modal-obs-input').value.trim();
+            t.done = document.getElementById('modal-done-checkbox').checked;
+            if (editLinksMode) {
+                t.videoUrl = document.getElementById('modal-video-input').value.trim();
+                t.resourceUrl = document.getElementById('modal-resource-input').value.trim();
+            }
+            saveState();
+            closeTaskModal();
+            renderAllViews();
+            showToast('Cambios guardados correctamente', 'success');
+        }
+
+        function toggleLinkEditorMode() {
+            editLinksMode = !editLinksMode;
+            const btn = document.getElementById('btn-edit-links');
+            if (editLinksMode) {
+                btn.className = 'px-3.5 py-2 rounded-xl bg-[#6D28D9] text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition';
+                showToast('Modo edición de links activado: haz clic en cualquier tarea para pegar tus URLs', 'info');
+            } else {
+                btn.className = 'px-3.5 py-2 rounded-xl bg-[#F1EEFF] hover:bg-purple-100 text-[#6D28D9] border border-purple-200/70 text-xs font-extrabold flex items-center gap-1.5 transition';
+            }
+        }
+
+        function toggleAlertsDrawer() {
+            const panel = document.getElementById('alerts-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        function switchMainView(view) {
+            ['gantt', 'tasks', 'bridge'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+                const btn = document.getElementById(`view-btn-${v}`);
+                btn.className = 'px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 flex items-center gap-2 transition';
+            });
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+            document.getElementById(`view-btn-${view}`).className = 'px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-[#00264D] text-white shadow-xs flex items-center gap-2 transition';
+        }
+
+        function exportSummaryReport() {
+            const rows = [['Semana', 'Fecha', 'Categoria', 'Tarea', 'Estado', 'Observaciones_Laura']];
+            tasks.forEach(t => {
+                rows.push([
+                    `"${WEEKS_META[t.week].label}"`,
+                    `"${t.dateLabel}"`,
+                    `"${t.category}"`,
+                    `"${t.title.replace(/"/g, '""')}"`,
+                    t.done ? 'COMPLETADA' : 'PENDIENTE',
+                    `"${(t.obs || '').replace(/"/g, '""')}"`
+                ]);
+            });
+            if (bridgeNotes.length > 0) {
+                rows.push([]);
+                rows.push(['BITACORA PUENTE DE NOVEDADES DE LA U']);
+                rows.push(['Fecha', 'Tema', 'Detalle']);
+                bridgeNotes.forEach(n => rows.push([n.date, `"${n.topic}"`, `"${n.detail.replace(/"/g, '""')}"`]));
+            }
+            const csv = '\uFEFF' + rows.map(r => r.join(';')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Entrega_Cubrimiento_Laura_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            showToast('Reporte de avance descargado para Excel', 'success');
+        }
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            el.className = `${type === 'success' ? 'bg-[#0D9488]' : 'bg-[#6D28D9]'} text-white text-xs font-extrabold px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2`;
+            el.innerHTML = `<i class="fas fa-sparkles"></i> <span>${msg}</span>`;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 3200);
+        }
+    </script>
+</body>
+</html>
