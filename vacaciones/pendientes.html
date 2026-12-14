@@ -49,7 +49,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-ilumnoTeal bg-cyan-50 px-2 py-0.5 rounded-md border border-cyan-100">Formación POLI</span>
-                        <span class="text-xs font-medium text-slate-400">Cubrimiento: 21 Dic 2026 – 13 Ene 2027</span>
+                        <span class="text-xs font-medium text-slate-400">Cubrimiento: 21 Dic 2026 – 14 Ene 2027 (Regreso Angie: Vie 15 Ene)</span>
                     </div>
                     <h1 class="text-base md:text-lg font-extrabold text-ilumnoNavy leading-tight">Agenda Operativa & Carpetas de Apoyo — Laura</h1>
                 </div>
@@ -86,7 +86,7 @@
                     <button onclick="selectWeek('sem52')" id="wk-sem52" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-ilumnoNavy text-white transition">Semana 52 (21–25 Dic)</button>
                     <button onclick="selectWeek('sem53')" id="wk-sem53" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Semana 53 (28 Dic–1 Ene)</button>
                     <button onclick="selectWeek('sem1')" id="wk-sem1" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Semana 1 (4–8 Ene)</button>
-                    <button onclick="selectWeek('sem2')" id="wk-sem2" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Semana 2 (11–13 Ene)</button>
+                    <button onclick="selectWeek('sem2')" id="wk-sem2" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Semana 2 (11–14 Ene)</button>
                 </div>
 
                 <div class="flex items-center gap-4 text-xs">
@@ -154,7 +154,7 @@
         let activeFolderId = 'f_prepos';
         let isEditingLinks = false;
 
-        // 1. AGENDA DIARIA PRECARGADA (ESTRUCTURA LIMPIA TIPO EXCEL DE ANGIE)
+        // 1. AGENDA DIARIA PRECARGADA (HASTA JUEVES 14 ENE - REGRESO VIERNES 15 ENE)
         const DEFAULT_AGENDA = {
             sem52: [
                 {
@@ -333,8 +333,19 @@
                     dateTitle: 'Miércoles 13 de Enero de 2027',
                     scheduleTag: '8:00 a. m. – 4:00 p. m.',
                     tasks: [
-                        { id: 't47', text: 'Calibración Facultades (9:00 a. m.), Cartera/Tesorería (10:00 a. m.) y POLI Reincidentes (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
-                        { id: 't48', text: 'Dejar notas de empalme de retorno listas para regreso de Angie (Jueves 14 ene)', status: 'Pendiente', obs: '', folderRef: '' }
+                        { id: 't47', text: 'Daily Servicio (8:00 a. m.), Tráfico Rematrícula (9:00 a. m.), Calibración Facultades (9:00 a. m.), Cartera/Tesorería (10:00 a. m.) y POLI Reincidentes (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
+                        { id: 't48', text: 'Revisar comunicados de la U: publicar en Teams y actualizar ATOM', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
+                    ]
+                },
+                {
+                    dayId: 'd_14ene',
+                    dateTitle: 'Jueves 14 de Enero de 2027 (Último día de cubrimiento)',
+                    scheduleTag: '8:00 a. m. – 5:00 p. m.',
+                    tasks: [
+                        { id: 't49', text: 'Calibración Operaciones (9:00 a. m.) y Calibración Admisiones - Servicio (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
+                        { id: 't50', text: 'Actualización semanal de GIAN y SOPSER con novedades de la semana', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
+                        { id: 't51', text: 'Cargar Planning, ejecutar Pre-turno (12:00 m.) y Pos-turno (1:00 p. m.) + enviar asistencia y correo resumen', status: 'Pendiente', obs: '', folderRef: 'f_prepos' },
+                        { id: 't52', text: 'Dejar notas de empalme de retorno listas para regreso de Angie (Viernes 15 ene)', status: 'Pendiente', obs: '', folderRef: '' }
                     ]
                 }
             ]
@@ -404,7 +415,7 @@
                     {
                         title: 'Correo Avance Evaluación: "¿Cómo nos fue?" (28 Dic)',
                         subject: 'Seguimiento Evaluación Mensual Diciembre POLI | ¿Cómo nos fue?',
-                        body: `¡Hola equipo! Buen día 😊\n\nComparto el corte de participación de nuestra Evaluación Mensual de Diciembre. Agradecemos a quienes ya la completaron y recordamos a los compañeros relacionandos abajo realizarla antes del cierre del miércoles 30 de diciembre:\n\n[Pegar tabla o listado de pendientes]\n\nEnlace directo de evaluación: [Pegar enlace Forms]\n\n¡Cualquier duda quedo súper atenta!`
+                        body: `¡Hola equipo! Buen día 😊\n\nComparto el corte de participación de nuestra Evaluación Mensual de Diciembre. Agradecemos a quienes ya la completaron y recordamos a los compañeros relacionados abajo realizarla antes del cierre del miércoles 30 de diciembre:\n\n[Pegar tabla o listado de pendientes]\n\nEnlace directo de evaluación: [Pegar enlace Forms]\n\n¡Cualquier duda quedo súper atenta!`
                     },
                     {
                         title: 'Correo Resultados Finales Evaluación Diciembre (30 Dic)',
@@ -465,10 +476,10 @@
 
         function loadLocalData() {
             try {
-                const sAg = localStorage.getItem('ilumno_laura_agenda_v2');
+                const sAg = localStorage.getItem('ilumno_laura_agenda_v3');
                 agendaData = sAg ? JSON.parse(sAg) : JSON.parse(JSON.stringify(DEFAULT_AGENDA));
 
-                const sFol = localStorage.getItem('ilumno_laura_folders_v2');
+                const sFol = localStorage.getItem('ilumno_laura_folders_v3');
                 foldersData = sFol ? JSON.parse(sFol) : JSON.parse(JSON.stringify(DEFAULT_FOLDERS));
             } catch (e) {
                 agendaData = JSON.parse(JSON.stringify(DEFAULT_AGENDA));
@@ -477,8 +488,8 @@
         }
 
         function saveLocalData() {
-            localStorage.setItem('ilumno_laura_agenda_v2', JSON.stringify(agendaData));
-            localStorage.setItem('ilumno_laura_folders_v2', JSON.stringify(foldersData));
+            localStorage.setItem('ilumno_laura_agenda_v3', JSON.stringify(agendaData));
+            localStorage.setItem('ilumno_laura_folders_v3', JSON.stringify(foldersData));
         }
 
         function switchSection(sec) {
