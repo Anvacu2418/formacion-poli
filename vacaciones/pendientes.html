@@ -127,11 +127,16 @@
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h2 class="text-base font-extrabold text-ilumnoNavy">Biblioteca Operativa por Carpetas</h2>
-                    <p class="text-xs text-slate-500">Haz clic en cada carpeta para seguir el paso a paso, ver el video explicativo y abrir los correos modelo (<code>.msg</code>) o archivos Excel.</p>
+                    <p class="text-xs text-slate-500">Haz clic en cada carpeta para seguir el paso a paso, ver el video explicativo, abrir enlaces clave o descargar los correos modelo (<code>.msg</code>).</p>
                 </div>
-                <button onclick="toggleEditLinks()" id="btn-toggle-links" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition flex items-center gap-1.5 self-start">
-                    <i class="fas fa-pen"></i> <span>Editar Enlaces de Videos (Angie)</span>
-                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="toggleEditLinks()" id="btn-toggle-links" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition flex items-center gap-1.5">
+                        <i class="fas fa-pen"></i> <span>Editar Enlaces (Angie)</span>
+                    </button>
+                    <button onclick="copyFoldersJsonForGithub()" title="Copia la configuración de tus enlaces para dejarla fija en el archivo HTML" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold transition flex items-center gap-1.5">
+                        <i class="fas fa-code"></i> <span>Copiar Links para GitHub</span>
+                    </button>
+                </div>
             </div>
 
             <!-- Grid de Carpetas -->
@@ -142,6 +147,42 @@
         </section>
 
     </main>
+
+    <!-- ================================================================= -->
+    <!-- MODAL AGREGAR / EDITAR ENLACE EN CARPETA                          -->
+    <!-- ================================================================= -->
+    <div id="link-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="text-sm font-extrabold text-ilumnoNavy flex items-center gap-2">
+                    <i class="fas fa-link text-ilumnoTeal"></i> Agregar Enlace a la Carpeta
+                </h3>
+                <button onclick="closeLinkModal()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
+            </div>
+            <form onsubmit="saveNewFolderLink(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">Nombre del Botón / Enlace</label>
+                    <input required id="new-link-label" type="text" placeholder="Ej: Portal Cronos / Grabaciones SharePoint / Consola ATOM" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold outline-none focus:border-ilumnoTeal">
+                </div>
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">Tipo de Recurso</label>
+                    <select id="new-link-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold bg-slate-50 outline-none">
+                        <option value="tool">Herramienta / SharePoint / Web</option>
+                        <option value="video">Video Tutorial / Grabación</option>
+                        <option value="form">Formulario / Excel en Línea</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">URL Completa (https://...)</label>
+                    <input required id="new-link-url" type="url" placeholder="https://..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 outline-none focus:border-ilumnoTeal">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeLinkModal()" class="px-4 py-2 rounded-xl bg-slate-100 font-bold text-slate-600">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-ilumnoNavy hover:bg-blue-900 text-white font-extrabold">Guardar Enlace</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- TOAST -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none"></div>
@@ -353,16 +394,17 @@
             ]
         };
 
-        // 2. CARPETAS CON PASO A PASO ACTUALIZADO, VIDEOS, EXCEL Y CORREOS .MSG DE OUTLOOK
+        // 2. CARPETAS CON ENLACES DINÁMICOS, VIDEOS, EXCEL Y CORREOS OUTLOOK (.MSG)
         const DEFAULT_FOLDERS = [
             {
                 id: 'f_prepos',
                 name: '1. Pre-turno, Pos-turno y Planning',
                 icon: 'fa-chalkboard-teacher',
                 color: 'text-indigo-600 bg-indigo-50',
-                videoUrl: 'https://drive.google.com/',
-                resourceUrl: 'https://whitneyintl.sharepoint.com/',
-                resourceLabel: 'Carpeta SharePoint Pre/Pos Turno',
+                links: [
+                    { label: 'Ver Video Explicativo (Planning & Pre/Pos)', url: 'https://drive.google.com/', type: 'video' },
+                    { label: 'Carpeta Grabaciones SharePoint Pre/Pos', url: 'https://whitneyintl.sharepoint.com/', type: 'tool' }
+                ],
                 steps: [
                     'Descargar de Cronos la programación del jueves para poder realizar el Planning de las sesiones.',
                     'Ejecutar el Pre-turno (12:00 m.) y Pos-turno (1:00 p. m.), revisando juiciosamente quién falta dentro de la sesión.',
@@ -390,9 +432,11 @@
                 name: '2. Bases: Cartelera, ATOM, GIAN y SOPSER',
                 icon: 'fa-database',
                 color: 'text-teal-600 bg-teal-50',
-                videoUrl: 'https://drive.google.com/',
-                resourceUrl: SHAREPOINT_TRAZABILIDAD_URL,
-                resourceLabel: 'Lista SharePoint Trazabilidad U',
+                links: [
+                    { label: 'Ver Video Explicativo (Bases & Cartelera)', url: 'https://drive.google.com/', type: 'video' },
+                    { label: 'Lista SharePoint Trazabilidad U', url: SHAREPOINT_TRAZABILIDAD_URL, type: 'tool' },
+                    { label: 'Consola ATOM Inbox', url: 'https://app.atomchat.io/', type: 'tool' }
+                ],
                 steps: [
                     'Diario: Revisar la cartelera de Teams del Politécnico Grancolombiano y los correos de la U.',
                     'Diario: Redactar y publicar comunicados en Teams (skill comunicados-poli) y actualizar las cápsulas en ATOM (skill atom-faqs-poli).',
@@ -415,9 +459,10 @@
                 name: '3. Evaluación Mensual & Informes',
                 icon: 'fa-chart-pie',
                 color: 'text-pink-600 bg-pink-50',
-                videoUrl: 'https://drive.google.com/',
-                resourceUrl: 'https://forms.office.com/',
-                resourceLabel: 'Abrir Microsoft Forms Evaluación',
+                links: [
+                    { label: 'Ver Video Explicativo (Evaluación & Informes)', url: 'https://drive.google.com/', type: 'video' },
+                    { label: 'Abrir Microsoft Forms Evaluación', url: 'https://forms.office.com/', type: 'form' }
+                ],
                 steps: [
                     'Semana 52 (Lunes 21 dic): Compartir enlace de Microsoft Forms de la Evaluación de Diciembre.',
                     'Semana 53 (Lunes 28 dic): Cruzar respuestas con el Excel de control y enviar el correo "¿Cómo nos fue?" para impulsar a los pendientes.',
@@ -461,9 +506,9 @@
                 name: '4. Coaching & Ruta Comercial Enero',
                 icon: 'fa-bullseye',
                 color: 'text-amber-600 bg-amber-50',
-                videoUrl: 'https://drive.google.com/',
-                resourceUrl: '',
-                resourceLabel: '',
+                links: [
+                    { label: 'Ver Video Explicativo (Coaching & Ruta)', url: 'https://drive.google.com/', type: 'video' }
+                ],
                 steps: [
                     'Si apoyas con algún coaching pendiente en diciembre: graba la sesión, copia la transcripción y pégala en Gemini con skill bitacora-coaching-poli para copiar la fila de 24 columnas al Excel.',
                     'Semana 1 Ene (Martes 5 ene): Enviar el correo de Plan Mensual de Coaching de inicio de mes.',
@@ -490,9 +535,10 @@
                 name: '5. Grupo de Traslado (5 días) & OJT',
                 icon: 'fa-users',
                 color: 'text-sky-600 bg-sky-50',
-                videoUrl: 'https://drive.google.com/',
-                resourceUrl: './index.html',
-                resourceLabel: 'Abrir Curso Maestro Web',
+                links: [
+                    { label: 'Ver Video Explicativo (Traslado & OJT)', url: 'https://drive.google.com/', type: 'video' },
+                    { label: 'Abrir Curso Maestro Web', url: './index.html', type: 'tool' }
+                ],
                 steps: [
                     'Angie lidera Días 1 y 2 (jueves 17 y viernes 18 dic).',
                     'Laura termina Días 3, 4 y 5 (lunes 21, martes 22 y miércoles 23 dic) apoyándose en el curso web y envía el correo de cierre de capacitación.',
@@ -527,10 +573,10 @@
 
         function loadLocalData() {
             try {
-                const sAg = localStorage.getItem('ilumno_laura_agenda_v4');
+                const sAg = localStorage.getItem('ilumno_laura_agenda_v5');
                 agendaData = sAg ? JSON.parse(sAg) : JSON.parse(JSON.stringify(DEFAULT_AGENDA));
 
-                const sFol = localStorage.getItem('ilumno_laura_folders_v4');
+                const sFol = localStorage.getItem('ilumno_laura_folders_v5');
                 foldersData = sFol ? JSON.parse(sFol) : JSON.parse(JSON.stringify(DEFAULT_FOLDERS));
             } catch (e) {
                 agendaData = JSON.parse(JSON.stringify(DEFAULT_AGENDA));
@@ -539,8 +585,8 @@
         }
 
         function saveLocalData() {
-            localStorage.setItem('ilumno_laura_agenda_v4', JSON.stringify(agendaData));
-            localStorage.setItem('ilumno_laura_folders_v4', JSON.stringify(foldersData));
+            localStorage.setItem('ilumno_laura_agenda_v5', JSON.stringify(agendaData));
+            localStorage.setItem('ilumno_laura_folders_v5', JSON.stringify(foldersData));
         }
 
         function switchSection(sec) {
@@ -593,7 +639,6 @@
 
             container.innerHTML = days.map((dayObj, dIdx) => `
                 <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
-                    <!-- Encabezado Azul Marino estilo Excel de Angie -->
                     <div class="bg-ilumnoNavy text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5">
                             <i class="fas fa-calendar-check text-amber-300"></i>
@@ -607,7 +652,6 @@
                         </div>
                     </div>
 
-                    <!-- Tabla de Tareas del Día -->
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
@@ -694,11 +738,12 @@
             renderFolders();
         }
 
-        // RENDERIZAR CARPETAS, CORREOS .MSG Y ARCHIVOS EXCEL
+        // RENDERIZAR CARPETAS, ENLACES DINÁMICOS, CORREOS .MSG Y ARCHIVOS EXCEL
         function renderFolders() {
             const grid = document.getElementById('folders-grid');
             grid.innerHTML = foldersData.map(f => {
                 const isSelected = f.id === activeFolderId;
+                const linksCount = (f.links || []).length;
                 return `
                     <button onclick="selectFolder('${f.id}')" class="text-left p-4 rounded-2xl border transition flex items-center gap-3.5 ${isSelected ? 'bg-ilumnoNavy text-white border-ilumnoNavy shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:border-ilumnoTeal'}">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${isSelected ? 'bg-white/15 text-amber-300' : f.color}">
@@ -706,13 +751,14 @@
                         </div>
                         <div>
                             <span class="text-xs font-extrabold block leading-snug">${f.name}</span>
-                            <span class="text-[10px] ${isSelected ? 'text-cyan-200' : 'text-slate-400'}">${f.msgFiles.length} correo(s) .msg + Video guía</span>
+                            <span class="text-[10px] ${isSelected ? 'text-cyan-200' : 'text-slate-400'}">${linksCount} enlace(s) • ${f.msgFiles.length} correo(s)</span>
                         </div>
                     </button>
                 `;
             }).join('');
 
             const active = foldersData.find(x => x.id === activeFolderId) || foldersData[0];
+            if (!active.links) active.links = [];
             const panel = document.getElementById('folder-detail-panel');
 
             panel.innerHTML = `
@@ -721,28 +767,52 @@
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-ilumnoTeal">Carpeta Seleccionada</span>
                         <h3 class="text-lg font-extrabold text-ilumnoNavy">${active.name}</h3>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <a href="${active.videoUrl || '#'}" target="_blank" class="px-4 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-ilumnoPink border border-pink-200 text-xs font-extrabold flex items-center gap-2 transition">
-                            <i class="fas fa-play-circle text-sm"></i> Ver Video Explicativo
-                        </a>
-                        ${active.resourceUrl ? `
-                            <a href="${active.resourceUrl}" target="_blank" class="px-4 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-ilumnoTeal border border-cyan-200 text-xs font-extrabold flex items-center gap-2 transition">
-                                <i class="fas fa-external-link-alt"></i> ${active.resourceLabel || 'Abrir Recurso'}
-                            </a>
-                        ` : ''}
-                    </div>
+                    <button onclick="openLinkModal()" class="px-4 py-2 rounded-xl bg-ilumnoTeal hover:bg-[#0089A8] text-white text-xs font-extrabold flex items-center gap-2 transition shadow-2xs self-start md:self-auto">
+                        <i class="fas fa-plus"></i> <span>Agregar Enlace / Video a esta Carpeta</span>
+                    </button>
                 </div>
 
-                ${isEditingLinks ? `
-                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                        <div>
-                            <label class="font-bold text-slate-700 block mb-1">URL Video Tutorial:</label>
-                            <input type="url" value="${active.videoUrl || ''}" onchange="updateFolderLink('${active.id}', 'videoUrl', this.value)" placeholder="https://..." class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white">
-                        </div>
-                        <div>
-                            <label class="font-bold text-slate-700 block mb-1">URL SharePoint / Herramienta:</label>
-                            <input type="url" value="${active.resourceUrl || ''}" onchange="updateFolderLink('${active.id}', 'resourceUrl', this.value)" placeholder="https://..." class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white">
-                        </div>
+                <!-- Botonera de Enlaces y Videos de la Carpeta -->
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-extrabold text-ilumnoNavy uppercase tracking-wider"><i class="fas fa-link text-ilumnoTeal mr-1.5"></i>Enlaces Clave, Videos y Herramientas</h4>
+                    ${active.links.length === 0
+                        ? `<p class="text-xs text-slate-400 italic">No hay enlaces cargados en esta carpeta aún. Usa el botón "+ Agregar Enlace" para añadir los que necesites.</p>`
+                        : `<div class="flex flex-wrap gap-2.5">
+                            ${active.links.map((lk, lIdx) => {
+                                const btnStyle = lk.type === 'video'
+                                    ? 'bg-pink-50 hover:bg-pink-100 text-ilumnoPink border-pink-200'
+                                    : lk.type === 'form'
+                                    ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200'
+                                    : 'bg-cyan-50 hover:bg-cyan-100 text-ilumnoTeal border-cyan-200';
+                                const iconCls = lk.type === 'video' ? 'fa-play-circle' : lk.type === 'form' ? 'fa-file-alt' : 'fa-external-link-alt';
+
+                                return `
+                                    <div class="inline-flex items-center rounded-xl border ${btnStyle} overflow-hidden">
+                                        <a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 text-xs font-extrabold flex items-center gap-2 transition">
+                                            <i class="fas ${iconCls}"></i> <span>${lk.label}</span>
+                                        </a>
+                                        ${isEditingLinks ? `
+                                            <button onclick="deleteFolderLink('${active.id}', ${lIdx})" title="Eliminar enlace" class="px-2.5 py-2 bg-rose-500 hover:bg-rose-600 text-white text-xs transition">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>`
+                    }
+                </div>
+
+                <!-- Editor rápido de URLs existentes cuando Angie activa "Editar Enlaces" -->
+                ${isEditingLinks && active.links.length > 0 ? `
+                    <div class="bg-amber-50/80 p-4 rounded-xl border border-amber-200 space-y-2.5 text-xs">
+                        <strong class="text-amber-900 block"><i class="fas fa-pen mr-1"></i> Edición rápida de enlaces de esta carpeta:</strong>
+                        ${active.links.map((lk, lIdx) => `
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 items-center">
+                                <input type="text" value="${lk.label.replace(/"/g, '&quot;')}" onchange="updateSingleLink('${active.id}', ${lIdx}, 'label', this.value)" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-white font-semibold">
+                                <input type="url" value="${lk.url}" onchange="updateSingleLink('${active.id}', ${lIdx}, 'url', this.value)" class="md:col-span-2 px-3 py-1.5 rounded-lg border border-amber-300 bg-white">
+                            </div>
+                        `).join('')}
                     </div>
                 ` : ''}
 
@@ -803,19 +873,61 @@
             isEditingLinks = !isEditingLinks;
             const btn = document.getElementById('btn-toggle-links');
             btn.className = isEditingLinks
-                ? 'px-3.5 py-2 rounded-xl bg-amber-500 text-white text-xs font-extrabold transition flex items-center gap-1.5 self-start'
-                : 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition flex items-center gap-1.5 self-start';
+                ? 'px-3.5 py-2 rounded-xl bg-amber-500 text-white text-xs font-extrabold transition flex items-center gap-1.5'
+                : 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition flex items-center gap-1.5';
             renderFolders();
         }
 
-        function updateFolderLink(fId, field, val) {
+        function openLinkModal() {
+            document.getElementById('new-link-label').value = '';
+            document.getElementById('new-link-url').value = '';
+            document.getElementById('link-modal').classList.remove('hidden');
+        }
+
+        function closeLinkModal() {
+            document.getElementById('link-modal').classList.add('hidden');
+        }
+
+        function saveNewFolderLink(e) {
+            e.preventDefault();
+            const label = document.getElementById('new-link-label').value.trim();
+            const type = document.getElementById('new-link-type').value;
+            const url = document.getElementById('new-link-url').value.trim();
+            const folder = foldersData.find(x => x.id === activeFolderId);
+            if (!folder || !label || !url) return;
+
+            if (!folder.links) folder.links = [];
+            folder.links.push({ label, url, type });
+            saveLocalData();
+            closeLinkModal();
+            renderFolders();
+            showToast('Enlace agregado correctamente a la carpeta');
+        }
+
+        function updateSingleLink(fId, lIdx, field, val) {
             const f = foldersData.find(x => x.id === fId);
-            if (f) {
-                f[field] = val.trim();
+            if (f && f.links[lIdx]) {
+                f.links[lIdx][field] = val.trim();
                 saveLocalData();
                 renderFolders();
                 showToast('Enlace actualizado');
             }
+        }
+
+        function deleteFolderLink(fId, lIdx) {
+            const f = foldersData.find(x => x.id === fId);
+            if (f && f.links[lIdx]) {
+                f.links.splice(lIdx, 1);
+                saveLocalData();
+                renderFolders();
+                showToast('Enlace eliminado');
+            }
+        }
+
+        function copyFoldersJsonForGithub() {
+            const payload = `const DEFAULT_FOLDERS = ${JSON.stringify(foldersData, null, 4)};`;
+            navigator.clipboard.writeText(payload);
+            showToast('Código DEFAULT_FOLDERS copiado: pégalo en tu HTML antes de subir a GitHub');
         }
 
         function exportToExcelCsv() {
@@ -848,7 +960,7 @@
             el.innerHTML = `<i class="fas fa-check-circle text-emerald-400"></i> <span>${msg}</span>`;
             const box = document.getElementById('toast');
             box.appendChild(el);
-            setTimeout(() => el.remove(), 3000);
+            setTimeout(() => el.remove(), 3500);
         }
     </script>
 </body>
