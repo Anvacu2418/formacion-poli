@@ -56,16 +56,23 @@
             </div>
 
             <!-- Pestañas Principales -->
-            <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
                 <button onclick="switchSection('agenda')" id="nav-agenda" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-ilumnoNavy text-white shadow-2xs transition flex items-center gap-2">
                     <i class="fas fa-calendar-day text-amber-300"></i> <span>1. Agenda por Día</span>
                 </button>
                 <button onclick="switchSection('carpetas')" id="nav-carpetas" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-ilumnoNavy transition flex items-center gap-2">
                     <i class="fas fa-folder-open text-ilumnoTeal"></i> <span>2. Carpetas, Videos & Correos (.msg)</span>
                 </button>
-                <button onclick="exportToExcelCsv()" title="Descargar respaldo en Excel" class="px-3 py-2 rounded-lg text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition flex items-center gap-1.5">
-                    <i class="fas fa-file-excel"></i> <span class="hidden sm:inline">Exportar</span>
+                <button onclick="exportToExcelCsv()" title="Descargar Excel con todas las observaciones de Laura" class="px-3 py-2 rounded-lg text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition flex items-center gap-1.5">
+                    <i class="fas fa-file-excel"></i> <span>Excel Avance</span>
                 </button>
+                <button onclick="exportBackupJson()" title="Descargar archivo de respaldo completo para entregar a Angie" class="px-3 py-2 rounded-lg text-xs font-bold text-indigo-700 hover:bg-indigo-50 transition flex items-center gap-1.5">
+                    <i class="fas fa-download"></i> <span>Respaldo (.json)</span>
+                </button>
+                <label title="Cargar respaldo enviado por Laura" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fas fa-upload"></i> <span class="hidden sm:inline">Cargar</span>
+                    <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden">
+                </label>
             </div>
         </div>
     </header>
@@ -127,7 +134,7 @@
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h2 class="text-base font-extrabold text-ilumnoNavy">Biblioteca Operativa por Carpetas</h2>
-                    <p class="text-xs text-slate-500">Haz clic en cada carpeta para seguir el paso a paso, ver el video explicativo, abrir los enlaces que agregues o descargar los correos modelo (<code>.msg</code>).</p>
+                    <p class="text-xs text-slate-500">Haz clic en cada carpeta para seguir el paso a paso, ver el video explicativo, abrir los enlaces cargados o descargar los correos modelo (<code>.msg</code>).</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button onclick="toggleEditLinks()" id="btn-toggle-links" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition flex items-center gap-1.5">
@@ -139,7 +146,7 @@
                 </div>
             </div>
 
-            <!-- Grid de Carpetas -->
+            <!-- Grid de 6 Carpetas -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="folders-grid"></div>
 
             <!-- Visor del Contenido de la Carpeta Abierta -->
@@ -206,7 +213,7 @@
                     tasks: [
                         { id: 't1', text: 'Actualizar a Geeko (8:00 a. m.) y Daily Servicio (8:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
                         { id: 't2', text: 'Grupo Traslado (Día 3/5): Continuar formación con curso maestro', status: 'Pendiente', obs: '', folderRef: 'f_traslado' },
-                        { id: 't3', text: 'Enviar link de Evaluación Mensual de Diciembre a Expertos y Staff', status: 'Pendiente', obs: '', folderRef: 'f_informes' },
+                        { id: 't3', text: 'Enviar link de Evaluación Mensual de Diciembre a Expertos y Staff', status: 'Pendiente', obs: '', folderRef: 'f_evaluacion' },
                         { id: 't4', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
                         { id: 't5', text: 'Reunión de Seguimiento ATOM con Angela Becerra (4:00 p. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
                     ]
@@ -258,7 +265,7 @@
                     scheduleTag: '8:00 a. m. – 5:00 p. m.',
                     tasks: [
                         { id: 't17', text: 'Actualizar a Geeko (8:00 a. m.) y Daily Servicio (8:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't18', text: 'Enviar correo "¿Cómo nos fue?" con corte de pendientes Evaluación Diciembre', status: 'Pendiente', obs: '', folderRef: 'f_informes' },
+                        { id: 't18', text: 'Enviar correo "¿Cómo nos fue?" con corte de pendientes Evaluación Diciembre', status: 'Pendiente', obs: '', folderRef: 'f_evaluacion' },
                         { id: 't19', text: 'Seguimiento OJT Grupo de Traslado + Cartelera Teams, ATOM y SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
                         { id: 't20', text: 'Reunión de Seguimiento ATOM con Angela Becerra (4:00 p. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
                     ]
@@ -277,8 +284,8 @@
                     dateTitle: 'Miércoles 30 de Diciembre de 2026',
                     scheduleTag: '8:00 a. m. – 4:00 p. m.',
                     tasks: [
-                        { id: 't23', text: 'Daily Servicio (8:00 a. m.), Tráfico Rematrícula (9:00 a. m.) y POLI Reincidentes (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
-                        { id: 't24', text: 'Descargar CSV Evaluación Diciembre y enviar correo de Resultados Finales', status: 'Pendiente', obs: '', folderRef: 'f_informes' },
+                        { id: 't23', text: 'Daily Servicio (8:00 a. m.), Tráfico Rematrícula (9:00 a. m.) y POLI Reincidentes (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_reincidentes' },
+                        { id: 't24', text: 'Descargar CSV Evaluación Diciembre y enviar correo de Resultados Finales', status: 'Pendiente', obs: '', folderRef: 'f_evaluacion' },
                         { id: 't25', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
                     ]
                 },
@@ -318,7 +325,7 @@
                     scheduleTag: '8:00 a. m. – 4:00 p. m.',
                     tasks: [
                         { id: 't33', text: 'Calibración RYC - Servicio (10:00 a. m.) y Calibración Recaudos - Servicio (11:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
-                        { id: 't34', text: 'Enviar correo de Plan Mensual de Coaching de inicio de mes + Informe Ejecutivo Coaching (esperando actualización)', status: 'Pendiente', obs: '', folderRef: 'f_coaching' }
+                        { id: 't34', text: 'Enviar correo de Plan Mensual de Coaching de inicio de mes + Informes Mensuales (esperando actualización)', status: 'Pendiente', obs: '', folderRef: 'f_coaching' }
                     ]
                 },
                 {
@@ -357,7 +364,7 @@
                     scheduleTag: '8:00 a. m. – 5:00 p. m.',
                     tasks: [
                         { id: 't42', text: 'Actualizar a Geeko (8:00 a. m.) y Daily Servicio (8:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't43', text: 'Reunión Primaria con Sandra Gómez y Calidad (12:00 m. - Balance Dic y Plan Ene)', status: 'Pendiente', obs: '', folderRef: 'f_informes' },
+                        { id: 't43', text: 'Reunión Primaria con Sandra Gómez y Calidad (12:00 m. - Balance Dic y Plan Ene)', status: 'Pendiente', obs: '', folderRef: 'f_coaching' },
                         { id: 't44', text: 'Reunión de Seguimiento ATOM con Angela Becerra (4:00 p. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
                     ]
                 },
@@ -375,7 +382,7 @@
                     dateTitle: 'Miércoles 13 de Enero de 2027',
                     scheduleTag: '8:00 a. m. – 4:00 p. m.',
                     tasks: [
-                        { id: 't47', text: 'Daily Servicio (8:00 a. m.), Tráfico Rematrícula (9:00 a. m.), Calibración Facultades (9:00 a. m.), Cartera/Tesorería (10:00 a. m.) y POLI Reincidentes (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
+                        { id: 't47', text: 'Daily Servicio (8:00 a. m.), Tráfico Rematrícula (9:00 a. m.), Calibración Facultades (9:00 a. m.), Cartera/Tesorería (10:00 a. m.) y POLI Reincidentes (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_reincidentes' },
                         { id: 't48', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
                     ]
                 },
@@ -387,13 +394,13 @@
                         { id: 't49', text: 'Calibración Operaciones (9:00 a. m.) y Calibración Admisiones - Servicio (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
                         { id: 't50', text: 'Descargar Cronos, armar Planning y actualizar semanalmente GIAN y SOPSER', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
                         { id: 't51', text: 'Ejecutar Pre-turno (12:00 m.) y Pos-turno (1:00 p. m.), subir grabaciones a SharePoint y enviar 2 correos resumen', status: 'Pendiente', obs: '', folderRef: 'f_prepos' },
-                        { id: 't52', text: 'Dejar notas de empalme de retorno listas para regreso de Angie (Viernes 15 ene)', status: 'Pendiente', obs: '', folderRef: '' }
+                        { id: 't52', text: 'Descargar Respaldo (.json) / Excel Avance para regreso de Angie (Viernes 15 ene)', status: 'Pendiente', obs: '', folderRef: '' }
                     ]
                 }
             ]
         };
 
-        // 2. CARPETAS CON VIDEOS Y ENLACES EDITABLES/ELIMINABLES + CORREOS .MSG + EXCEL
+        // 2. CARPETAS CON VIDEOS Y ENLACES EDITABLES/ELIMINABLES + CORREOS .MSG (6 CARPETAS)
         const DEFAULT_FOLDERS = [
             {
                 id: 'f_prepos',
@@ -422,8 +429,7 @@
                         fileUrl: './correos/resumen-pre-pos.msg',
                         fileName: 'Resumen Pre y Posturno POLI.msg'
                     }
-                ],
-                excelFiles: []
+                ]
             },
             {
                 id: 'f_bases',
@@ -448,22 +454,20 @@
                         fileUrl: './correos/hallazgos-atom.msg',
                         fileName: 'Hallazgos en el flujo ATOM.msg'
                     }
-                ],
-                excelFiles: []
+                ]
             },
             {
-                id: 'f_informes',
-                name: '3. Evaluación Mensual & Informes',
-                icon: 'fa-chart-pie',
+                id: 'f_evaluacion',
+                name: '3. Evaluación Mensual',
+                icon: 'fa-clipboard-check',
                 color: 'text-pink-600 bg-pink-50',
                 links: [
                     { label: 'Ver Video Explicativo', url: 'https://drive.google.com/', type: 'video' }
                 ],
                 steps: [
                     'Semana 52 (Lunes 21 dic): Compartir enlace de Microsoft Forms de la Evaluación de Diciembre.',
-                    'Semana 53 (Lunes 28 dic): Cruzar respuestas con el Excel de control y enviar el correo "¿Cómo nos fue?" para impulsar a los pendientes.',
-                    'Cierre de mes (Miércoles 30 dic): Descargar CSV de Forms, procesarlo en Gemini con skill analista-evaluaciones-poli (solo 1er intento) y enviar correo de Resultados Finales.',
-                    'Informe Mensual (Semana 1 Ene): Esperar a que el equipo Comercial actualice el archivo de informe de los expertos, consolidar la Bitácora Mensual y enviar el reporte.'
+                    'Semana 53 (Lunes 28 dic): Cruzar respuestas con el archivo de control y enviar el correo "¿Cómo nos fue?" para impulsar a los pendientes.',
+                    'Cierre de mes (Miércoles 30 dic): Descargar CSV de Forms, procesarlo en Gemini con skill analista-evaluaciones-poli (solo 1er intento) y enviar correo de Resultados Finales.'
                 ],
                 msgFiles: [
                     {
@@ -478,28 +482,11 @@
                         fileUrl: './correos/resultados-evaluacion.msg',
                         fileName: 'Resultados Evaluacion de Conocimientos POLI.msg'
                     }
-                ],
-                excelFiles: [
-                    {
-                        title: 'Excel 1: Bitácora Mensual de Coaching y Seguimiento',
-                        desc: 'Archivo maestro donde se consolidan las sesiones del mes.',
-                        fileUrl: './archivos/bitacora-mensual.xlsx'
-                    },
-                    {
-                        title: 'Excel 2: Base Control "¿Cómo nos fue?" (Pendientes)',
-                        desc: 'Plantilla de cruce para identificar quién falta por presentar la evaluación.',
-                        fileUrl: './archivos/control-como-nos-fue.xlsx'
-                    },
-                    {
-                        title: 'Excel 3: Consolidado Informe Final Evaluación',
-                        desc: 'Archivo base para sacar las métricas finales del mes.',
-                        fileUrl: './archivos/informe-final-evaluacion.xlsx'
-                    }
                 ]
             },
             {
                 id: 'f_coaching',
-                name: '4. Coaching & Ruta Comercial Enero',
+                name: '4. Coaching, Informes Mensuales & Ruta Enero',
                 icon: 'fa-bullseye',
                 color: 'text-amber-600 bg-amber-50',
                 links: [
@@ -507,13 +494,13 @@
                 ],
                 steps: [
                     'Si apoyas con algún coaching pendiente en diciembre: graba la sesión, copia la transcripción y pégala en Gemini con skill bitacora-coaching-poli para copiar la fila de 24 columnas al Excel.',
-                    'Semana 1 Ene (Martes 5 ene): Enviar el correo de Plan Mensual de Coaching de inicio de mes.',
+                    'Informes Mensuales (Semana 1 Ene): Esperar a que el equipo Comercial actualice el archivo de informe de los expertos, consolidar la Bitácora Mensual y enviar el Informe Ejecutivo Mensual junto con el Plan Mensual de Coaching de inicio de mes.',
                     'Semana 1 Ene (Miércoles 6 ene): Coordinar con Calidad el atributo comercial con mayor afectación y enviar el correo de Ruta Formativa / Taller Comercial Enero (skill rutas-formativas).'
                 ],
                 msgFiles: [
                     {
-                        title: 'Correo 1: Plan Mensual de Coaching (Inicio de mes)',
-                        desc: 'Abre el .msg en Outlook para enviar la programación mensual de coaching.',
+                        title: 'Correo 1: Plan Mensual de Coaching & Informe Mensual',
+                        desc: 'Abre el .msg en Outlook para enviar la programación y resultados mensuales de coaching.',
                         fileUrl: './correos/plan-mensual-coaching.msg',
                         fileName: 'Plan Mensual de Coaching POLI.msg'
                     },
@@ -523,8 +510,7 @@
                         fileUrl: './correos/ruta-formativa.msg',
                         fileName: 'Ruta Formativa Enero POLI.msg'
                     }
-                ],
-                excelFiles: []
+                ]
             },
             {
                 id: 'f_traslado',
@@ -552,8 +538,30 @@
                         fileUrl: './correos/cierre-ojt.msg',
                         fileName: 'Cierre OJT Grupo Traslado POLI.msg'
                     }
+                ]
+            },
+            {
+                id: 'f_reincidentes',
+                name: '6. Taller de Reincidentes (4 Mínimos / 90 días)',
+                icon: 'fa-user-shield',
+                color: 'text-purple-600 bg-purple-50',
+                links: [
+                    { label: 'Ver Video Explicativo', url: 'https://drive.google.com/', type: 'video' }
                 ],
-                excelFiles: []
+                steps: [
+                    'Identificar el listado de asesores que hayan acumulado 4 mínimos en monitoreos de calidad durante un periodo de 90 días.',
+                    'Preparar el espacio formativo (casos prácticos y diagnóstico de brechas), separar la agenda con los líderes y crear el Planning de la sesión.',
+                    'Ejecutar el taller de refuerzo con foco en pensamiento crítico y solución de raíz.',
+                    'Posterior a la sesión: enviar el correo oficial de cierre, asistencia y compromisos adquiridos utilizando el modelo adjunto.'
+                ],
+                msgFiles: [
+                    {
+                        title: 'Correo: Cierre y Compromisos Taller de Reincidentes',
+                        desc: 'Abre el .msg en Outlook para enviar el reporte posterior a la sesión de reincidentes.',
+                        fileUrl: './correos/taller-reincidentes.msg',
+                        fileName: 'Taller de Reincidentes POLI.msg'
+                    }
+                ]
             }
         ];
 
@@ -568,11 +576,25 @@
 
         function loadLocalData() {
             try {
-                const sAg = localStorage.getItem('ilumno_laura_agenda_v6');
+                // Mantiene compatibilidad con datos previos en v6 y migra limpiamente a v7 sin perder enlaces montados
+                const sAg = localStorage.getItem('ilumno_laura_agenda_v7') || localStorage.getItem('ilumno_laura_agenda_v6');
                 agendaData = sAg ? JSON.parse(sAg) : JSON.parse(JSON.stringify(DEFAULT_AGENDA));
 
-                const sFol = localStorage.getItem('ilumno_laura_folders_v6');
-                foldersData = sFol ? JSON.parse(sFol) : JSON.parse(JSON.stringify(DEFAULT_FOLDERS));
+                const sFolRaw = localStorage.getItem('ilumno_laura_folders_v7') || localStorage.getItem('ilumno_laura_folders_v6');
+                if (sFolRaw) {
+                    const parsedPrev = JSON.parse(sFolRaw);
+                    // Conserva los links exactos que Angie ya montó en cada carpeta previa y actualiza estructura de carpetas
+                    foldersData = DEFAULT_FOLDERS.map(defF => {
+                        const prevMatch = parsedPrev.find(p => p.id === defF.id || (defF.id === 'f_evaluacion' && p.id === 'f_informes'));
+                        if (prevMatch && Array.isArray(prevMatch.links) && prevMatch.links.length > 0) {
+                            return { ...defF, links: prevMatch.links };
+                        }
+                        return defF;
+                    });
+                } else {
+                    foldersData = JSON.parse(JSON.stringify(DEFAULT_FOLDERS));
+                }
+                saveLocalData();
             } catch (e) {
                 agendaData = JSON.parse(JSON.stringify(DEFAULT_AGENDA));
                 foldersData = JSON.parse(JSON.stringify(DEFAULT_FOLDERS));
@@ -580,8 +602,8 @@
         }
 
         function saveLocalData() {
-            localStorage.setItem('ilumno_laura_agenda_v6', JSON.stringify(agendaData));
-            localStorage.setItem('ilumno_laura_folders_v6', JSON.stringify(foldersData));
+            localStorage.setItem('ilumno_laura_agenda_v7', JSON.stringify(agendaData));
+            localStorage.setItem('ilumno_laura_folders_v7', JSON.stringify(foldersData));
         }
 
         function switchSection(sec) {
@@ -733,7 +755,7 @@
             renderFolders();
         }
 
-        // RENDERIZAR CARPETAS, VIDEOS/ENLACES EDITABLES, CORREOS .MSG Y EXCEL
+        // RENDERIZAR CARPETAS, VIDEOS/ENLACES EDITABLES Y CORREOS .MSG
         function renderFolders() {
             const grid = document.getElementById('folders-grid');
             grid.innerHTML = foldersData.map(f => {
@@ -844,26 +866,6 @@
                         `).join('')}
                     </div>
                 </div>
-
-                <!-- Archivos Excel de Apoyo (si la carpeta los tiene) -->
-                ${active.excelFiles && active.excelFiles.length > 0 ? `
-                    <div class="space-y-3 pt-2 border-t border-slate-100">
-                        <h4 class="text-xs font-extrabold text-ilumnoNavy uppercase tracking-wider"><i class="fas fa-file-excel text-emerald-600 mr-1.5"></i>Archivos Excel de Seguimiento y Cruce</h4>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                            ${active.excelFiles.map(ex => `
-                                <div class="border border-emerald-200/80 rounded-2xl p-4 bg-emerald-50/30 flex flex-col justify-between gap-3">
-                                    <div>
-                                        <strong class="text-xs font-extrabold text-emerald-950 block">${ex.title}</strong>
-                                        <p class="text-[11px] text-slate-600 mt-1">${ex.desc}</p>
-                                    </div>
-                                    <a href="${ex.fileUrl}" download onclick="showToast('Descargando archivo Excel...')" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition">
-                                        <i class="fas fa-download"></i> <span>Descargar Excel</span>
-                                    </a>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                ` : ''}
             `;
         }
 
@@ -955,6 +957,40 @@
             a.download = `Agenda_Cubrimiento_Laura_${new Date().toISOString().slice(0, 10)}.csv`;
             a.click();
             showToast('Excel descargado correctamente');
+        }
+
+        function exportBackupJson() {
+            const backup = {
+                exportedAt: new Date().toISOString(),
+                agendaData,
+                foldersData
+            };
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Respaldo_Cubrimiento_Laura_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            showToast('Respaldo .json descargado para entregar a Angie');
+        }
+
+        function importBackupJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed.agendaData) agendaData = parsed.agendaData;
+                    if (parsed.foldersData) foldersData = parsed.foldersData;
+                    saveLocalData();
+                    renderAgenda();
+                    renderFolders();
+                    showToast('Respaldo cargado correctamente en pantalla');
+                } catch (err) {
+                    showToast('El archivo seleccionado no es un respaldo válido');
+                }
+            };
+            reader.readAsText(file);
         }
 
         function showToast(msg) {
