@@ -41,38 +41,40 @@
     <!-- HEADER CORPORATIVO LIMPIO                                         -->
     <!-- ================================================================= -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 px-4 md:px-8 py-3.5 shadow-2xs">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-ilumnoNavy text-white flex items-center justify-center font-black text-base shadow-xs">
+                <!-- Clic en el logo IL activa/desactiva el Modo Edición para Angie -->
+                <button onclick="toggleEditLinks()" title="Acceso Administración" class="w-10 h-10 rounded-xl bg-ilumnoNavy hover:bg-blue-900 text-white flex items-center justify-center font-black text-base shadow-xs transition cursor-pointer flex-shrink-0">
                     IL
-                </div>
+                </button>
                 <div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-ilumnoTeal bg-cyan-50 px-2 py-0.5 rounded-md border border-cyan-100">Formación POLI</span>
-                        <span class="text-xs font-medium text-slate-400">Cubrimiento: 21 Dic 2026 – 14 Ene 2027 (Regreso Angie: Vie 15 Ene)</span>
+                        <span id="cloud-status-badge" class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Sincronizado en la nube
+                        </span>
+                        <span id="admin-mode-badge" class="hidden text-[10px] font-extrabold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-300">
+                            <i class="fas fa-pen mr-1"></i> Modo Edición Activo
+                        </span>
                     </div>
-                    <h1 class="text-base md:text-lg font-extrabold text-ilumnoNavy leading-tight">Agenda Operativa & Carpetas de Apoyo — Laura</h1>
+                    <h1 class="text-base md:text-lg font-extrabold text-ilumnoNavy leading-tight mt-0.5">Agenda Operativa & Carpetas de Apoyo — Laura</h1>
                 </div>
             </div>
 
             <!-- Pestañas Principales -->
             <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
-                <button onclick="switchSection('agenda')" id="nav-agenda" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-ilumnoNavy text-white shadow-2xs transition flex items-center gap-2">
-                    <i class="fas fa-calendar-day text-amber-300"></i> <span>1. Agenda por Día</span>
+                <button onclick="switchSection('agenda')" id="nav-agenda" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-ilumnoNavy text-white shadow-2xs transition flex items-center gap-1.5">
+                    <i class="fas fa-calendar-day text-amber-300"></i> <span>1. Agenda</span>
                 </button>
-                <button onclick="switchSection('carpetas')" id="nav-carpetas" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-ilumnoNavy transition flex items-center gap-2">
-                    <i class="fas fa-folder-open text-ilumnoTeal"></i> <span>2. Carpetas, Videos & Correos (.msg)</span>
+                <button onclick="switchSection('carpetas')" id="nav-carpetas" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-ilumnoNavy transition flex items-center gap-1.5">
+                    <i class="fas fa-folder-open text-ilumnoTeal"></i> <span>2. Carpetas & Correos</span>
                 </button>
-                <button onclick="exportToExcelCsv()" title="Descargar Excel con todas las observaciones de Laura" class="px-3 py-2 rounded-lg text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition flex items-center gap-1.5">
-                    <i class="fas fa-file-excel"></i> <span>Excel Avance</span>
+                <button onclick="switchSection('contactos')" id="nav-contactos" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-ilumnoNavy transition flex items-center gap-1.5">
+                    <i class="fas fa-life-ring text-ilumnoPink"></i> <span>3. Contactos Emergencia</span>
                 </button>
-                <button onclick="exportBackupJson()" title="Descargar archivo de respaldo completo para entregar a Angie" class="px-3 py-2 rounded-lg text-xs font-bold text-indigo-700 hover:bg-indigo-50 transition flex items-center gap-1.5">
-                    <i class="fas fa-download"></i> <span>Respaldo (.json)</span>
+                <button onclick="exportToExcelCsv()" title="Descargar respaldo en Excel" class="px-3 py-2 rounded-lg text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition flex items-center gap-1.5">
+                    <i class="fas fa-file-excel"></i> <span class="hidden sm:inline">Excel</span>
                 </button>
-                <label title="Cargar respaldo enviado por Laura" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition flex items-center gap-1.5 cursor-pointer">
-                    <i class="fas fa-upload"></i> <span class="hidden sm:inline">Cargar</span>
-                    <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden">
-                </label>
             </div>
         </div>
     </header>
@@ -83,7 +85,7 @@
     <main class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-8 space-y-6">
 
         <!-- ============================================================= -->
-        <!-- SECCIÓN 1: AGENDA DIARIA INTERACTIVA (ESTILO TABLA LIMPIA)    -->
+        <!-- SECCIÓN 1: AGENDA DIARIA INTERACTIVA                          -->
         <!-- ============================================================= -->
         <section id="sec-agenda" class="space-y-5">
 
@@ -103,23 +105,36 @@
                         <span id="total-ratio" class="text-slate-400">(0/0)</span>
                     </div>
                     <button onclick="toggleScheduleBanner()" class="text-xs font-bold text-ilumnoTeal hover:underline flex items-center gap-1">
-                        <i class="fas fa-clock"></i> Ver Horario 36h
+                        <i class="fas fa-clock"></i> Ver Horarios
                     </button>
                 </div>
             </div>
 
-            <!-- Banner Desplegable de Horario 36h -->
-            <div id="schedule-banner" class="hidden bg-sky-50/80 border border-sky-200 rounded-2xl p-4 text-xs text-slate-700">
-                <div class="flex justify-between items-center mb-2">
-                    <strong class="text-ilumnoNavy font-extrabold"><i class="fas fa-business-time text-ilumnoTeal mr-1.5"></i>Distribución Sugerida de Turno (36 Horas Semanales)</strong>
+            <!-- Banner Desplegable de Horarios (Regular y Especial Semana 1 Ene) -->
+            <div id="schedule-banner" class="hidden bg-sky-50/80 border border-sky-200 rounded-2xl p-4 text-xs text-slate-700 space-y-3">
+                <div class="flex justify-between items-center">
+                    <strong class="text-ilumnoNavy font-extrabold"><i class="fas fa-business-time text-ilumnoTeal mr-1.5"></i>Distribución de Turnos (36 Horas Semanales)</strong>
                     <button onclick="toggleScheduleBanner()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-                    <div class="bg-white p-2.5 rounded-xl border border-sky-100"><strong>Lunes (8h):</strong> 8:00 am – 5:00 pm<br><span class="text-[11px] text-slate-500">Geeko (8am) + ATOM (4pm)</span></div>
-                    <div class="bg-white p-2.5 rounded-xl border border-sky-100"><strong>Martes (7h):</strong> 8:00 am – 4:00 pm<br><span class="text-[11px] text-slate-500">Calibraciones U + Coaching</span></div>
-                    <div class="bg-white p-2.5 rounded-xl border border-sky-100"><strong>Miércoles (7h):</strong> 8:00 am – 4:00 pm<br><span class="text-[11px] text-slate-500">Tráfico + Calibraciones</span></div>
-                    <div class="bg-white p-2.5 rounded-xl border border-sky-100"><strong>Jueves (8h):</strong> 8:00 am – 5:00 pm<br><span class="text-[11px] text-slate-500">GIAN/SOPSER + Pre/Pos (12-2pm)</span></div>
-                    <div class="bg-white p-2.5 rounded-xl border border-sky-100"><strong>Viernes (6h):</strong> 8:00 am – 2:00 pm<br><span class="text-[11px] text-slate-500">Mesa Servicio + Correos cierre</span></div>
+                <div>
+                    <span class="text-[11px] font-extrabold text-slate-500 uppercase block mb-1.5">Horario Habitual (Sem 52, Sem 53 y Sem 2 Ene):</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                        <div class="bg-white p-2 rounded-xl border border-sky-100"><strong>Lunes:</strong> 8:00 am – 5:00 pm</div>
+                        <div class="bg-white p-2 rounded-xl border border-sky-100"><strong>Martes:</strong> 8:00 am – 4:00 pm</div>
+                        <div class="bg-white p-2 rounded-xl border border-sky-100"><strong>Miércoles:</strong> 8:00 am – 4:00 pm</div>
+                        <div class="bg-white p-2 rounded-xl border border-sky-100"><strong>Jueves:</strong> 8:00 am – 5:00 pm</div>
+                        <div class="bg-white p-2 rounded-xl border border-sky-100"><strong>Viernes:</strong> 8:00 am – 2:00 pm</div>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-[11px] font-extrabold text-ilumnoPink uppercase block mb-1.5">Horario Especial — Solo Semana 1 de Enero (4 al 8 de enero):</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                        <div class="bg-pink-50/70 p-2 rounded-xl border border-pink-200"><strong>Lunes 4:</strong> 8:00 am – 2:00 pm</div>
+                        <div class="bg-pink-50/70 p-2 rounded-xl border border-pink-200"><strong>Martes 5:</strong> 8:00 am – 5:00 pm</div>
+                        <div class="bg-pink-50/70 p-2 rounded-xl border border-pink-200"><strong>Miércoles 6:</strong> 8:00 am – 4:00 pm</div>
+                        <div class="bg-pink-50/70 p-2 rounded-xl border border-pink-200"><strong>Jueves 7:</strong> 8:00 am – 5:00 pm</div>
+                        <div class="bg-pink-50/70 p-2 rounded-xl border border-pink-200"><strong>Viernes 8:</strong> 8:00 am – 3:00 pm</div>
+                    </div>
                 </div>
             </div>
 
@@ -131,19 +146,9 @@
         <!-- SECCIÓN 2: CARPETAS DE GUÍAS, VIDEOS Y CORREOS OUTLOOK (.MSG) -->
         <!-- ============================================================= -->
         <section id="sec-carpetas" class="hidden space-y-5">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-base font-extrabold text-ilumnoNavy">Biblioteca Operativa por Carpetas</h2>
-                    <p class="text-xs text-slate-500">Haz clic en cada carpeta para seguir el paso a paso, ver el video explicativo, abrir los enlaces cargados o descargar los correos modelo (<code>.msg</code>).</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="toggleEditLinks()" id="btn-toggle-links" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition flex items-center gap-1.5">
-                        <i class="fas fa-pen"></i> <span>Editar Videos / Enlaces (Angie)</span>
-                    </button>
-                    <button onclick="copyFoldersJsonForGithub()" title="Copia la configuración de tus enlaces para dejarla fija en el archivo HTML" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold transition flex items-center gap-1.5">
-                        <i class="fas fa-code"></i> <span>Copiar Links para GitHub</span>
-                    </button>
-                </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+                <h2 class="text-base font-extrabold text-ilumnoNavy">Biblioteca Operativa por Carpetas</h2>
+                <p class="text-xs text-slate-500">Haz clic en cada carpeta para seguir el paso a paso, ver el video explicativo, abrir los enlaces cargados o descargar los correos modelo (<code>.msg</code>).</p>
             </div>
 
             <!-- Grid de 6 Carpetas -->
@@ -151,6 +156,47 @@
 
             <!-- Visor del Contenido de la Carpeta Abierta -->
             <div id="folder-detail-panel" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5"></div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- SECCIÓN 3: CONTACTOS DE EMERGENCIA Y ESCALAMIENTO U           -->
+        <!-- ============================================================= -->
+        <section id="sec-contactos" class="hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-5">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-ilumnoPink bg-pink-50 px-2.5 py-0.5 rounded-md border border-pink-100">Directorio Oficial POLI</span>
+                    <h2 class="text-lg font-extrabold text-ilumnoNavy mt-1">Contactos de Emergencia y Escalamiento con la Universidad</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Canales directos de Teams y analistas de conocimiento para canalizar dudas puntuales o incidencias operativas.</p>
+                </div>
+
+                <!-- Chats Directos de Teams -->
+                <div class="space-y-2.5">
+                    <h3 class="text-xs font-extrabold text-ilumnoNavy uppercase tracking-wider"><i class="fas fa-comments text-ilumnoTeal mr-1.5"></i>Grupos / Chats Directos en Microsoft Teams</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        <a href="https://teams.microsoft.com/l/chat/19%3Ac240b6b945a74af580c490f255c2af26%40thread.v2/conversations?context=%7B%22contextType%22%3A%22chat%22%7D" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl border border-indigo-200 bg-indigo-50/40 hover:bg-indigo-50 transition flex items-center justify-between gap-3">
+                            <div>
+                                <strong class="text-xs font-extrabold text-indigo-950 block">Chat de Centro de Prácticas</strong>
+                                <span class="text-[11px] text-slate-600">Dudas puntuales de prácticas y avisos clave del equipo de prácticas.</span>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-extrabold flex-shrink-0"><i class="fas fa-external-link-alt mr-1"></i>Abrir</span>
+                        </a>
+
+                        <a href="https://teams.microsoft.com/l/chat/19%3Ameeting_YzRjZDNmYTAtODU4NS00YjBmLTg2N2QtZjk3YjdkNTIyNjM3%40thread.v2/conversations?context=%7B%22contextType%22%3A%22chat%22%7D" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl border border-cyan-200 bg-cyan-50/40 hover:bg-cyan-50 transition flex items-center justify-between gap-3">
+                            <div>
+                                <strong class="text-xs font-extrabold text-ilumnoNavy block">Chat de Opción de Grado</strong>
+                                <span class="text-[11px] text-slate-600">Publicaciones de oferta, diplomados y novedades de opciones de grado.</span>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-xl bg-ilumnoTeal text-white text-[11px] font-extrabold flex-shrink-0"><i class="fas fa-external-link-alt mr-1"></i>Abrir</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Directorio de Analistas y Contactos Clave -->
+                <div class="space-y-2.5 pt-2">
+                    <h3 class="text-xs font-extrabold text-ilumnoNavy uppercase tracking-wider"><i class="fas fa-address-book text-ilumnoPink mr-1.5"></i>Analistas de Conocimiento y Contactos Clave</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="emergency-contacts-grid"></div>
+                </div>
+            </div>
         </section>
 
     </main>
@@ -190,6 +236,28 @@
         </div>
     </div>
 
+    <!-- ================================================================= -->
+    <!-- MODAL EMERGENTE: SYLLABUS OJT NUEVOS (10 DÍAS) / TRASLADO (5 DÍAS)-->
+    <!-- ================================================================= -->
+    <div id="ojt-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden">
+            <div class="bg-ilumnoNavy text-white px-6 py-4 flex justify-between items-center">
+                <div>
+                    <span id="ojt-modal-tag" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 block">Guía de Acompañamiento</span>
+                    <h3 id="ojt-modal-title" class="text-base font-extrabold">Syllabus Oficial</h3>
+                </div>
+                <button onclick="closeOjtModal()" class="text-white/70 hover:text-white p-1"><i class="fas fa-times text-lg"></i></button>
+            </div>
+            <div id="ojt-modal-body" class="p-6 overflow-y-auto space-y-3 text-xs"></div>
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-between items-center">
+                <button onclick="openFolderFromOjtModal()" class="px-4 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-ilumnoTeal font-extrabold text-xs transition">
+                    <i class="fas fa-folder-open mr-1"></i> Ir a Carpeta de Correos (.msg)
+                </button>
+                <button onclick="closeOjtModal()" class="px-5 py-2 rounded-xl bg-ilumnoNavy text-white font-extrabold text-xs">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
     <!-- TOAST -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none"></div>
 
@@ -203,7 +271,43 @@
 
         const SHAREPOINT_TRAZABILIDAD_URL = 'https://whitneyintl.sharepoint.com/sites/PortalWhitney/SGC/Gesti%C3%B3n%20del%20talento%20humano/Atracci%C3%B3n%20y%20desarrollo%20del%20aliado/Lists/Actualizacin%20informacin%20de%20las%20universidades/AllItems.aspx?viewid=9d14baa2%2Dc8fb%2D4529%2Db01f%2Da73c590357f5&OR=Teams%2DHL&CT=1678910859902&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiIyNy8yMzAyMDUwMTQyMSIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D';
 
-        // 1. AGENDA DIARIA PRECARGADA (HASTA JUEVES 14 ENE - REGRESO VIERNES 15 ENE)
+        // CONTACTOS DE EMERGENCIA
+        const EMERGENCY_CONTACTS = [
+            { name: 'Yarilis Cervantes', role: 'Analista de Conocimiento — Registro y Control', email: 'ycervantes@poligran.edu.co', scope: 'Certificados, Saber Pro, todo el proceso de Grados y trámites de Registro y Control.', color: 'bg-purple-50 text-purple-700 border-purple-200' },
+            { name: 'Jesús Andrés Montagut', role: 'Analista de Conocimiento — Financiero', email: 'jamontagut@poligran.edu.co', scope: 'Todo lo financiero: descuentos, novedades de matrículas, cartera, deuda e ICETEX.', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+            { name: 'Lina María Sierra', role: 'Analista de Conocimiento — Facultades e Idiomas', email: 'lmsierra@poligran.edu.co', scope: 'Todo lo relacionado con Facultades y procesos de Idiomas.', color: 'bg-sky-50 text-sky-700 border-sky-200' },
+            { name: 'Jenny Marcela Joven', role: 'Analista de Conocimiento — Tecnología y Operación', email: 'mjovena@poligran.edu.co', scope: 'Tecnología, cargue de materias, actualización de CAPP, proyecciones, inscripción de materias y campañas adicionales.', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+            { name: 'Kexhia Elaine Ariza', role: 'Reconocimiento de Créditos Cisco', email: 'karizay@poligran.edu.co', scope: 'Temas de reconocimiento de créditos de informática / Cisco.', color: 'bg-amber-50 text-amber-700 border-amber-200' },
+            { name: 'Andrea del Pilar González Vigoya', role: 'Back Office y Acuerdos Financieros', email: 'agonzalv@poligran.edu.co', scope: 'Temas de Back Office, Pago 50/50 y posibilidad de acuerdos de cesantías para presenciales.', color: 'bg-pink-50 text-pink-700 border-pink-200' },
+            { name: 'Juan Esteban Galeano Padierna', role: 'Trámites Académicos', email: 'jgaleano@poligran.edu.co', scope: 'Escalamientos y soporte en trámites académicos.', color: 'bg-teal-50 text-teal-700 border-teal-200' }
+        ];
+
+        // SYLLABUS OJT NUEVOS (10 DÍAS + BIENVENIDA)
+        const OJT_NUEVOS_SYLLABUS = [
+            { dia: 'Día 0 (Bienvenida)', dur: '3 - 4 hrs', tema: 'Bienvenida, Canguro. Exploración de consultas en GIAN (práctica), acceso a plataformas, configuración de correo (firma y respuestas automáticas), ejercicios con Analytics.' },
+            { dia: 'Día 1', dur: '1 hora', tema: 'Registros Calificados, Plantillas de Correo, Documentación del Poli, Pasarela de pagos, Wiki de gestiones BO, Tips de manejo de llamada, rutas en el SOPSER, Calendarios académicos, CREA, Educación para la vida, eventos y noticias.' },
+            { dia: 'Día 2', dur: '1 hora', tema: 'Posgrados: Reprogramación de módulos, calendarios posgrados, idiomas y homologaciones.' },
+            { dia: 'Día 3', dur: '1 hora', tema: 'Práctica de manejo y consulta de los calendarios posgrados: Cuándo inicia clases, temas de reintegro.' },
+            { dia: 'Día 4', dur: '1 hora', tema: 'Atención a terceros, Permanencia: Inducciones, consejería académica, asesorías extraclases e inducciones personalizadas.' },
+            { dia: 'Día 5', dur: '1 hora', tema: 'Programa de Derecho: cómo se realiza la opción de grado, preparatorios y consultorio jurídico.' },
+            { dia: 'Día 6', dur: '1 hora', tema: 'Casos especiales de Inscripción de Asignaturas, cómo consultar las Electivas y Énfasis. Proceso de devolución y aplazamiento.' },
+            { dia: 'Día 7', dur: '1 hora', tema: 'Manejo de Cronos, Ejercicio de escucha de llamadas. Repaso de lo que se evidencia en llamada.' },
+            { dia: 'Día 8', dur: '1 hora', tema: 'Repaso de los temas de mayor dificultad, temas financieros y licencia ED.' },
+            { dia: 'Día 9', dur: '1 hora', tema: 'Revisión de novedades tecnológicas, visualización de escenarios, instructivo de Authenticator y el instructivo para el sistema iOS. Revisamos Canvas, Canvas móvil y bandeja de entrada.' },
+            { dia: 'Día 10', dur: '1 hora', tema: 'Refuerzo comercial y manejo de error en el tipo de admisión cuando un estudiante quiere reintegro y homologación convenio SENA.' },
+            { dia: 'Final', dur: '1 hora', tema: 'Realización del curso comercial Hunters en Canvas.' }
+        ];
+
+        // SYLLABUS OJT TRASLADO (5 DÍAS - ENFOCADO EN LO QUE NO SE VE EN CAPACITACIÓN)
+        const OJT_TRASLADO_SYLLABUS = [
+            { dia: 'Día 1 (30 Dic)', dur: '1 hora', tema: 'Financiero crítico y facturación: prohibido googlear precios (Analytics vs. Derechos Pecuniarios), 50/50 vs. Pago por Bloques (solicitud proactiva de Diferencia 50%), orden de pago a nombre de empresa (solo por Smart Campus antes de pagar, transferencia Bancolombia, sin refacturación) y pagos mixtos.' },
+            { dia: 'Día 2 (31 Dic)', dur: '1 hora', tema: 'Reintegros complejos y Novedades de Programa: consulta obligatoria del archivo Novedades de Programa (escalar a facultad si baja >15% el avance), Psicología Virtual (plan antiguo contingencia 2028 vs. plan nuevo PSI3 con práctica clínica presencial) y saldos a favor.' },
+            { dia: 'Día 3 (4 Ene)', dur: '1 hora', tema: 'Posgrados y Coterminales: lectura de calendarios de posgrados por colores, cortes (periodos 30/80), estudiantes provenientes de Semestre Coterminal (sigla CL = fechas de 2.º semestre) y reprogramación de módulos.' },
+            { dia: 'Día 4 (5 Ene)', dur: '1 hora', tema: 'Prácticas, Grados y Ciclos Propedéuticos: Mi Primera Práctica vs. Ya Tengo Trabajo (proyecto de mejora), Carta de habilitación SENA, pruebas Saber TyT/Pro y derechos de grado independientes en ciclos propedéuticos, Grados colectivos vs. excepcionales y Última Materia.' },
+            { dia: 'Día 5 (6 Ene)', dur: '1 hora', tema: 'Casos especiales y cierre: Derecho (preparatorios/consultorio), ORII (movilidad), Reconocimiento de Créditos (Ingeniería de Software 202310), novedades tecnológicas (Authenticator/iOS/Canvas móvil), resolución de dudas de piso y cierre OJT.' }
+        ];
+
+        // 1. AGENDA DIARIA ACTUALIZADA (TRASLADO 21-29 DIC, DESCANSOS 23-24 DIC, OJT TRASLADO 30 DIC-6 ENE, NUEVOS 5-14 ENE)
         const DEFAULT_AGENDA = {
             sem52: [
                 {
@@ -212,7 +316,7 @@
                     scheduleTag: '8:00 a. m. – 5:00 p. m.',
                     tasks: [
                         { id: 't1', text: 'Actualizar a Geeko (8:00 a. m.) y Daily Servicio (8:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't2', text: 'Grupo Traslado (Día 3/5): Continuar formación con curso maestro', status: 'Pendiente', obs: '', folderRef: 'f_traslado' },
+                        { id: 't2', text: 'Capacitación Grupo de Traslado — Día 1/6 (Inicio)', status: 'Pendiente', obs: '', folderRef: 'f_traslado' },
                         { id: 't3', text: 'Enviar link de Evaluación Mensual de Diciembre a Expertos y Staff', status: 'Pendiente', obs: '', folderRef: 'f_evaluacion' },
                         { id: 't4', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
                         { id: 't5', text: 'Reunión de Seguimiento ATOM con Angela Becerra (4:00 p. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
@@ -223,38 +327,36 @@
                     dateTitle: 'Martes 22 de Diciembre de 2026',
                     scheduleTag: '8:00 a. m. – 4:00 p. m.',
                     tasks: [
-                        { id: 't6', text: 'Grupo Traslado (Día 4/5): Formación y ejercicios prácticos', status: 'Pendiente', obs: '', folderRef: 'f_traslado' },
+                        { id: 't6', text: 'Capacitación Grupo de Traslado — Día 2/6', status: 'Pendiente', obs: '', folderRef: 'f_traslado' },
                         { id: 't7', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't8', text: 'Apoyo en Coaching pendientes de diciembre (si quedaron asignados)', status: 'Pendiente', obs: '', folderRef: 'f_coaching' }
+                        { id: 't8', text: 'Buscar espacios para ejecutar Coaching 1 a 1 pendientes (usar Word compartido)', status: 'Pendiente', obs: '', folderRef: 'f_coaching' }
                     ]
                 },
                 {
                     dayId: 'd_23dic',
-                    dateTitle: 'Miércoles 23 de Diciembre de 2026',
-                    scheduleTag: '8:00 a. m. – 4:00 p. m.',
+                    dateTitle: 'Miércoles 23 de Diciembre de 2026 (Descanso Navideño)',
+                    scheduleTag: 'Día de Descanso',
+                    isHoliday: true,
                     tasks: [
-                        { id: 't9', text: 'Daily Servicio (8:00 a. m.) y POLI Tráfico Rematrícula (9:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
-                        { id: 't10', text: 'Grupo Traslado (Día 5/5): Cierre teórico, evaluación y enviar correo de cierre', status: 'Pendiente', obs: '', folderRef: 'f_traslado' },
-                        { id: 't11', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
+                        { id: 't9', text: 'Día de descanso navideño — Calidad cubre Día 3/6 de Capacitación Traslado', status: 'Pendiente', obs: '', folderRef: '' }
                     ]
                 },
                 {
                     dayId: 'd_24dic',
-                    dateTitle: 'Jueves 24 de Diciembre de 2026',
-                    scheduleTag: '8:00 a. m. – 5:00 p. m.',
+                    dateTitle: 'Jueves 24 de Diciembre de 2026 (Descanso Navideño)',
+                    scheduleTag: 'Día de Descanso',
+                    isHoliday: true,
                     tasks: [
-                        { id: 't12', text: 'Descargar programación de Cronos, armar Planning y validar quién falta en sesión', status: 'Pendiente', obs: '', folderRef: 'f_prepos' },
-                        { id: 't13', text: 'Actualización semanal de GIAN y SOPSER (Excel 5 columnas)', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't14', text: 'Ejecutar Pre-turno (12:00 m.) y Pos-turno (1:00 p. m.), subir grabaciones a SharePoint y enviar 2 correos resumen', status: 'Pendiente', obs: '', folderRef: 'f_prepos' },
-                        { id: 't15', text: 'Inicio acompañamiento OJT Grupo de Traslado en operación', status: 'Pendiente', obs: '', folderRef: 'f_traslado' }
+                        { id: 't10', text: 'Día de descanso navideño — Calidad cubre Día 4/6 de Capacitación Traslado', status: 'Pendiente', obs: '', folderRef: '' }
                     ]
                 },
                 {
                     dayId: 'd_25dic',
                     dateTitle: 'Viernes 25 de Diciembre de 2026 (Festivo)',
                     scheduleTag: 'Festivo Nacional',
+                    isHoliday: true,
                     tasks: [
-                        { id: 't16', text: 'Día Festivo — Validar el lunes si hubo comunicados urgentes en cartelera Teams Poli', status: 'Pendiente', obs: '', folderRef: '' }
+                        { id: 't11', text: 'Día Festivo Navidad — Retomar novedades el lunes 28 de diciembre', status: 'Pendiente', obs: '', folderRef: '' }
                     ]
                 }
             ],
@@ -264,10 +366,11 @@
                     dateTitle: 'Lunes 28 de Diciembre de 2026',
                     scheduleTag: '8:00 a. m. – 5:00 p. m.',
                     tasks: [
-                        { id: 't17', text: 'Actualizar a Geeko (8:00 a. m.) y Daily Servicio (8:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't18', text: 'Enviar correo "¿Cómo nos fue?" con corte de pendientes Evaluación Diciembre', status: 'Pendiente', obs: '', folderRef: 'f_evaluacion' },
-                        { id: 't19', text: 'Seguimiento OJT Grupo de Traslado + Cartelera Teams, ATOM y SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't20', text: 'Reunión de Seguimiento ATOM con Angela Becerra (4:00 p. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
+                        { id: 't12', text: 'Actualizar a Geeko (8:00 a. m.) y Daily Servicio (8:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
+                        { id: 't13', text: 'Capacitación Grupo de Traslado — Día 5/6', status: 'Pendiente', obs: '', folderRef: 'f_traslado' },
+                        { id: 't14', text: 'Enviar correo "¿Cómo nos fue?" con corte de pendientes Evaluación Diciembre', status: 'Pendiente', obs: '', folderRef: 'f_evaluacion' },
+                        { id: 't15', text: 'Revisar cartelera Teams Poli, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
+                        { id: 't16', text: 'Reunión de Seguimiento ATOM con Angela Becerra (4:00 p. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
                     ]
                 },
                 {
@@ -275,8 +378,9 @@
                     dateTitle: 'Martes 29 de Diciembre de 2026',
                     scheduleTag: '8:00 a. m. – 4:00 p. m.',
                     tasks: [
-                        { id: 't21', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't22', text: 'Cerrar coaching pendientes de diciembre (registrar en Bitácora con Gemini)', status: 'Pendiente', obs: '', folderRef: 'f_coaching' }
+                        { id: 't17', text: 'Capacitación Grupo de Traslado — Día 6/6 (Cierre: Herramientas, Excepciones y correo cierre)', status: 'Pendiente', obs: '', folderRef: 'f_traslado' },
+                        { id: 't18', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
+                        { id: 't19', text: 'Avanzar en Coaching 1 a 1 pendientes (registrar en Bitácora con Gemini)', status: 'Pendiente', obs: '', folderRef: 'f_coaching' }
                     ]
                 },
                 {
@@ -284,9 +388,10 @@
                     dateTitle: 'Miércoles 30 de Diciembre de 2026',
                     scheduleTag: '8:00 a. m. – 4:00 p. m.',
                     tasks: [
-                        { id: 't23', text: 'Daily Servicio (8:00 a. m.), Tráfico Rematrícula (9:00 a. m.) y POLI Reincidentes (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_reincidentes' },
-                        { id: 't24', text: 'Descargar CSV Evaluación Diciembre y enviar correo de Resultados Finales', status: 'Pendiente', obs: '', folderRef: 'f_evaluacion' },
-                        { id: 't25', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
+                        { id: 't20', text: 'Daily Servicio (8:00 a. m.), Tráfico Rematrícula (9:00 a. m.) y POLI Reincidentes (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_reincidentes' },
+                        { id: 't21', text: 'OJT Grupo de Traslado — Día 1/5 (Financiero crítico y facturación)', status: 'Pendiente', obs: '', modalRef: 'ojt_traslado' },
+                        { id: 't22', text: 'Descargar CSV Evaluación Diciembre y enviar correo de Resultados Finales', status: 'Pendiente', obs: '', folderRef: 'f_evaluacion' },
+                        { id: 't23', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
                     ]
                 },
                 {
@@ -294,17 +399,18 @@
                     dateTitle: 'Jueves 31 de Diciembre de 2026',
                     scheduleTag: '8:00 a. m. – 5:00 p. m.',
                     tasks: [
-                        { id: 't26', text: 'Descargar Cronos, armar Planning y actualizar semanalmente GIAN y SOPSER', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't27', text: 'Ejecutar Pre-turno (12:00 m.) y Pos-turno (1:00 p. m.), subir grabaciones a SharePoint y enviar 2 correos resumen', status: 'Pendiente', obs: '', folderRef: 'f_prepos' },
-                        { id: 't28', text: 'Enviar correo de cierre de OJT Grupo de Traslado (al completar sus días en piso)', status: 'Pendiente', obs: '', folderRef: 'f_traslado' }
+                        { id: 't24', text: 'Descargar Cronos, armar Planning y actualizar semanalmente GIAN y SOPSER', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
+                        { id: 't25', text: 'OJT Grupo de Traslado — Día 2/5 (Reintegros complejos y Novedades de Programa)', status: 'Pendiente', obs: '', modalRef: 'ojt_traslado' },
+                        { id: 't26', text: 'Ejecutar Pre-turno (12:00 m.) y Pos-turno (1:00 p. m.), subir grabaciones a SharePoint y enviar 2 correos resumen', status: 'Pendiente', obs: '', folderRef: 'f_prepos' }
                     ]
                 },
                 {
                     dayId: 'd_01ene',
                     dateTitle: 'Viernes 1 de Enero de 2027 (Festivo)',
                     scheduleTag: 'Festivo Nacional',
+                    isHoliday: true,
                     tasks: [
-                        { id: 't29', text: 'Festivo Año Nuevo — Validar reprogramación de Calibración Quincenal U (Danna Mendivelso)', status: 'Pendiente', obs: '', folderRef: '' }
+                        { id: 't27', text: 'Festivo Año Nuevo — Validar reprogramación de Calibración Quincenal U (Danna Mendivelso)', status: 'Pendiente', obs: '', folderRef: '' }
                     ]
                 }
             ],
@@ -312,48 +418,54 @@
                 {
                     dayId: 'd_04ene',
                     dateTitle: 'Lunes 4 de Enero de 2027',
-                    scheduleTag: '8:00 a. m. – 5:00 p. m.',
+                    scheduleTag: 'Horario Especial: 8:00 a. m. – 2:00 p. m.',
                     tasks: [
-                        { id: 't30', text: 'Actualizar a Geeko (8:00 a. m.) y Daily Servicio (8:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't31', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't32', text: 'Reunión de Seguimiento ATOM con Angela Becerra (4:00 p. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
+                        { id: 't28', text: 'Actualizar a Geeko (8:00 a. m.) y Daily Servicio (8:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
+                        { id: 't29', text: 'OJT Grupo de Traslado — Día 3/5 (Posgrados, Coterminales CL y calendarios)', status: 'Pendiente', obs: '', modalRef: 'ojt_traslado' },
+                        { id: 't30', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
                     ]
                 },
                 {
                     dayId: 'd_05ene',
                     dateTitle: 'Martes 5 de Enero de 2027',
-                    scheduleTag: '8:00 a. m. – 4:00 p. m.',
+                    scheduleTag: 'Horario Especial: 8:00 a. m. – 5:00 p. m.',
                     tasks: [
-                        { id: 't33', text: 'Calibración RYC - Servicio (10:00 a. m.) y Calibración Recaudos - Servicio (11:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
-                        { id: 't34', text: 'Enviar correo de Plan Mensual de Coaching de inicio de mes + Informes Mensuales (esperando actualización)', status: 'Pendiente', obs: '', folderRef: 'f_coaching' }
+                        { id: 't31', text: 'Calibración RYC - Servicio (10:00 a. m.) y Calibración Recaudos - Servicio (11:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
+                        { id: 't32', text: 'OJT Grupo de Traslado — Día 4/5 (Prácticas, Grados y Ciclos Propedéuticos)', status: 'Pendiente', obs: '', modalRef: 'ojt_traslado' },
+                        { id: 't33', text: 'Agendar y ejecutar Bienvenida Grupo Nuevo (4 personas) — 2:00 p. m. a 5:00 p. m.', status: 'Pendiente', obs: '', modalRef: 'ojt_nuevos' },
+                        { id: 't34', text: 'Enviar correo de Plan Mensual de Coaching + Informes Mensuales (esperando actualización)', status: 'Pendiente', obs: '', folderRef: 'f_coaching' }
                     ]
                 },
                 {
                     dayId: 'd_06ene',
                     dateTitle: 'Miércoles 6 de Enero de 2027',
-                    scheduleTag: '8:00 a. m. – 4:00 p. m.',
+                    scheduleTag: 'Horario Especial: 8:00 a. m. – 4:00 p. m.',
                     tasks: [
                         { id: 't35', text: 'Daily Servicio (8:00 a. m.), Tráfico Rematrícula (9:00 a. m.) y Calibración OG Diplomados (11:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
-                        { id: 't36', text: 'Coordinar con Calidad y enviar correo de Ruta Formativa / Temas Comerciales Enero', status: 'Pendiente', obs: '', folderRef: 'f_coaching' }
+                        { id: 't36', text: 'OJT Grupo Nuevo (Día 1) — 11:00 a. m. a 12:00 m.', status: 'Pendiente', obs: '', modalRef: 'ojt_nuevos' },
+                        { id: 't37', text: 'OJT Grupo de Traslado — Día 5/5 (Cierre OJT Traslado y envío de correo de cierre)', status: 'Pendiente', obs: '', modalRef: 'ojt_traslado' },
+                        { id: 't38', text: 'Coordinar con Calidad y enviar correo de Ruta Formativa / Temas Comerciales Enero', status: 'Pendiente', obs: '', folderRef: 'f_coaching' }
                     ]
                 },
                 {
                     dayId: 'd_07ene',
                     dateTitle: 'Jueves 7 de Enero de 2027',
-                    scheduleTag: '8:00 a. m. – 5:00 p. m.',
+                    scheduleTag: 'Horario Especial: 8:00 a. m. – 5:00 p. m.',
                     tasks: [
-                        { id: 't37', text: 'Calibración Idiomas - Servicio (9:30 a. m.) + Descargar Cronos y armar Planning', status: 'Pendiente', obs: '', folderRef: 'f_prepos' },
-                        { id: 't38', text: 'Actualización semanal de GIAN y SOPSER con acuerdos de calibraciones', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't39', text: 'Ejecutar Pre/Pos turno (12:00 m. – 2:00 p. m.), subir grabaciones a SharePoint y enviar 2 correos resumen', status: 'Pendiente', obs: '', folderRef: 'f_prepos' }
+                        { id: 't39', text: 'Calibración Idiomas - Servicio (9:30 a. m.) + Descargar Cronos y armar Planning', status: 'Pendiente', obs: '', folderRef: 'f_prepos' },
+                        { id: 't40', text: 'OJT Grupo Nuevo (Día 2) — 11:00 a. m. a 12:00 m.', status: 'Pendiente', obs: '', modalRef: 'ojt_nuevos' },
+                        { id: 't41', text: 'Actualización semanal de GIAN y SOPSER con acuerdos de calibraciones', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
+                        { id: 't42', text: 'Ejecutar Pre/Pos turno (12:00 m. – 2:00 p. m.), subir grabaciones a SharePoint y enviar 2 correos resumen', status: 'Pendiente', obs: '', folderRef: 'f_prepos' }
                     ]
                 },
                 {
                     dayId: 'd_08ene',
                     dateTitle: 'Viernes 8 de Enero de 2027',
-                    scheduleTag: '8:00 a. m. – 2:00 p. m.',
+                    scheduleTag: 'Horario Especial: 8:00 a. m. – 3:00 p. m.',
                     tasks: [
-                        { id: 't40', text: 'Daily Servicio (8:00 a. m.) y POLI Mesa de Servicio - Mejora Procesos (8:30 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
-                        { id: 't41', text: 'Bloque envío de correos importantes de cierre semanal (11:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' }
+                        { id: 't43', text: 'Daily Servicio (8:00 a. m.) y POLI Mesa de Servicio - Mejora Procesos (8:30 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
+                        { id: 't44', text: 'OJT Grupo Nuevo (Día 3) — 11:00 a. m. a 12:00 m.', status: 'Pendiente', obs: '', modalRef: 'ojt_nuevos' },
+                        { id: 't45', text: 'Bloque envío de correos importantes de cierre semanal', status: 'Pendiente', obs: '', folderRef: '' }
                     ]
                 }
             ],
@@ -363,9 +475,10 @@
                     dateTitle: 'Lunes 11 de Enero de 2027',
                     scheduleTag: '8:00 a. m. – 5:00 p. m.',
                     tasks: [
-                        { id: 't42', text: 'Actualizar a Geeko (8:00 a. m.) y Daily Servicio (8:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't43', text: 'Reunión Primaria con Sandra Gómez y Calidad (12:00 m. - Balance Dic y Plan Ene)', status: 'Pendiente', obs: '', folderRef: 'f_coaching' },
-                        { id: 't44', text: 'Reunión de Seguimiento ATOM con Angela Becerra (4:00 p. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
+                        { id: 't46', text: 'Actualizar a Geeko (8:00 a. m.) y Daily Servicio (8:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
+                        { id: 't47', text: 'OJT Grupo Nuevo (Día 4) — 11:00 a. m. a 12:00 m.', status: 'Pendiente', obs: '', modalRef: 'ojt_nuevos' },
+                        { id: 't48', text: 'Reunión Primaria con Sandra Gómez y Calidad (12:00 m. - Balance Dic y Plan Ene)', status: 'Pendiente', obs: '', folderRef: 'f_coaching' },
+                        { id: 't49', text: 'Reunión de Seguimiento ATOM con Angela Becerra (4:00 p. m.)', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
                     ]
                 },
                 {
@@ -373,8 +486,9 @@
                     dateTitle: 'Martes 12 de Enero de 2027',
                     scheduleTag: '8:00 a. m. – 4:00 p. m.',
                     tasks: [
-                        { id: 't45', text: 'Calibración Tecnología - Servicio (10:00 a. m. - Adriana Alarcón)', status: 'Pendiente', obs: '', folderRef: '' },
-                        { id: 't46', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
+                        { id: 't50', text: 'Calibración Tecnología - Servicio (10:00 a. m. - Adriana Alarcón)', status: 'Pendiente', obs: '', folderRef: '' },
+                        { id: 't51', text: 'OJT Grupo Nuevo (Día 5) — 11:00 a. m. a 12:00 m.', status: 'Pendiente', obs: '', modalRef: 'ojt_nuevos' },
+                        { id: 't52', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
                     ]
                 },
                 {
@@ -382,8 +496,9 @@
                     dateTitle: 'Miércoles 13 de Enero de 2027',
                     scheduleTag: '8:00 a. m. – 4:00 p. m.',
                     tasks: [
-                        { id: 't47', text: 'Daily Servicio (8:00 a. m.), Tráfico Rematrícula (9:00 a. m.), Calibración Facultades (9:00 a. m.), Cartera/Tesorería (10:00 a. m.) y POLI Reincidentes (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_reincidentes' },
-                        { id: 't48', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
+                        { id: 't53', text: 'Daily Servicio (8:00 a. m.), Tráfico Rematrícula (9:00 a. m.), Calibración Facultades (9:00 a. m.), Cartera/Tesorería (10:00 a. m.) y POLI Reincidentes (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: 'f_reincidentes' },
+                        { id: 't54', text: 'OJT Grupo Nuevo (Día 6) — 11:00 a. m. a 12:00 m.', status: 'Pendiente', obs: '', modalRef: 'ojt_nuevos' },
+                        { id: 't55', text: 'Revisar cartelera Teams Poli: publicar comunicados, actualizar ATOM y subir soporte a SharePoint', status: 'Pendiente', obs: '', folderRef: 'f_bases' }
                     ]
                 },
                 {
@@ -391,16 +506,17 @@
                     dateTitle: 'Jueves 14 de Enero de 2027 (Último día de cubrimiento)',
                     scheduleTag: '8:00 a. m. – 5:00 p. m.',
                     tasks: [
-                        { id: 't49', text: 'Calibración Operaciones (9:00 a. m.) y Calibración Admisiones - Servicio (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
-                        { id: 't50', text: 'Descargar Cronos, armar Planning y actualizar semanalmente GIAN y SOPSER', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
-                        { id: 't51', text: 'Ejecutar Pre-turno (12:00 m.) y Pos-turno (1:00 p. m.), subir grabaciones a SharePoint y enviar 2 correos resumen', status: 'Pendiente', obs: '', folderRef: 'f_prepos' },
-                        { id: 't52', text: 'Descargar Respaldo (.json) / Excel Avance para regreso de Angie (Viernes 15 ene)', status: 'Pendiente', obs: '', folderRef: '' }
+                        { id: 't56', text: 'Calibración Operaciones (9:00 a. m.) y Calibración Admisiones - Servicio (10:00 a. m.)', status: 'Pendiente', obs: '', folderRef: '' },
+                        { id: 't57', text: 'OJT Grupo Nuevo (Día 7) — 11:00 a. m. a 12:00 m.', status: 'Pendiente', obs: '', modalRef: 'ojt_nuevos' },
+                        { id: 't58', text: 'Descargar Cronos, armar Planning y actualizar semanalmente GIAN y SOPSER', status: 'Pendiente', obs: '', folderRef: 'f_bases' },
+                        { id: 't59', text: 'Ejecutar Pre-turno (12:00 m.) y Pos-turno (1:00 p. m.), subir grabaciones a SharePoint y enviar 2 correos resumen', status: 'Pendiente', obs: '', folderRef: 'f_prepos' },
+                        { id: 't60', text: 'Dejar notas finales en la agenda para regreso de Angie (Viernes 15 ene)', status: 'Pendiente', obs: '', folderRef: '' }
                     ]
                 }
             ]
         };
 
-        // 2. CARPETAS CON VIDEOS Y ENLACES EDITABLES/ELIMINABLES + CORREOS .MSG (6 CARPETAS)
+        // 2. CARPETAS (6 CARPETAS CON ENLACES SINCRONIZADOS EN FIREBASE)
         const DEFAULT_FOLDERS = [
             {
                 id: 'f_prepos',
@@ -493,7 +609,7 @@
                     { label: 'Ver Video Explicativo', url: 'https://drive.google.com/', type: 'video' }
                 ],
                 steps: [
-                    'Si apoyas con algún coaching pendiente en diciembre: graba la sesión, copia la transcripción y pégala en Gemini con skill bitacora-coaching-poli para copiar la fila de 24 columnas al Excel.',
+                    'Coaching 1 a 1 pendientes: buscar espacios para sacar a los asesores usando el documento Word compartido, grabar la sesión y pegar la transcripción en Gemini (skill bitacora-coaching-poli) para copiar la fila de 24 columnas al Excel.',
                     'Informes Mensuales (Semana 1 Ene): Esperar a que el equipo Comercial actualice el archivo de informe de los expertos, consolidar la Bitácora Mensual y enviar el Informe Ejecutivo Mensual junto con el Plan Mensual de Coaching de inicio de mes.',
                     'Semana 1 Ene (Miércoles 6 ene): Coordinar con Calidad el atributo comercial con mayor afectación y enviar el correo de Ruta Formativa / Taller Comercial Enero (skill rutas-formativas).'
                 ],
@@ -514,27 +630,27 @@
             },
             {
                 id: 'f_traslado',
-                name: '5. Grupo de Traslado (5 días) & OJT',
+                name: '5. Capacitación Traslado (6 días) & OJT',
                 icon: 'fa-users',
                 color: 'text-sky-600 bg-sky-50',
                 links: [
                     { label: 'Ver Video Explicativo', url: 'https://drive.google.com/', type: 'video' }
                 ],
                 steps: [
-                    'Angie lidera Días 1 y 2 (jueves 17 y viernes 18 dic).',
-                    'Laura termina Días 3, 4 y 5 (lunes 21, martes 22 y miércoles 23 dic) apoyándose en el curso web y envía el correo de cierre de capacitación.',
-                    'A partir del jueves 24 dic: acompañamiento OJT en piso resolviendo dudas operativas y al finalizar envía el correo de cierre de OJT.'
+                    'Capacitación Traslado (6 días): 21 y 22 dic (Días 1-2 con Laura), 23 y 24 dic (Días 3-4 con Calidad por descanso navideño), 28 y 29 dic (Días 5-6 con Laura, cerrando herramientas y excepciones).',
+                    'OJT Traslado (5 días — del 30 dic al 6 ene): Enfocarse en temas críticos que no se alcanzan a ver en la capacitación (ver botón emergente en Agenda).',
+                    'Grupo Nuevo (4 personas): Bienvenida el martes 5 de enero (2:00 a 5:00 p. m.) y OJT diario de 11:00 a. m. a 12:00 m. desde el 6 de enero siguiendo el Syllabus de 10 días.'
                 ],
                 msgFiles: [
                     {
                         title: 'Correo 1: Cierre Capacitación Grupo de Traslados',
-                        desc: 'Abre el .msg en Outlook para reportar el cierre teórico el miércoles 23 dic.',
+                        desc: 'Abre el .msg en Outlook para reportar el cierre teórico el martes 29 dic.',
                         fileUrl: './correos/capacitacion-traslados.msg',
                         fileName: 'Cierre Capacitacion Traslados POLI.msg'
                     },
                     {
-                        title: 'Correo 2: Cierre Etapa OJT en Operación',
-                        desc: 'Abre el .msg en Outlook al finalizar el acompañamiento OJT en piso.',
+                        title: 'Correo 2: Reporte Diario / Cierre Etapa OJT',
+                        desc: 'Abre el .msg en Outlook para reportar el acompañamiento OJT.',
                         fileUrl: './correos/cierre-ojt.msg',
                         fileName: 'Cierre OJT Grupo Traslado POLI.msg'
                     }
@@ -565,58 +681,28 @@
             }
         ];
 
-        let agendaData = {};
-        let foldersData = [];
+        let agendaData = JSON.parse(JSON.stringify(DEFAULT_AGENDA));
+        let foldersData = JSON.parse(JSON.stringify(DEFAULT_FOLDERS));
 
         window.addEventListener('DOMContentLoaded', () => {
-            loadLocalData();
             renderAgenda();
             renderFolders();
+            renderEmergencyContacts();
         });
 
-        function loadLocalData() {
-            try {
-                // Mantiene compatibilidad con datos previos en v6 y migra limpiamente a v7 sin perder enlaces montados
-                const sAg = localStorage.getItem('ilumno_laura_agenda_v7') || localStorage.getItem('ilumno_laura_agenda_v6');
-                agendaData = sAg ? JSON.parse(sAg) : JSON.parse(JSON.stringify(DEFAULT_AGENDA));
-
-                const sFolRaw = localStorage.getItem('ilumno_laura_folders_v7') || localStorage.getItem('ilumno_laura_folders_v6');
-                if (sFolRaw) {
-                    const parsedPrev = JSON.parse(sFolRaw);
-                    // Conserva los links exactos que Angie ya montó en cada carpeta previa y actualiza estructura de carpetas
-                    foldersData = DEFAULT_FOLDERS.map(defF => {
-                        const prevMatch = parsedPrev.find(p => p.id === defF.id || (defF.id === 'f_evaluacion' && p.id === 'f_informes'));
-                        if (prevMatch && Array.isArray(prevMatch.links) && prevMatch.links.length > 0) {
-                            return { ...defF, links: prevMatch.links };
-                        }
-                        return defF;
-                    });
-                } else {
-                    foldersData = JSON.parse(JSON.stringify(DEFAULT_FOLDERS));
-                }
-                saveLocalData();
-            } catch (e) {
-                agendaData = JSON.parse(JSON.stringify(DEFAULT_AGENDA));
-                foldersData = JSON.parse(JSON.stringify(DEFAULT_FOLDERS));
-            }
-        }
-
-        function saveLocalData() {
-            localStorage.setItem('ilumno_laura_agenda_v7', JSON.stringify(agendaData));
-            localStorage.setItem('ilumno_laura_folders_v7', JSON.stringify(foldersData));
-        }
+        window.saveAllData = function() {
+            localStorage.setItem('ilumno_laura_agenda_v8', JSON.stringify(agendaData));
+            localStorage.setItem('ilumno_laura_folders_v8', JSON.stringify(foldersData));
+            if (window.pushToFirebase) window.pushToFirebase();
+        };
 
         function switchSection(sec) {
-            document.getElementById('sec-agenda').classList.toggle('hidden', sec !== 'agenda');
-            document.getElementById('sec-carpetas').classList.toggle('hidden', sec !== 'carpetas');
-
-            document.getElementById('nav-agenda').className = sec === 'agenda'
-                ? 'px-4 py-2 rounded-lg text-xs font-extrabold bg-ilumnoNavy text-white shadow-2xs transition flex items-center gap-2'
-                : 'px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-ilumnoNavy transition flex items-center gap-2';
-
-            document.getElementById('nav-carpetas').className = sec === 'carpetas'
-                ? 'px-4 py-2 rounded-lg text-xs font-extrabold bg-ilumnoNavy text-white shadow-2xs transition flex items-center gap-2'
-                : 'px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-ilumnoNavy transition flex items-center gap-2';
+            ['agenda', 'carpetas', 'contactos'].forEach(s => {
+                document.getElementById(`sec-${s}`).classList.toggle('hidden', s !== sec); const btn = document.getElementById(`nav-${s}`);
+                btn.className = s === sec
+                    ? 'px-3.5 py-2 rounded-lg text-xs font-extrabold bg-ilumnoNavy text-white shadow-2xs transition flex items-center gap-1.5'
+                    : 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-ilumnoNavy transition flex items-center gap-1.5';
+            });
         }
 
         function toggleScheduleBanner() {
@@ -626,39 +712,20 @@
         function selectWeek(wk) {
             currentWeek = wk;
             ['sem52', 'sem53', 'sem1', 'sem2'].forEach(k => {
-                const btn = document.getElementById(`wk-${k}`);
-                btn.className = k === wk
-                    ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-ilumnoNavy text-white transition'
-                    : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
-            });
-            renderAgenda();
-        }
-
-        function updateGlobalCounter() {
-            let total = 0, done = 0;
-            Object.values(agendaData).forEach(days => {
-                days.forEach(d => {
-                    d.tasks.forEach(t => {
-                        total++;
-                        if (t.status === 'Realizado') done++;
-                    });
-                });
-            });
-            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-            document.getElementById('total-pct').textContent = `${pct}%`;
+                const btn = document.getElementById(`wk-${k}`); btn.className = k === wk ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-ilumnoNavy text-white transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition'; }); renderAgenda(); }  function updateGlobalCounter() { let total = 0, done = 0; Object.values(agendaData).forEach(days => { days.forEach(d => { d.tasks.forEach(t => { total++; if (t.status === 'Realizado') done++; }); }); }); const pct = total > 0 ? Math.round((done / total) * 100) : 0; document.getElementById('total-pct').textContent = `${pct}%`;
             document.getElementById('total-ratio').textContent = `(${done}/${total})`;
         }
 
-        function renderAgenda() {
+        window.renderAgenda = function() {
             updateGlobalCounter();
             const container = document.getElementById('days-agenda-container');
             const days = agendaData[currentWeek] || [];
 
             container.innerHTML = days.map((dayObj, dIdx) => `
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
-                    <div class="bg-ilumnoNavy text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="bg-white rounded-2xl border ${dayObj.isHoliday ? 'border-amber-200' : 'border-slate-200'} overflow-hidden shadow-2xs">
+                    <div class="${dayObj.isHoliday ? 'bg-slate-700' : 'bg-ilumnoNavy'} text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5">
-                            <i class="fas fa-calendar-check text-amber-300"></i>
+                            <i class="fas ${dayObj.isHoliday ? 'fa-mug-hot text-amber-300' : 'fa-calendar-check text-amber-300'}"></i>
                             <h3 class="text-xs md:text-sm font-extrabold tracking-wide">${dayObj.dateTitle}</h3>
                         </div>
                         <div class="flex items-center gap-2">
@@ -693,6 +760,13 @@
                                         ? '<i class="fas fa-exclamation-circle text-amber-500"></i>'
                                         : '<i class="fas fa-times-circle text-rose-500"></i>';
 
+                                    let guideBtn = `<span class="text-slate-300 text-[10px]">—</span>`;
+                                    if (t.modalRef) {
+                                        guideBtn = `<button onclick="openOjtModal('${t.modalRef}')" class="px-2.5 py-1 rounded-lg bg-pink-50 hover:bg-pink-100 text-ilumnoPink font-extrabold text-[10px] transition"><i class="fas fa-list-alt mr-1"></i>Ver</button>`;
+                                    } else if (t.folderRef) {
+                                        guideBtn = `<button onclick="openFolderFromTask('${t.folderRef}')" class="px-2.5 py-1 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-ilumnoTeal font-extrabold text-[10px] transition"><i class="fas fa-folder-open mr-1"></i>Ver</button>`;
+                                    }
+
                                     return `
                                         <tr class="hover:bg-slate-50/80 transition ${t.status === 'Realizado' ? 'bg-slate-50/40' : ''}">
                                             <td class="py-2.5 px-4 font-semibold ${t.status === 'Realizado' ? 'line-through text-slate-400' : 'text-slate-800'}">
@@ -706,12 +780,7 @@
                                             <td class="py-2 px-4">
                                                 <input type="text" value="${(t.obs || '').replace(/"/g, '&quot;')}" onchange="updateTaskObs(${dIdx}, ${tIdx}, this.value)" placeholder="Escribe observación aquí..." class="w-full bg-transparent border-b border-transparent focus:border-ilumnoTeal text-xs text-slate-600 py-1 outline-none">
                                             </td>
-                                            <td class="py-2 px-3 text-center">
-                                                ${t.folderRef
-                                                    ? `<button onclick="openFolderFromTask('${t.folderRef}')" class="px-2.5 py-1 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-ilumnoTeal font-extrabold text-[10px] transition"><i class="fas fa-folder-open mr-1"></i>Ver</button>`
-                                                    : `<span class="text-slate-300 text-[10px]">—</span>`
-                                                }
-                                            </td>
+                                            <td class="py-2 px-3 text-center">${guideBtn}</td>
                                         </tr>
                                     `;
                                 }).join('')}
@@ -720,18 +789,18 @@
                     </div>
                 </div>
             `).join('');
-        }
+        };
 
         function cycleTaskStatus(dIdx, tIdx) {
             const task = agendaData[currentWeek][dIdx].tasks[tIdx];
             task.status = task.status === 'Pendiente' ? 'En progreso' : task.status === 'En progreso' ? 'Realizado' : 'Pendiente';
-            saveLocalData();
+            window.saveAllData();
             renderAgenda();
         }
 
         function updateTaskObs(dIdx, tIdx, val) {
             agendaData[currentWeek][dIdx].tasks[tIdx].obs = val.trim();
-            saveLocalData();
+            window.saveAllData();
         }
 
         function addNewTaskToDay(dIdx) {
@@ -744,9 +813,9 @@
                 obs: '',
                 folderRef: ''
             });
-            saveLocalData();
+            window.saveAllData();
             renderAgenda();
-            showToast('Nueva tarea agregada al día');
+            showToast('Nueva tarea agregada y sincronizada');
         }
 
         function openFolderFromTask(folderId) {
@@ -755,8 +824,47 @@
             renderFolders();
         }
 
-        // RENDERIZAR CARPETAS, VIDEOS/ENLACES EDITABLES Y CORREOS .MSG
-        function renderFolders() {
+        // MODAL EMERGENTE DE SYLLABUS OJT (NUEVOS 10 DÍAS / TRASLADO 5 DÍAS)
+        function openOjtModal(type) {
+            const isNuevos = type === 'ojt_nuevos';
+            const list = isNuevos ? OJT_NUEVOS_SYLLABUS : OJT_TRASLADO_SYLLABUS;
+            document.getElementById('ojt-modal-tag').textContent = isNuevos ? 'Grupo Nuevo (4 personas) • 11:00 a. m. a 12:00 m.' : 'Grupo de Traslado • Del 30 Dic al 6 Ene';
+            document.getElementById('ojt-modal-title').textContent = isNuevos ? 'Syllabus Oficial OJT Ingresos Nuevos (10 días + Bienvenida)' : 'Guía de Foco OJT Traslado (5 días — Temas Críticos)';
+
+            document.getElementById('ojt-modal-body').innerHTML = `
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-100 text-ilumnoNavy font-extrabold border-b border-slate-200">
+                            <th class="p-2.5 w-32">Día</th>
+                            <th class="p-2.5 w-20">Duración</th>
+                            <th class="p-2.5">Actividades / Temas Clave</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        ${list.map(item => `
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-2.5 font-extrabold text-ilumnoNavy align-top">${item.dia}</td>
+                                <td class="p-2.5 text-slate-500 font-semibold align-top">${item.dur}</td>
+                                <td class="p-2.5 text-slate-700 leading-relaxed">${item.tema}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            document.getElementById('ojt-modal').classList.remove('hidden');
+        }
+
+        function closeOjtModal() {
+            document.getElementById('ojt-modal').classList.add('hidden');
+        }
+
+        function openFolderFromOjtModal() {
+            closeOjtModal();
+            openFolderFromTask('f_traslado');
+        }
+
+        // RENDERIZAR CARPETAS
+        window.renderFolders = function() {
             const grid = document.getElementById('folders-grid');
             grid.innerHTML = foldersData.map(f => {
                 const isSelected = f.id === activeFolderId;
@@ -768,7 +876,7 @@
                         </div>
                         <div>
                             <span class="text-xs font-extrabold block leading-snug">${f.name}</span>
-                            <span class="text-[10px] ${isSelected ? 'text-cyan-200' : 'text-slate-400'}">${linksCount} video(s)/enlace(s) • ${f.msgFiles.length} correo(s)</span>
+                            <span class="text-[10px] ${isSelected ? 'text-cyan-200' : 'text-slate-400'}">${linksCount} video(s)/enlace(s) •${f.msgFiles.length} correo(s)</span>
                         </div>
                     </button>
                 `;
@@ -784,223 +892,13 @@
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-ilumnoTeal">Carpeta Seleccionada</span>
                         <h3 class="text-lg font-extrabold text-ilumnoNavy">${active.name}</h3>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="openLinkModal()" class="px-4 py-2 rounded-xl bg-ilumnoTeal hover:bg-[#0089A8] text-white text-xs font-extrabold flex items-center gap-2 transition shadow-2xs">
+                    ${isEditingLinks ? `
+                        <button onclick="openLinkModal()" class="px-4 py-2 rounded-xl bg-ilumnoTeal hover:bg-[#0089A8] text-white text-xs font-extrabold flex items-center gap-2 transition shadow-2xs self-start">
                             <i class="fas fa-plus"></i> <span>Agregar Video / Enlace</span>
                         </button>
-                    </div>
+                    ` : ''}
                 </div>
 
                 <!-- Botonera de Videos y Enlaces -->
                 <div class="space-y-2.5">
-                    <h4 class="text-xs font-extrabold text-ilumnoNavy uppercase tracking-wider"><i class="fas fa-play-circle text-ilumnoPink mr-1.5"></i>Videos Explicativos & Enlaces de Apoyo</h4>
-                    ${active.links.length === 0
-                        ? `<p class="text-xs text-slate-400 italic">No hay videos ni enlaces cargados en esta carpeta. Haz clic en "+ Agregar Video / Enlace" para añadir uno.</p>`
-                        : `<div class="flex flex-wrap gap-2.5">
-                            ${active.links.map((lk, lIdx) => {
-                                const isVideo = lk.type === 'video';
-                                const btnStyle = isVideo
-                                    ? 'bg-pink-50 hover:bg-pink-100 text-ilumnoPink border-pink-200'
-                                    : 'bg-cyan-50 hover:bg-cyan-100 text-ilumnoTeal border-cyan-200';
-                                const iconCls = isVideo ? 'fa-play-circle' : 'fa-external-link-alt';
-
-                                return `
-                                    <div class="inline-flex items-center rounded-xl border ${btnStyle} overflow-hidden">
-                                        <a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-extrabold flex items-center gap-2 transition">
-                                            <i class="fas ${iconCls} text-sm"></i> <span>${lk.label}</span>
-                                        </a>
-                                        ${isEditingLinks ? `
-                                            <button onclick="deleteFolderLink('${active.id}', ${lIdx})" title="Eliminar" class="px-3 py-2 bg-rose-500 hover:bg-rose-600 text-white text-xs transition">
-                                                <i class="fas fa-trash-alt"></i>
-                                            </button>
-                                        ` : ''}
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>`
-                    }
-                </div>
-
-                <!-- Panel de Edición Rápida (al activar Editar Videos / Enlaces) -->
-                ${isEditingLinks && active.links.length > 0 ? `
-                    <div class="bg-amber-50/80 p-4 rounded-xl border border-amber-200 space-y-2.5 text-xs">
-                        <strong class="text-amber-900 block"><i class="fas fa-pen mr-1"></i> Modificar o eliminar videos y enlaces de esta carpeta:</strong>
-                        ${active.links.map((lk, lIdx) => `
-                            <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
-                                <input type="text" value="${lk.label.replace(/"/g, '&quot;')}" onchange="updateSingleLink('${active.id}', ${lIdx}, 'label', this.value)" placeholder="Nombre del botón" class="md:col-span-4 px-3 py-1.5 rounded-lg border border-amber-300 bg-white font-semibold">
-                                <select onchange="updateSingleLink('${active.id}', ${lIdx}, 'type', this.value)" class="md:col-span-2 px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white font-semibold">
-                                    <option value="video" ${lk.type === 'video' ? 'selected' : ''}>Video</option>
-                                    <option value="tool" ${lk.type !== 'video' ? 'selected' : ''}>Enlace</option>
-                                </select>
-                                <input type="url" value="${lk.url}" onchange="updateSingleLink('${active.id}', ${lIdx}, 'url', this.value)" placeholder="https://..." class="md:col-span-5 px-3 py-1.5 rounded-lg border border-amber-300 bg-white">
-                                <button type="button" onclick="deleteFolderLink('${active.id}', ${lIdx})" title="Eliminar" class="md:col-span-1 py-1.5 px-2.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold flex items-center justify-center">
-                                    <i class="fas fa-trash-alt"></i>
-                                </button>
-                            </div>
-                        `).join('')}
-                    </div>
-                ` : ''}
-
-                <!-- Paso a paso rápido -->
-                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-2">
-                    <h4 class="text-xs font-extrabold text-ilumnoNavy uppercase tracking-wider"><i class="fas fa-list-ol text-ilumnoTeal mr-1.5"></i>Paso a Paso Operativo</h4>
-                    <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-5">
-                        ${active.steps.map(s => `<li>${s}</li>`).join('')}
-                    </ul>
-                </div>
-
-                <!-- Botones Directos a Correos Outlook (.msg) -->
-                <div class="space-y-3">
-                    <h4 class="text-xs font-extrabold text-ilumnoNavy uppercase tracking-wider"><i class="fas fa-envelope-open-text text-ilumnoPink mr-1.5"></i>Correos Modelo Listos para Abrir en Outlook (.msg)</h4>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                        ${active.msgFiles.map(m => `
-                            <div class="border border-slate-200 rounded-2xl p-4 bg-white flex flex-col justify-between gap-3 hover:border-ilumnoTeal transition">
-                                <div>
-                                    <strong class="text-xs font-extrabold text-ilumnoNavy block">${m.title}</strong>
-                                    <p class="text-[11px] text-slate-500 mt-1">${m.desc}</p>
-                                </div>
-                                <a href="${m.fileUrl}" download="${m.fileName}" onclick="showToast('Descargando correo .msg: haz clic abajo para abrirlo en Outlook')" class="w-full py-2.5 px-4 rounded-xl bg-ilumnoNavy hover:bg-blue-900 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition shadow-2xs">
-                                    <i class="fas fa-envelope-open"></i> <span>Abrir Correo en Outlook (.msg)</span>
-                                </a>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-        }
-
-        function selectFolder(id) {
-            activeFolderId = id;
-            renderFolders();
-        }
-
-        function toggleEditLinks() {
-            isEditingLinks = !isEditingLinks;
-            const btn = document.getElementById('btn-toggle-links');
-            btn.className = isEditingLinks
-                ? 'px-3.5 py-2 rounded-xl bg-amber-500 text-white text-xs font-extrabold transition flex items-center gap-1.5'
-                : 'px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition flex items-center gap-1.5';
-            renderFolders();
-        }
-
-        function openLinkModal() {
-            document.getElementById('new-link-label').value = '';
-            document.getElementById('new-link-url').value = '';
-            document.getElementById('link-modal').classList.remove('hidden');
-        }
-
-        function closeLinkModal() {
-            document.getElementById('link-modal').classList.add('hidden');
-        }
-
-        function saveNewFolderLink(e) {
-            e.preventDefault();
-            const label = document.getElementById('new-link-label').value.trim();
-            const type = document.getElementById('new-link-type').value;
-            const url = document.getElementById('new-link-url').value.trim();
-            const folder = foldersData.find(x => x.id === activeFolderId);
-            if (!folder || !label || !url) return;
-
-            if (!folder.links) folder.links = [];
-            folder.links.push({ label, url, type });
-            saveLocalData();
-            closeLinkModal();
-            renderFolders();
-            showToast('Agregado correctamente a la carpeta');
-        }
-
-        function updateSingleLink(fId, lIdx, field, val) {
-            const f = foldersData.find(x => x.id === fId);
-            if (f && f.links[lIdx]) {
-                f.links[lIdx][field] = val.trim();
-                saveLocalData();
-                renderFolders();
-                showToast('Actualizado');
-            }
-        }
-
-        function deleteFolderLink(fId, lIdx) {
-            const f = foldersData.find(x => x.id === fId);
-            if (f && f.links[lIdx]) {
-                f.links.splice(lIdx, 1);
-                saveLocalData();
-                renderFolders();
-                showToast('Eliminado');
-            }
-        }
-
-        function copyFoldersJsonForGithub() {
-            const payload = `const DEFAULT_FOLDERS = ${JSON.stringify(foldersData, null, 4)};`;
-            navigator.clipboard.writeText(payload);
-            showToast('Código DEFAULT_FOLDERS copiado: pégalo en tu HTML antes de subir a GitHub');
-        }
-
-        function exportToExcelCsv() {
-            const rows = [['Semana', 'Fecha', 'Tarea_Pendiente', 'Estado', 'Observaciones']];
-            Object.entries(agendaData).forEach(([wk, days]) => {
-                days.forEach(d => {
-                    d.tasks.forEach(t => {
-                        rows.push([
-                            wk.toUpperCase(),
-                            `"${d.dateTitle}"`,
-                            `"${t.text.replace(/"/g, '""')}"`,
-                            t.status,
-                            `"${(t.obs || '').replace(/"/g, '""')}"`
-                        ]);
-                    });
-                });
-            });
-            const csv = '\uFEFF' + rows.map(r => r.join(';')).join('\n');
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `Agenda_Cubrimiento_Laura_${new Date().toISOString().slice(0, 10)}.csv`;
-            a.click();
-            showToast('Excel descargado correctamente');
-        }
-
-        function exportBackupJson() {
-            const backup = {
-                exportedAt: new Date().toISOString(),
-                agendaData,
-                foldersData
-            };
-            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `Respaldo_Cubrimiento_Laura_${new Date().toISOString().slice(0, 10)}.json`;
-            a.click();
-            showToast('Respaldo .json descargado para entregar a Angie');
-        }
-
-        function importBackupJson(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (parsed.agendaData) agendaData = parsed.agendaData;
-                    if (parsed.foldersData) foldersData = parsed.foldersData;
-                    saveLocalData();
-                    renderAgenda();
-                    renderFolders();
-                    showToast('Respaldo cargado correctamente en pantalla');
-                } catch (err) {
-                    showToast('El archivo seleccionado no es un respaldo válido');
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        function showToast(msg) {
-            const el = document.createElement('div');
-            el.className = 'bg-ilumnoNavy text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2';
-            el.innerHTML = `<i class="fas fa-check-circle text-emerald-400"></i> <span>${msg}</span>`;
-            const box = document.getElementById('toast');
-            box.appendChild(el);
-            setTimeout(() => el.remove(), 3500);
-        }
-    </script>
-</body>
-</html>
+                    <h4 class="text-xs font-extrabold text-ilumnoNavy uppercase tracking-wider"><i class="fas fa-play-circle text-
