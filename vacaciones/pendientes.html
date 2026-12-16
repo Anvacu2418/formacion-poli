@@ -698,7 +698,8 @@
 
         function switchSection(sec) {
             ['agenda', 'carpetas', 'contactos'].forEach(s => {
-                document.getElementById(`sec-${s}`).classList.toggle('hidden', s !== sec); const btn = document.getElementById(`nav-${s}`);
+                document.getElementById(`sec-${s}`).classList.toggle('hidden', s !== sec);
+                const btn = document.getElementById(`nav-${s}`);
                 btn.className = s === sec
                     ? 'px-3.5 py-2 rounded-lg text-xs font-extrabold bg-ilumnoNavy text-white shadow-2xs transition flex items-center gap-1.5'
                     : 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-ilumnoNavy transition flex items-center gap-1.5';
@@ -712,7 +713,26 @@
         function selectWeek(wk) {
             currentWeek = wk;
             ['sem52', 'sem53', 'sem1', 'sem2'].forEach(k => {
-                const btn = document.getElementById(`wk-${k}`); btn.className = k === wk ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-ilumnoNavy text-white transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition'; }); renderAgenda(); }  function updateGlobalCounter() { let total = 0, done = 0; Object.values(agendaData).forEach(days => { days.forEach(d => { d.tasks.forEach(t => { total++; if (t.status === 'Realizado') done++; }); }); }); const pct = total > 0 ? Math.round((done / total) * 100) : 0; document.getElementById('total-pct').textContent = `${pct}%`;
+                const btn = document.getElementById(`wk-${k}`);
+                btn.className = k === wk
+                    ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-ilumnoNavy text-white transition'
+                    : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            });
+            renderAgenda();
+        }
+
+        function updateGlobalCounter() {
+            let total = 0, done = 0;
+            Object.values(agendaData).forEach(days => {
+                days.forEach(d => {
+                    d.tasks.forEach(t => {
+                        total++;
+                        if (t.status === 'Realizado') done++;
+                    });
+                });
+            });
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            document.getElementById('total-pct').textContent = `${pct}%`;
             document.getElementById('total-ratio').textContent = `(${done}/${total})`;
         }
 
@@ -876,7 +896,7 @@
                         </div>
                         <div>
                             <span class="text-xs font-extrabold block leading-snug">${f.name}</span>
-                            <span class="text-[10px] ${isSelected ? 'text-cyan-200' : 'text-slate-400'}">${linksCount} video(s)/enlace(s) •${f.msgFiles.length} correo(s)</span>
+                            <span class="text-[10px] ${isSelected ? 'text-cyan-200' : 'text-slate-400'}">${linksCount} video(s)/enlace(s) • ${f.msgFiles.length} correo(s)</span>
                         </div>
                     </button>
                 `;
@@ -901,4 +921,273 @@
 
                 <!-- Botonera de Videos y Enlaces -->
                 <div class="space-y-2.5">
-                    <h4 class="text-xs font-extrabold text-ilumnoNavy uppercase tracking-wider"><i class="fas fa-play-circle text-
+                    <h4 class="text-xs font-extrabold text-ilumnoNavy uppercase tracking-wider"><i class="fas fa-play-circle text-ilumnoPink mr-1.5"></i>Videos Explicativos & Enlaces de Apoyo</h4>
+                    ${active.links.length === 0
+                        ? `<p class="text-xs text-slate-400 italic">No hay videos ni enlaces cargados en esta carpeta aún.</p>`
+                        : `<div class="flex flex-wrap gap-2.5">
+                            ${active.links.map((lk, lIdx) => {
+                                const isVideo = lk.type === 'video';
+                                const btnStyle = isVideo
+                                    ? 'bg-pink-50 hover:bg-pink-100 text-ilumnoPink border-pink-200'
+                                    : 'bg-cyan-50 hover:bg-cyan-100 text-ilumnoTeal border-cyan-200';
+                                const iconCls = isVideo ? 'fa-play-circle' : 'fa-external-link-alt';
+
+                                return `
+                                    <div class="inline-flex items-center rounded-xl border ${btnStyle} overflow-hidden">
+                                        <a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-extrabold flex items-center gap-2 transition">
+                                            <i class="fas ${iconCls} text-sm"></i> <span>${lk.label}</span>
+                                        </a>
+                                        ${isEditingLinks ? `
+                                            <button onclick="deleteFolderLink('${active.id}', ${lIdx})" title="Eliminar" class="px-3 py-2 bg-rose-500 hover:bg-rose-600 text-white text-xs transition">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>`
+                    }
+                </div>
+
+                <!-- Panel de Edición Rápida (visible solo cuando Angie hace clic en el logo IL) -->
+                ${isEditingLinks && active.links.length > 0 ? `
+                    <div class="bg-amber-50/80 p-4 rounded-xl border border-amber-200 space-y-2.5 text-xs">
+                        <strong class="text-amber-900 block"><i class="fas fa-pen mr-1"></i> Modo Edición (guardado automático en la nube para Laura):</strong>
+                        ${active.links.map((lk, lIdx) => `
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                                <input type="text" value="${lk.label.replace(/"/g, '&quot;')}" onchange="updateSingleLink('${active.id}', ${lIdx}, 'label', this.value)" placeholder="Nombre del botón" class="md:col-span-4 px-3 py-1.5 rounded-lg border border-amber-300 bg-white font-semibold">
+                                <select onchange="updateSingleLink('${active.id}', ${lIdx}, 'type', this.value)" class="md:col-span-2 px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white font-semibold">
+                                    <option value="video" ${lk.type === 'video' ? 'selected' : ''}>Video</option>
+                                    <option value="tool" ${lk.type !== 'video' ? 'selected' : ''}>Enlace</option>
+                                </select>
+                                <input type="url" value="${lk.url}" onchange="updateSingleLink('${active.id}', ${lIdx}, 'url', this.value)" placeholder="https://..." class="md:col-span-5 px-3 py-1.5 rounded-lg border border-amber-300 bg-white">
+                                <button type="button" onclick="deleteFolderLink('${active.id}', ${lIdx})" title="Eliminar" class="md:col-span-1 py-1.5 px-2.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold flex items-center justify-center">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+
+                <!-- Paso a paso rápido -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-2">
+                    <h4 class="text-xs font-extrabold text-ilumnoNavy uppercase tracking-wider"><i class="fas fa-list-ol text-ilumnoTeal mr-1.5"></i>Paso a Paso Operativo</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-5">
+                        ${active.steps.map(s => `<li>${s}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <!-- Botones Directos a Correos Outlook (.msg) -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-extrabold text-ilumnoNavy uppercase tracking-wider"><i class="fas fa-envelope-open-text text-ilumnoPink mr-1.5"></i>Correos Modelo Listos para Abrir en Outlook (.msg)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        ${active.msgFiles.map(m => `
+                            <div class="border border-slate-200 rounded-2xl p-4 bg-white flex flex-col justify-between gap-3 hover:border-ilumnoTeal transition">
+                                <div>
+                                    <strong class="text-xs font-extrabold text-ilumnoNavy block">${m.title}</strong>
+                                    <p class="text-[11px] text-slate-500 mt-1">${m.desc}</p>
+                                </div>
+                                <a href="${m.fileUrl}" download="${m.fileName}" onclick="showToast('Descargando correo .msg: haz clic abajo para abrirlo en Outlook')" class="w-full py-2.5 px-4 rounded-xl bg-ilumnoNavy hover:bg-blue-900 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition shadow-2xs">
+                                    <i class="fas fa-envelope-open"></i> <span>Abrir Correo en Outlook (.msg)</span>
+                                </a>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        };
+
+        // RENDERIZAR CONTACTOS DE EMERGENCIA
+        function renderEmergencyContacts() {
+            const grid = document.getElementById('emergency-contacts-grid');
+            grid.innerHTML = EMERGENCY_CONTACTS.map(c => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between gap-3 hover:border-ilumnoTeal transition">
+                    <div class="space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md border text-[10px] font-extrabold ${c.color}">${c.role}</span>
+                        <h4 class="text-sm font-extrabold text-ilumnoNavy">${c.name}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">${c.scope}</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                        <a href="mailto:${c.email}" class="text-xs font-bold text-ilumnoTeal hover:underline truncate">${c.email}</a>
+                        <button onclick="copyContactEmail('${c.email}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold flex items-center gap-1 flex-shrink-0">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function copyContactEmail(email) {
+            navigator.clipboard.writeText(email);
+            showToast(`Correo copiado: ${email}`);
+        }
+
+        function selectFolder(id) {
+            activeFolderId = id;
+            renderFolders();
+        }
+
+        function toggleEditLinks() {
+            isEditingLinks = !isEditingLinks;
+            document.getElementById('admin-mode-badge').classList.toggle('hidden', !isEditingLinks);
+            renderFolders();
+            showToast(isEditingLinks ? 'Modo Edición activado (los cambios se sincronizan en la nube)' : 'Modo Edición desactivado');
+        }
+
+        function openLinkModal() {
+            document.getElementById('new-link-label').value = '';
+            document.getElementById('new-link-url').value = '';
+            document.getElementById('link-modal').classList.remove('hidden');
+        }
+
+        function closeLinkModal() {
+            document.getElementById('link-modal').classList.add('hidden');
+        }
+
+        function saveNewFolderLink(e) {
+            e.preventDefault();
+            const label = document.getElementById('new-link-label').value.trim();
+            const type = document.getElementById('new-link-type').value;
+            const url = document.getElementById('new-link-url').value.trim();
+            const folder = foldersData.find(x => x.id === activeFolderId);
+            if (!folder || !label || !url) return;
+
+            if (!folder.links) folder.links = [];
+            folder.links.push({ label, url, type });
+            window.saveAllData();
+            closeLinkModal();
+            renderFolders();
+            showToast('Enlace guardado en la nube (Laura ya puede verlo)');
+        }
+
+        function updateSingleLink(fId, lIdx, field, val) {
+            const f = foldersData.find(x => x.id === fId);
+            if (f && f.links[lIdx]) {
+                f.links[lIdx][field] = val.trim();
+                window.saveAllData();
+                renderFolders();
+                showToast('Enlace actualizado en la nube');
+            }
+        }
+
+        function deleteFolderLink(fId, lIdx) {
+            const f = foldersData.find(x => x.id === fId);
+            if (f && f.links[lIdx]) {
+                f.links.splice(lIdx, 1);
+                window.saveAllData();
+                renderFolders();
+                showToast('Enlace eliminado en la nube');
+            }
+        }
+
+        function exportToExcelCsv() {
+            const rows = [['Semana', 'Fecha', 'Tarea_Pendiente', 'Estado', 'Observaciones']];
+            Object.entries(agendaData).forEach(([wk, days]) => {
+                days.forEach(d => {
+                    d.tasks.forEach(t => {
+                        rows.push([
+                            wk.toUpperCase(),
+                            `"${d.dateTitle}"`,
+                            `"${t.text.replace(/"/g, '""')}"`,
+                            t.status,
+                            `"${(t.obs || '').replace(/"/g, '""')}"`
+                        ]);
+                    });
+                });
+            });
+            const csv = '\uFEFF' + rows.map(r => r.join(';')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Agenda_Cubrimiento_Laura_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            showToast('Excel descargado correctamente');
+        }
+
+        function showToast(msg) {
+            const el = document.createElement('div');
+            el.className = 'bg-ilumnoNavy text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2';
+            el.innerHTML = `<i class="fas fa-check-circle text-emerald-400"></i> <span>${msg}</span>`;
+            const box = document.getElementById('toast');
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+    </script>
+
+    <!-- ================================================================= -->
+    <!-- SINCRONIZACIÓN EN TIEMPO REAL CON FIREBASE (`poli-evaluaciones-360`) -->
+    <!-- ================================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDTfwHBqGnB9axzTj4XzdVkcq6BcY_ZjqM",
+            authDomain: "poli-evaluaciones-360.firebaseapp.com",
+            projectId: "poli-evaluaciones-360",
+            storageBucket: "poli-evaluaciones-360.firebasestorage.app",
+            messagingSenderId: "12426009380",
+            appId: "1:12426009380:web:da9738f10949e7f585f1b1"
+        };
+
+        let db;
+        try {
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            db = getFirestore(app);
+            signInAnonymously(auth).catch(() => {});
+        } catch (err) {
+            console.error(err);
+        }
+
+        const DOC_REF = db ? doc(db, 'empalme_laura', 'actual_v2') : null;
+
+        window.pushToFirebase = async function() {
+            if (!DOC_REF) return;
+            try {
+                await setDoc(DOC_REF, {
+                    agendaData,
+                    foldersData,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+            } catch (e) {
+                console.warn('Error guardando en Firebase:', e);
+            }
+        };
+
+        if (DOC_REF) {
+            onSnapshot(DOC_REF, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.agendaData) agendaData = data.agendaData;
+                    if (data.foldersData) foldersData = data.foldersData;
+                    window.renderAgenda();
+                    window.renderFolders();
+                } else {
+                    // Si es la primera vez que se abre en la nube, migra enlaces locales previos si existían
+                    const prevLocalFolders = localStorage.getItem('ilumno_laura_folders_v7') || localStorage.getItem('ilumno_laura_folders_v6');
+                    if (prevLocalFolders) {
+                        try {
+                            const parsedPrev = JSON.parse(prevLocalFolders);
+                            foldersData = DEFAULT_FOLDERS.map(defF => {
+                                const match = parsedPrev.find(p => p.id === defF.id || (defF.id === 'f_evaluacion' && p.id === 'f_informes'));
+                                return (match && Array.isArray(match.links) && match.links.length > 0) ? { ...defF, links: match.links } : defF;
+                            });
+                        } catch (_) {}
+                    }
+                    window.pushToFirebase();
+                    window.renderAgenda();
+                    window.renderFolders();
+                }
+            }, (err) => {
+                const badge = document.getElementById('cloud-status-badge');
+                if (badge) {
+                    badge.className = 'text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200';
+                    badge.textContent = 'Modo Local (revisar reglas Firebase)';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
