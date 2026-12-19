@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Ejecutivo de Coaching, Impacto IA y Optimización Operativa | Poli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --primary: #0F294A;
+            --primary-light: #1E40AF;
+            --accent: #0EA5E9;
+            --accent-soft: #E0F2FE;
+            --success: #10B981;
+            --success-soft: #D1FAE5;
+            --warning: #F59E0B;
+            --warning-soft: #FEF3C7;
+            --danger: #E11D48;
+            --danger-soft: #FFE4E6;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navigation Bar */
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 0.85rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .brand-badge {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 0.42rem 0.85rem;
+            border-radius: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .brand-subtitle {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .slide-dots {
+            display: flex;
+            gap: 0.48rem;
+            align-items: center;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 99px;
+            background: #CBD5E1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .dot.active {
+            width: 32px;
+            background: var(--primary-light);
+        }
+
+        /* Main Presentation Stage */
+        main {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem 2.75rem;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            max-width: 1260px;
+            height: calc(100% - 1.5rem);
+            opacity: 0;
+            transform: translateY(18px) scale(0.985);
+            pointer-events: none;
+            transition: all 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* Slide Typography */
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-light);
+            background: var(--accent-soft);
+            padding: 0.36rem 0.85rem;
+            border-radius: 99px;
+            margin-bottom: 0.65rem;
+            width: fit-content;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.14;
+            color: var(--primary);
+            margin-bottom: 0.85rem;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.35rem;
+            letter-spacing: -0.015em;
+        }
+
+        .lead {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            line-height: 1.52;
+            max-width: 920px;
+            margin-bottom: 1.1rem;
+        }
+
+        /* Cover Slide */
+        .cover-card {
+            background: linear-gradient(135deg, #0F294A 0%, #1E3A8A 62%, #0284C7 100%);
+            color: #FFFFFF;
+            border-radius: 28px;
+            padding: 3.4rem 4rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-card::after {
+            content: "";
+            position: absolute;
+            top: -90px;
+            right: -90px;
+            width: 390px;
+            height: 390px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%);
+        }
+
+        .cover-card .eyebrow {
+            background: rgba(255, 255, 255, 0.16);
+            color: #E0F2FE;
+            margin-bottom: 1.05rem;
+        }
+
+        .cover-card h1 {
+            color: #FFFFFF;
+            font-size: 2.8rem;
+            max-width: 890px;
+        }
+
+        .cover-card .lead {
+            color: #DCE7F5;
+            font-size: 1.08rem;
+            margin-bottom: 2rem;
+            max-width: 780px;
+        }
+
+        .cover-cta-row {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            margin-bottom: 2.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-cta {
+            background: #FFFFFF;
+            color: var(--primary);
+            border: none;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 800;
+            padding: 0.78rem 1.55rem;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            background: #E0F2FE;
+        }
+
+        .cta-hint {
+            font-size: 0.84rem;
+            color: #BAE6FD;
+            font-weight: 600;
+        }
+
+        .cover-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-meta-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 0.95rem 1.25rem;
+        }
+
+        .cover-meta-item span {
+            display: block;
+            font-size: 0.71rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #BAE6FD;
+            margin-bottom: 0.22rem;
+            font-weight: 600;
+        }
+
+        .cover-meta-item strong {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        /* KPI & Card Grids */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.1rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.05rem 1.25rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease;
+        }
+
+        .kpi-card:hover { transform: translateY(-2px); }
+
+        .kpi-label {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .kpi-value {
+            font-size: 1.82rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 0.3rem;
+        }
+
+        .kpi-trend {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 99px;
+            background: var(--success-soft);
+            color: #065F46;
+        }
+
+        .kpi-trend.blue { background: var(--accent-soft); color: #0369A1; }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.28rem 1.45rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 0.72rem;
+        }
+
+        .icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.02rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .icon-box.green { background: var(--success-soft); color: #059669; }
+        .icon-box.amber { background: var(--warning-soft); color: #D97706; }
+        .icon-box.danger { background: var(--danger-soft); color: #BE123C; }
+
+        .card h3 {
+            font-size: 0.99rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .clean-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .clean-list li {
+            font-size: 0.84rem;
+            line-height: 1.44;
+            color: #334155;
+            padding-left: 1.1rem;
+            position: relative;
+        }
+
+        .clean-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 1rem;
+            line-height: 1.2;
+        }
+
+        /* Data Bars */
+        .bar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .bar-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.24rem;
+        }
+
+        .bar-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .bar-meta span.delta { color: #059669; }
+
+        .bar-track {
+            height: 10px;
+            background: #E2E8F0;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--primary-light), var(--accent));
+        }
+
+        .bar-fill.green { background: linear-gradient(90deg, #059669, #10B981); }
+        .bar-fill.amber { background: linear-gradient(90deg, #D97706, #F59E0B); }
+
+        /* Interactive Tabs */
+        .tabs-nav {
+            display: flex;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.55rem 1.08rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.28s ease;
+        }
+
+        .tab-panel.active {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .tab-panel.full.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Simulator Box */
+        .sim-dark {
+            background: linear-gradient(135deg, #0F294A 0%, #1E3A8A 100%);
+            color: #FFFFFF;
+            border-radius: var(--radius);
+            padding: 1.45rem 1.7rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 0.6rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .sim-kicker {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #BAE6FD;
+            font-weight: 700;
+        }
+
+        .sim-big {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #FDE68A;
+            line-height: 1;
+        }
+
+        .sim-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            width: 100%;
+            margin-top: 0.3rem;
+        }
+
+        .sim-chip {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            padding: 0.6rem 0.85rem;
+        }
+
+        .sim-chip .val { font-size: 1.25rem; font-weight: 800; color: #FFFFFF; }
+        .sim-chip .lbl { font-size: 0.7rem; color: #CBD5E1; }
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.35rem;
+        }
+
+        .slider-item label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary-light);
+            cursor: pointer;
+        }
+
+        /* Timeline Cards */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.05rem;
+        }
+
+        .week-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.3rem;
+            box-shadow: var(--shadow-sm);
+            border-top: 4px solid var(--primary-light);
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .week-card.highlight {
+            border-top-color: var(--success);
+            background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 35%);
+        }
+
+        .week-tag {
+            font-size: 0.71rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary-light);
+            letter-spacing: 0.6px;
+        }
+
+        .week-card.highlight .week-tag { color: #059669; }
+
+        .week-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .pill-badge {
+            display: inline-block;
+            font-size: 0.71rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 8px;
+            background: #F1F5F9;
+            color: #334155;
+            margin-top: auto;
+        }
+
+        /* Mini table */
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .mini-table th {
+            text-align: left;
+            font-size: 0.71rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            padding: 0.45rem 0.4rem;
+        }
+
+        .mini-table td {
+            padding: 0.5rem 0.4rem;
+            border-bottom: 1px solid #F1F5F9;
+            color: #334155;
+        }
+
+        .status-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.16rem 0.5rem;
+            border-radius: 99px;
+        }
+
+        .status-tag.ok { background: var(--success-soft); color: #065F46; }
+        .status-tag.warn { background: var(--warning-soft); color: #92400E; }
+        .status-tag.risk { background: var(--danger-soft); color: #9F1239; }
+
+        /* Action Bar Bottom */
+        .decision-bar {
+            background: linear-gradient(135deg, #0F294A 0%, #1E3A8A 100%);
+            color: #FFFFFF;
+            border-radius: 16px;
+            padding: 0.95rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .decision-bar strong { font-size: 0.9rem; color: #FDE68A; }
+        .decision-bar p { font-size: 0.8rem; color: #E2E8F0; margin-top: 0.15rem; }
+
+        /* Footer Controls */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 0.78rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .slide-counter {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .nav-buttons { display: flex; gap: 0.7rem; }
+
+        .btn-nav {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            padding: 0.5rem 1.1rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .btn-nav.primary {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .btn-nav.primary:hover:not(:disabled) { background: var(--primary-light); }
+
+        @media (max-width: 1024px) {
+            body { overflow-y: auto; height: auto; }
+            main { min-height: 82vh; padding: 1.2rem; }
+            .slide { position: relative; height: auto; display: none; }
+            .slide.active { display: flex; }
+            .kpi-row, .grid-3, .grid-2, .timeline-grid, .cover-meta-grid, .tab-panel.active {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 2rem; }
+            .cover-card { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="brand-badge">POLI · ILUMNO</div>
+            <div>
+                <div class="brand-title">Formación &amp; Coach Performance</div>
+                <div class="brand-subtitle">Informe Ejecutivo · Rematrícula y Servicio · Diciembre 2026</div>
+            </div>
+        </div>
+        <div class="slide-dots" id="dotsContainer"></div>
+    </header>
+
+    <main>
+        <!-- SLIDE 1: PORTADA EJECUTIVA -->
+        <section class="slide active" data-title="Inicio">
+            <div class="cover-card">
+                <div class="eyebrow">Informe Estratégico · Diciembre 2026</div>
+                <h1>Resultados Comprobados con IA y Acciones para Acelerar la Operación</h1>
+                <p class="lead">
+                    El acompañamiento con Copilot y GIAN ya está moviendo indicadores clave en Línea y Rematrícula. Con tres decisiones puntuales en esta sesión, podemos escalar ese impacto en diciembre y arrancar enero con una operación más ágil, justa y resolutiva.
+                </p>
+                <div class="cover-cta-row">
+                    <button class="btn-cta" onclick="goToSlide(1)">Ver resultados e indicadores →</button>
+                    <span class="cta-hint">4 bloques clave · 5 minutos de recorrido</span>
+                </div>
+                <div class="cover-meta-grid">
+                    <div class="cover-meta-item">
+                        <span>Palanca Probada</span>
+                        <strong>Hasta -94.7% en Time Out</strong>
+                    </div>
+                    <div class="cover-meta-item">
+                        <span>Frente Línea Telefónica</span>
+                        <strong>Respaldo automatización BO + OJT</strong>
+                    </div>
+                    <div class="cover-meta-item">
+                        <span>Frente Redes (ATOM)</span>
+                        <strong>Flujo 1 a 1 + Piloto de 1 semana</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: IMPACTO DEL BOT (COPILOT & GIAN) -->
+        <section class="slide" data-title="Impacto IA">
+            <div class="eyebrow">01 · Impacto Cuantitativo de la Estrategia IA</div>
+            <h2>Resultados Medibles con Copilot y GIAN</h2>
+            <p class="lead">La evidencia acumulada entre agosto y diciembre confirma que la adopción sistemática del agente de tipificación y los guiones consultivos reduce el tiempo post-llamada (ACW), contiene los Time Out y optimiza el AHT sin sacrificar calidad.</p>
+
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <div class="kpi-label">Reducción Time Out · Karen Tapiero</div>
+                    <div class="kpi-value">-94.7%</div>
+                    <span class="kpi-trend">57 (Ago) → 3 (Nov)</span>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Reducción Time Out · Diris Cortés</div>
+                    <div class="kpi-value">-94.1%</div>
+                    <span class="kpi-trend">34 (Ago) → 2 (Nov)</span>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Reducción AHT · Iván Huertas</div>
+                    <div class="kpi-value">-2:42 min</div>
+                    <span class="kpi-trend blue">10:54 (Nov) → 8:12 (18 Dic)</span>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Reducción AHT · Angie L. Muñoz</div>
+                    <div class="kpi-value">-2:05 min</div>
+                    <span class="kpi-trend blue">9:43 (Nov) → 7:38 (18 Dic)</span>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-box green">📉</div>
+                        <h3>Curva de Reducción de Time Out (Ago → Nov)</h3>
+                    </div>
+                    <div class="bar-list">
+                        <div class="bar-row">
+                            <div class="bar-meta"><span>Karen Tatiana Tapiero</span><span class="delta">57 → 3 (-94.7%)</span></div>
+                            <div class="bar-track"><div class="bar-fill green" style="width: 95%;"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span>Diris Gisella Cortés</span><span class="delta">34 → 2 (-94.1%)</span></div>
+                            <div class="bar-track"><div class="bar-fill green" style="width: 94%;"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span>Iván Darío Huertas</span><span class="delta">31 → 9 (-71.0%)</span></div>
+                            <div class="bar-track"><div class="bar-fill" style="width: 71%;"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span>Angie Lorena Muñoz</span><span class="delta">34 → 12 (-64.7%)</span></div>
+                            <div class="bar-track"><div class="bar-fill" style="width: 65%;"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span>Amalia Mendivelso (TO reciente)</span><span class="delta">35 → 13 (-62.9%)</span></div>
+                            <div class="bar-track"><div class="bar-fill amber" style="width: 63%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="background: #F0FDF4; border-color: #BBF7D0;">
+                    <div class="card-header">
+                        <div class="icon-box green">🚀</div>
+                        <h3>Factores que Están Impulsando la Mejora</h3>
+                    </div>
+                    <ul class="clean-list">
+                        <li><strong>Escalabilidad comprobada:</strong> Jennifer Peña cerró noviembre con <strong>863 llamadas y 10 Time Out</strong> (104.37% Top Performance), validando la herramienta en alto tráfico.</li>
+                        <li><strong>Estandarización con GIAN:</strong> La redacción asistida de guiones paso a paso por correo (buena práctica de Diris Cortés) ya se replica en sesiones 1 a 1 con Línea.</li>
+                        <li><strong>Trabajo en pantalla dividida (Windows + flecha):</strong> Reduce errores de registro al eliminar la tipificación tardía durante la siguiente llamada.</li>
+                        <li><strong>Adopción flexible:</strong> Quienes no se sienten cómodos con el agente de voz cuentan con alternativa estructurada mediante plantillas en <strong>Windows + V</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: CANAL LÍNEA TELEFÓNICA (+ BOTÓN NUEVOS INGRESOS / CALIDAD) -->
+        <section class="slide" data-title="Línea & OJT">
+            <div class="eyebrow">02 · Diagnóstico y Avances por Canal</div>
+            <h2>Canal Línea Telefónica &amp; Seguimiento de Calidad</h2>
+            <p class="lead">Hallazgos consolidados de las sesiones individuales de diciembre, estrategias activas en cola, contexto de rotación Outbound y alertas tempranas de Calidad en nuevos ingresos.</p>
+
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="switchTab(this, 'linea-0')">Hallazgos Clave</button>
+                <button class="tab-btn" onclick="switchTab(this, 'linea-1')">Estrategia en Curso</button>
+                <button class="tab-btn" onclick="switchTab(this, 'linea-2')">Contexto Outbound → Línea</button>
+                <button class="tab-btn" onclick="switchTab(this, 'linea-3')">Nuevos Ingresos · Calidad</button>
+            </div>
+
+            <!-- Tab 0 -->
+            <div class="tab-panel active" id="linea-0">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-box danger">⚠️</div>
+                        <h3>Fricciones Operativas que Inflan el Hold y AHT</h3>
+                    </div>
+                    <ul class="clean-list">
+                        <li><strong>Estudiantes que exigen no colgar:</strong> Ante solicitudes previas sin respuesta de BackOffice, retienen la llamada hasta ver el documento en su correo (Blanca Lucía, Amalia y Berti).</li>
+                        <li><strong>Efecto dominó por reenvío posterior:</strong> Prometer <em>“apenas responda BO te lo envío”</em> obliga a revisar correos mientras se atiende la siguiente llamada.</li>
+                        <li><strong>Acompañamiento técnico prolongado:</strong> Llamadas de 30–45 min guiando cambios de clave o plataformas en vivo para usuarios dispersos.</li>
+                        <li><strong>Incidencia técnica puntual:</strong> El micrófono de <strong>Karen Tapiero</strong> requiere revisión de mesa de ayuda para retomar el agente de Copilot y frenar rebrote de Time Out.</li>
+                    </ul>
+                </div>
+                <div class="card" style="background: #F0F9FF; border-color: #BAE6FD;">
+                    <div class="card-header">
+                        <div class="icon-box">💡</div>
+                        <h3>Respaldo a la Propuesta de Leidy</h3>
+                    </div>
+                    <ul class="clean-list">
+                        <li><strong>Automatizar solicitudes a BackOffice:</strong> Respaldamos la iniciativa para que las respuestas lleguen directo al correo del estudiante sin intermediación manual en cola.</li>
+                        <li><strong>Mitigación operativa sugerida:</strong> Definir cómo evitar que el seguimiento de avisos recargue el ACW o interrumpa llamadas entrantes.</li>
+                        <li><strong>Alineación con Calidad:</strong> Diferenciar en las auditorías las esperas atribuibles a procesos externos de BO frente al control del asesor.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab 1 -->
+            <div class="tab-panel" id="linea-1">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-box green">✅</div>
+                        <h3>Ajustes Ya Desplegados en Cola</h3>
+                    </div>
+                    <ul class="clean-list">
+                        <li><strong>Pasarela de pago en primeros 2 min:</strong> Se comparte el enlace directo para descarga o pago en línea en lugar de retener la llamada.</li>
+                        <li><strong>Compromiso claro sin espera:</strong> Ventana realista de entrega de 30 a 60 minutos, evitando prometer envíos inmediatos.</li>
+                        <li><strong>Soportes desde el inicio:</strong> Solicitar evidencias al abrir la indagación para dar tiempo al estudiante mientras se avanza en la llamada.</li>
+                    </ul>
+                </div>
+                <div class="card" style="background: #F0FDF4; border-color: #BBF7D0;">
+                    <div class="card-header">
+                        <div class="icon-box green">📋</div>
+                        <h3>Cobertura y Recuperaciones (Corte 18 Dic)</h3>
+                    </div>
+                    <ul class="clean-list">
+                        <li><strong>Sesiones ejecutadas (17–18 Dic):</strong> Jhoset, David Espinosa, Carolina Obando, Yeimy, David Almonacid, Juan Guitarrero, Diris, Lore, Amalia, Blanca Lucía, Iván, Berti y Karen.</li>
+                        <li><strong>Pendientes próxima semana:</strong> Stephanny Sánchez y Clemencia Rengifo.</li>
+                        <li><strong>Recuperaciones destacadas:</strong> Jhoset Torrado (100% el 15/12) y Diana Marcela Rodríguez (100% el 11/12).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab 2 -->
+            <div class="tab-panel" id="linea-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-box amber">🔄</div>
+                        <h3>Impacto de Rotación Rematrícula (Outbound) → Línea</h3>
+                    </div>
+                    <ul class="clean-list">
+                        <li><strong>Iván Huertas, Diris Cortés, Lore Muñoz y Karen Tapiero</strong> operan habitualmente en Outbound, donde la gestión consultiva y de negociación no exige el mismo tope de AHT.</li>
+                        <li>En noviembre, su rotación a Línea elevó temporalmente los promedios (AHT 09:09–11:02 y Hold 03:09–03:24), sin reflejar brecha de conocimiento.</li>
+                        <li>En diciembre ya muestran aceleración real al retomar ritmo de cola (Iván en <strong>8:12</strong> y Lore en <strong>7:38</strong>).</li>
+                    </ul>
+                </div>
+                <div class="card" style="background: #FFFBEB; border-color: #FDE68A;">
+                    <div class="card-header">
+                        <div class="icon-box amber">🎯</div>
+                        <h3>Recomendación de Lectura</h3>
+                    </div>
+                    <ul class="clean-list">
+                        <li>Etiquetar en los reportes la <strong>rotación Outbound/Inbound</strong> para interpretar con precisión el AHT mensual de este grupo.</li>
+                        <li>Mantener refuerzo en <strong>cierres en 2 frases</strong> (acuerdo + siguiente paso con fecha) y contención emocional en casos complejos de reintegro o becas.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab 3: NUEVOS INGRESOS / CALIDAD -->
+            <div class="tab-panel" id="linea-3">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-box amber">🛡️</div>
+                        <h3>Seguimiento Calidad · Nuevos Ingresos (Corte 15 Dic)</h3>
+                    </div>
+                    <table class="mini-table">
+                        <thead>
+                            <tr>
+                                <th>Experto (OJT)</th>
+                                <th>Prom. Dic</th>
+                                <th>Mínimos</th>
+                                <th>Foco Prioritario</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Danna Guerrero</strong></td>
+                                <td>97.0%</td>
+                                <td>1 (15/12)</td>
+                                <td><span class="status-tag ok">Matriz Tipif.</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Paola Velandia</strong></td>
+                                <td>93.8%</td>
+                                <td>3 (11/12)</td>
+                                <td><span class="status-tag warn">Cola + GIAN</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Alisson Nieto</strong></td>
+                                <td>74.6%</td>
+                                <td>5 (15/12)</td>
+                                <td><span class="status-tag risk">Prioridad Alta</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card" style="background: #FFF1F2; border-color: #FECDD3;">
+                    <div class="card-header">
+                        <div class="icon-box danger">🚨</div>
+                        <h3>Alertas Prioritarias para Calidad y Piso</h3>
+                    </div>
+                    <ul class="clean-list">
+                        <li><strong>Alisson Nieto (5 mínimos):</strong> Reforzar uso exclusivo del grupo oficial BO/Staff, no subir datos sensibles a Copilot, temporizador 1:45 y cierre con compromiso de pago.</li>
+                        <li><strong>Paola Velandia (3 mínimos):</strong> Contestación inmediata en cola y validación de fechas en GIAN antes de responder (ej. Segundo Ciclo Virtual).</li>
+                        <li><strong>Danna Guerrero (1 mínimo):</strong> Excelente arranque (97%); afianzar selección exacta en la matriz de tipificación tecnológica en HubSpot.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: REDES SOCIALES (ATOM) + PILOTO INTEGRADO -->
+        <section class="slide" data-title="Redes & Piloto">
+            <div class="eyebrow">03 · Redes Sociales (ATOM) &amp; Propuesta de Piloto</div>
+            <h2>Flujo 1 a 1 en Bandeja Nuevos y Piloto de 1 Semana</h2>
+            <p class="lead">Propuesta para equilibrar velocidad y calidad en Redes Sociales: eliminar el desgaste de cierres manuales en <em>Pendiente</em> mediante automatización y validarlo en un piloto conjunto de 1 semana.</p>
+
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="switchTab(this, 'redes-0')">Diagnóstico &amp; Flujo Propuesto</button>
+                <button class="tab-btn" onclick="switchTab(this, 'redes-1')">Piloto de 1 Semana (Redes)</button>
+            </div>
+
+            <!-- Tab Redes 0 -->
+            <div class="tab-panel active" id="redes-0">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-box amber">💬</div>
+                        <h3>Cuellos de Botella Actuales</h3>
+                    </div>
+                    <ul class="clean-list">
+                        <li><strong>Manejo en lotes (5 a 10 chats):</strong> Abrir múltiples conversaciones simultáneas provoca reactivaciones en paralelo y picos de TMC (12 a 21 min).</li>
+                        <li><strong>Disparadores largos (15–30 min):</strong> Obligan a mantener chats abiertos esperando respuesta del estudiante en lugar de avanzar con ingresos nuevos.</li>
+                        <li><strong>Cierre manual en <em>Pendiente</em>:</strong> Cerrar a mano conversaciones sin respuesta consume tiempo operativo y distorsiona las métricas de ATOM.</li>
+                    </ul>
+                </div>
+                <div class="card" style="background: #F0F9FF; border-color: #BAE6FD;">
+                    <div class="card-header">
+                        <div class="icon-box">⚡</div>
+                        <h3>Propuesta Operativa + Voz del Equipo</h3>
+                    </div>
+                    <ul class="clean-list">
+                        <li><strong>Flujo 1 a 1 desde bandeja <em>Nuevos</em>:</strong> Procurar que la primera respuesta sea resolutiva, completa y quede tipificada de inmediato.</li>
+                        <li><strong>Cierre automático por disparadores:</strong> Una vez activados los dos avisos, el sistema cierra automáticamente bajo <strong>“Primer Contacto”</strong> (las derivaciones finalizan al radicar el ticket).</li>
+                        <li><strong>Acompañamiento en vivo (propuesta Juan Jesús Gil):</strong> Sesiones 1 a 1 en tiempo real sobre casos en atención para equilibrar tiempos y calidad.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab Redes 1: Piloto integrado -->
+            <div class="tab-panel full" id="redes-1">
+                <div class="timeline-grid">
+                    <div class="week-card">
+                        <div class="week-tag">Paso 1 · Día 1</div>
+                        <div class="week-title">Alineación Previa</div>
+                        <ul class="clean-list">
+                            <li>Definir regla operativa de flujo 1 a 1 desde bandeja <em>Nuevos</em>.</li>
+                            <li>Confirmar alcance de cierre automático por disparadores.</li>
+                            <li>Seleccionar franja y expertos del piloto.</li>
+                        </ul>
+                        <div class="pill-badge">📌 Meta: Reglas claras</div>
+                    </div>
+                    <div class="week-card">
+                        <div class="week-tag">Paso 2 · Días 2 al 4</div>
+                        <div class="week-title">Acompañamiento en Vivo</div>
+                        <ul class="clean-list">
+                            <li>Las 4 líderes acompañan a <strong>1 experto en la misma franja</strong>.</li>
+                            <li>Tipificación inmediata en ATOM/HubSpot.</li>
+                            <li>Ajustes en tiempo real sin saturar con lotes de 5 chats.</li>
+                        </ul>
+                        <div class="pill-badge">🤝 Meta: Flujo fluido</div>
+                    </div>
+                    <div class="week-card">
+                        <div class="week-tag">Paso 3 · Día 5</div>
+                        <div class="week-title">Medición de Impacto</div>
+                        <ul class="clean-list">
+                            <li>Comparar TMC, atendidas y cierres vs. semana previa.</li>
+                            <li>Validar exactitud de métricas en ATOM.</li>
+                            <li>Recoger percepción de carga operativa del equipo.</li>
+                        </ul>
+                        <div class="pill-badge">📊 Meta: Evidencia real</div>
+                    </div>
+                    <div class="week-card highlight">
+                        <div class="week-tag">Paso 4 · Decisión</div>
+                        <div class="week-title">Escalamiento Enero</div>
+                        <ul class="clean-list">
+                            <li>Presentar resultados consolidados a liderazgo.</li>
+                            <li>Estandarizar cierre automático en <em>Primer Contacto</em>.</li>
+                            <li>Replicar el modelo en todo el canal Redes.</li>
+                        </ul>
+                        <div class="pill-badge">🚀 Meta: Operación ágil</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: SIMULADOR INTERACTIVO DE HOLD Y DECISIONES -->
+        <section class="slide" data-title="Simulador Hold">
+            <div class="eyebrow">04 · Análisis Técnico de Métricas</div>
+            <h2>Medición de Hold en Genesys &amp; Meta de Equilibrio</h2>
+            <p class="lead">Genesys calcula la <strong>Retención Media (Hold)</strong> únicamente sobre las llamadas donde hubo retención, excluyendo las llamadas resueltas sin espera (0 segundos). Usa el simulador para ver el impacto real en el turno.</p>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-box">🎛️</div>
+                        <h3>Simulador: Promedio Genesys vs. Real</h3>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-item">
+                            <label><span>Llamadas complejas con Hold acumulado</span><span id="lbl-c">2 llamadas</span></label>
+                            <input type="range" id="rng-c" min="1" max="6" value="2">
+                        </div>
+                        <div class="slider-item">
+                            <label><span>Hold acumulado en cada llamada compleja</span><span id="lbl-m">5.5 min</span></label>
+                            <input type="range" id="rng-m" min="2" max="9" step="0.5" value="5.5">
+                        </div>
+                        <div class="slider-item">
+                            <label><span>Total de llamadas atendidas en el turno</span><span id="lbl-t">30 llamadas</span></label>
+                            <input type="range" id="rng-t" min="15" max="45" value="30">
+                        </div>
+                    </div>
+                    <div style="margin-top: 0.95rem; padding-top: 0.85rem; border-top: 1px solid var(--border);">
+                        <p style="font-size: 0.81rem; color: #334155; line-height: 1.46;">
+                            <strong>Meta de equilibrio mensual:</strong> sostener retoma activa antes de <strong>1:45 min</strong>, pasarela en los primeros 2 min y soportes al inicio para llevar el promedio de Línea debajo de <strong>2:00 min</strong> sin incrementar el AHT.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sim-dark">
+                    <div class="sim-kicker">Hold medio reportado por Genesys</div>
+                    <div class="sim-big" id="sim-gen">5:30</div>
+                    <div class="sim-compare">
+                        <div class="sim-chip">
+                            <div class="val" id="sim-real" style="color: #6EE7B7;">0:22</div>
+                            <div class="lbl">Promedio real (<span id="lbl-t2">30</span> llam.)</div>
+                        </div>
+                        <div class="sim-chip">
+                            <div class="val" id="sim-sin">28</div>
+                            <div class="lbl">Llamadas sin Hold excluidas</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.78rem; color: #E0F2FE; background: rgba(255,255,255,0.09); padding: 0.65rem 0.9rem; border-radius: 10px; line-height: 1.42; margin-top: 0.25rem;">
+                        <strong>Oportunidad de revisión:</strong> evaluar con Calidad y Operación una lectura de Hold sobre el volumen total atendido para evitar penalizaciones desproporcionadas ante pausas individuales menores a 2 minutos.
+                    </div>
+                </div>
+            </div>
+
+            <div class="decision-bar">
+                <div>
+                    <strong>Acuerdos clave para activar hoy</strong>
+                    <p>1) Respaldar automatización de BackOffice (Leidy) · 2) Aprobar piloto de 1 semana en Redes · 3) Revisar fórmula de Hold con Calidad · 4) Escalar micrófono de Karen Tapiero.</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.14); padding: 0.48rem 0.95rem; border-radius: 10px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; margin-left: 1rem;">
+                    Poli · Dic 2026
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="slide-counter" id="slideCounter">Diapositiva 1 de 5</div>
+        <div class="nav-buttons">
+            <button class="btn-nav" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+            <button class="btn-nav primary" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+        </div>
+    </footer>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dotsContainer');
+        const slideCounter = document.getElementById('slideCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentSlide = 0;
+
+        slides.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.className = 'dot' + (idx === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Ir a diapositiva ${idx + 1}`);
+            dot.onclick = () => goToSlide(idx);
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+            slideCounter.textContent = `Diapositiva ${currentSlide + 1} de ${slides.length}`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+
+        function changeSlide(dir) {
+            const next = currentSlide + dir;
+            if (next >= 0 && next < slides.length) {
+                currentSlide = next;
+                updateUI();
+            }
+        }
+
+        function goToSlide(idx) {
+            currentSlide = idx;
+            updateUI();
+        }
+
+        function switchTab(btn, panelId) {
+            const slide = btn.closest('.slide');
+            slide.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            slide.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(panelId).classList.add('active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') changeSlide(1);
+            if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+        });
+
+        // Hold Simulator
+        function fmtTime(mins) {
+            const sec = Math.round(mins * 60);
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        function updateSim() {
+            const c = parseFloat(document.getElementById('rng-c').value);
+            const m = parseFloat(document.getElementById('rng-m').value);
+            const t = parseFloat(document.getElementById('rng-t').value);
+            document.getElementById('lbl-c').textContent = c + (c === 1 ? ' llamada' : ' llamadas');
+            document.getElementById('lbl-m').textContent = m.toFixed(1) + ' min';
+            document.getElementById('lbl-t').textContent = t + ' llamadas';
+            document.getElementById('lbl-t2').textContent = t;
+            document.getElementById('sim-gen').textContent = fmtTime(m);
+            document.getElementById('sim-real').textContent = fmtTime((c * m) / t);
+            document.getElementById('sim-sin').textContent = Math.max(0, t - c);
+        }
+
+        ['rng-c', 'rng-m', 'rng-t'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateSim);
+        });
+
+        updateSim();
+        updateUI();
+    </script>
+</body>
+</html>
